@@ -1,49 +1,34 @@
 "use server";
 
-import { auth } from "@/utils/auth";
-import { headers } from "next/headers";
-import { v2 as cloudinary } from "cloudinary";
+import type { UploadApiResponse } from "cloudinary";
+import { getAdminSession, UNAUTHORIZED } from "@/server/guard";
+import { cloudinary } from "@/server/cloudinary";
+import type { ActionResult } from "@/lib/types";
 
-// Configure Cloudinary
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-});
+const ALLOWED_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif", "image/avif"]);
+const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 
-export async function uploadImage(formData: FormData) {
+export async function uploadImage(formData: FormData): Promise<ActionResult<{ url: string }>> {
+  if (!(await getAdminSession())) return UNAUTHORIZED;
+
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size === 0) return { success: false, error: "No file provided" };
+  if (!ALLOWED_TYPES.has(file.type)) return { success: false, error: "Use a PNG, JPG, WEBP, GIF or AVIF image" };
+  if (file.size > MAX_BYTES) return { success: false, error: "Image must be under 5 MB" };
+
   try {
-    const session = await auth.api.getSession({ headers: await headers() });
-    if (!session || session.user.role !== "admin") {
-      return { success: false, error: "Unauthorized" };
-    }
-
-    const file = formData.get("file") as File;
-    if (!file) {
-      return { success: false, error: "No file provided" };
-    }
-
-    const arrayBuffer = await file.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-
-    // Upload to Cloudinary using a stream or directly if buffer is small enough.
-    // Since we are in a server action, we can use a promise wrapper around the upload_stream
-    // or just use the buffer with base64 (for smaller files) but stream is better for scalability.
-    
-    // For simplicity and reliability with the buffer:
-    const result = await new Promise<any>((resolve, reject) => {
-      cloudinary.uploader.upload_stream(
-        { folder: "synap_directory/categories" },
-        (error, result) => {
-          if (error) reject(error);
-          else resolve(result);
-        }
-      ).end(buffer);
+    const buffer = Buffer.from(await file.arrayBuffer());
+    const result = await new Promise<UploadApiResponse>((resolve, reject) => {
+      cloudinary.uploader
+        .upload_stream({ folder: "synap_directory/uploads", resource_type: "image" }, (error, res) => {
+          if (error || !res) reject(error ?? new Error("Empty upload response"));
+          else resolve(res);
+        })
+        .end(buffer);
     });
-
-    return { success: true, url: result.secure_url };
+    return { success: true, data: { url: result.secure_url } };
   } catch (error) {
-    console.error("Upload error:", error);
+    console.error("uploadImage failed:", error);
     return { success: false, error: "Failed to upload image" };
   }
 }

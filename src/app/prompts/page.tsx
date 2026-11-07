@@ -1,57 +1,71 @@
-import React, { Suspense } from 'react';
-import MarkdownCard from "@/components/MarkdownCard";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { Terminal } from "lucide-react";
+import PromptCard from "@/components/PromptCard";
 import PromptSearch from "@/components/PromptSearch";
-import { getPromptsData } from "@/actions/sidebar";
-import { Terminal, Command } from "lucide-react";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { pillClass } from "@/components/ui/Pill";
+import { getPrompts } from "@/server/queries/public";
 
-interface PageProps {
-  searchParams: Promise<{ q?: string }>;
-}
+export const metadata: Metadata = { title: "Prompt Base" };
 
-export default async function PromptsPage({ searchParams }: PageProps) {
-  const { q } = await searchParams;
-  const { success, data } = await getPromptsData(q);
-  const prompts = success && data ? data : [];
+type Props = { searchParams: Promise<{ q?: string; page?: string }> };
+
+export default async function PromptsPage({ searchParams }: Props) {
+  const { q, page: pageParam } = await searchParams;
+  const page = Math.max(1, Math.min(1000, Number.parseInt(pageParam ?? "1", 10) || 1));
+  const { prompts, hasMore } = await getPrompts(q, page);
+
+  const pageHref = (p: number) => {
+    const params = new URLSearchParams();
+    if (q) params.set("q", q);
+    if (p > 1) params.set("page", String(p));
+    const qs = params.toString();
+    return qs ? `/prompts?${qs}` : "/prompts";
+  };
 
   return (
-    <div className="min-h-full bg-[#050505] text-white">
-      {/* Search-Centric Header */}
-      <div className="relative pt-12 pb-8 px-6 overflow-hidden">
-        {/* Background Accents */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-blue-600/5 blur-[100px] rounded-full pointer-events-none" />
-        
-        <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono uppercase tracking-[0.2em] text-white/40">
-            <Command className="w-3 h-3" />
-            System Core / Prompt Base
-          </div>
+    <div className="min-h-full pb-24">
+      <PageHeader
+        eyebrow="System Core"
+        title="Prompt Base"
+        description="System rules, prompts and markdown notes. Copy any of them in one click."
+      />
 
-          <p className="text-center text-white/40 text-xs md:text-sm font-light leading-relaxed max-w-2xl">
-            The neural hub for prompt engineers where you can explore optimized system rules, browse cognitive frameworks, share directives, and discover the future of synthetic intelligence all in one place.
-          </p>
+      <div className="space-y-6 px-4 sm:px-6">
+        <Suspense fallback={<div className="h-10 w-full max-w-xl animate-pulse rounded-xl bg-white/5" />}>
+          <PromptSearch />
+        </Suspense>
 
-          <div className="w-full">
-            <Suspense fallback={<div className="h-16 w-full bg-white/5 animate-pulse rounded-2xl" />}>
-              <PromptSearch />
-            </Suspense>
-          </div>
-        </div>
-      </div>
-
-      <div className="px-6 md:px-12 pb-32 max-w-7xl mx-auto">
         {prompts.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {prompts.map((post) => (
-                <MarkdownCard key={post.id} post={post} />
-              ))}
-            </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {prompts.map((p) => (
+              <PromptCard key={p.id} prompt={p} />
+            ))}
+          </div>
         ) : (
-            <div className="flex flex-col items-center justify-center py-20 text-white/20 border border-dashed border-white/5 rounded-3xl bg-white/[0.01]">
-                <Terminal className="w-12 h-12 mb-4 opacity-10" />
-                <p className="font-mono text-xs uppercase tracking-widest">
-                  {q ? `No matches found for "${q}"` : "Neural base empty."}
-                </p>
-            </div>
+          <EmptyState
+            icon={<Terminal className="size-5" />}
+            title={q ? `No prompts match "${q}"` : "No prompts yet"}
+          />
+        )}
+
+        {(page > 1 || hasMore) && (
+          <nav aria-label="Pagination" className="flex items-center justify-center gap-2 pt-4">
+            {page > 1 && (
+              <Link href={pageHref(page - 1)} className={pillClass(false)}>
+                Previous
+              </Link>
+            )}
+            <span className="px-2 text-[13px] text-zinc-500">Page {page}</span>
+            {hasMore && (
+              <Link href={pageHref(page + 1)} className={pillClass(false)}>
+                Next
+              </Link>
+            )}
+          </nav>
         )}
       </div>
     </div>

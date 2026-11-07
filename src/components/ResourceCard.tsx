@@ -1,72 +1,51 @@
 import Image from "next/image";
+import { BookOpen } from "lucide-react";
+import { isCloudinaryUrl, isHttpUrl } from "@/lib/url";
+import type { ResourceDTO } from "@/lib/types";
 
-interface ResourceCardProps {
-  title: string;
-  description: string;
-  url: string;
-  imageUrl: string | null;
-  date?: Date;
-  tags?: { id: string; name: string; slug: string }[];
-}
+const GRADIENTS = [
+  "from-zinc-800 to-zinc-900",
+  "from-zinc-800 via-zinc-900 to-neutral-900",
+  "from-neutral-800 to-zinc-900",
+  "from-stone-800 to-zinc-900",
+];
 
-export default function ResourceCard({
-  title,
-  description,
-  url,
-  imageUrl,
-  tags = [],
-}: ResourceCardProps) {
-  // Deterministic gradient based on title (fallback)
-  const gradients = [
-    "from-zinc-800 to-zinc-900",
-    "from-zinc-800 via-zinc-900 to-neutral-900",
-    "from-neutral-800 to-zinc-900",
-    "from-stone-800 to-zinc-900",
-    "from-zinc-800 to-stone-900",
-    "from-neutral-800 via-zinc-900 to-stone-900",
-  ];
-
-  const gradientIndex =
-    title.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0) %
-    gradients.length;
-  const selectedGradient = gradients[gradientIndex];
+/** The single card for links, tools and articles. Articles get a small badge, same shell. */
+export default function ResourceCard({ resource }: { resource: Pick<ResourceDTO, "title" | "description" | "url" | "imageUrl" | "kind"> }) {
+  const { title, description, url, imageUrl, kind } = resource;
+  const gradient = GRADIENTS[[...title].reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % GRADIENTS.length];
+  const href = isHttpUrl(url) ? url : "#";
 
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex flex-col w-full"
-    >
-      {/* Image Section */}
-      <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-[#1a1a1a] group-hover:ring-1 group-hover:ring-white/10 transition-all duration-300">
-        {imageUrl ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="group flex w-full flex-col">
+      <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-surface-raised transition-all duration-300 group-hover:ring-1 group-hover:ring-white/10">
+        {isCloudinaryUrl(imageUrl) ? (
           <Image
             src={imageUrl}
-            alt={title}
+            alt=""
             fill
+            sizes="(min-width: 1536px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         ) : (
-          <div
-            className={`w-full h-full flex items-center justify-center bg-gradient-to-br ${selectedGradient}`}
-          >
-            <span className="text-4xl font-bold text-white/20 select-none tracking-tight">
+          <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${gradient}`}>
+            <span className="select-none text-4xl font-bold tracking-tight text-white/20" aria-hidden>
               {title.charAt(0).toUpperCase()}
             </span>
           </div>
         )}
+        {kind === "article" && (
+          <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-md border border-white/10 bg-black/70 px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-zinc-300 backdrop-blur">
+            <BookOpen className="size-3" aria-hidden /> Article
+          </span>
+        )}
       </div>
 
-      {/* Content Section */}
-      <div className="flex flex-col gap-1 pt-3 px-0.5">
-        <h3 className="text-[15px] font-semibold text-white leading-snug group-hover:text-zinc-300 transition-colors line-clamp-1">
+      <div className="flex flex-col gap-1 px-0.5 pt-3">
+        <h3 className="line-clamp-1 text-[15px] font-semibold leading-snug text-white transition-colors group-hover:text-zinc-300">
           {title}
         </h3>
-
-        <p className="text-[13px] text-zinc-500 line-clamp-2 leading-relaxed">
-          {description}
-        </p>
+        {description && <p className="line-clamp-2 text-[13px] leading-relaxed text-zinc-500">{description}</p>}
       </div>
     </a>
   );

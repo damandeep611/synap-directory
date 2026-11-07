@@ -1,326 +1,243 @@
 "use server";
 
-import { db } from "@/db/drizzle";
-import { bookmarks, appsAndTools, articles, categories, resourceTypes, tags, bookmarkTags, markdownPosts } from "@/db/schema/content";
-import { auth } from "@/utils/auth";
-import { headers } from "next/headers";
-import { revalidatePath } from "next/cache";
+import { randomUUID } from "node:crypto";
+import { and, eq, isNotNull } from "drizzle-orm";
 import { z } from "zod";
 import * as cheerio from "cheerio";
-import { v2 as cloudinary } from "cloudinary";
-import { eq, and, desc } from "drizzle-orm";
-import { randomUUID } from "crypto";
+import { db } from "@/db/drizzle";
+import { bookmarkTags, bookmarks, tags } from "@/db/schema/content";
+import { getAdminSession, UNAUTHORIZED } from "@/server/guard";
+import { cloudinary } from "@/server/cloudinary";
+import { fetchPublicHtml } from "@/server/safe-fetch";
+import { revalidateSite } from "@/server/revalidate";
+import { insertLink } from "@/server/links";
+import { findExistingLink, isUniqueViolation, type ExistingLink } from "@/server/bookmark-helpers";
+import { slugify } from "@/lib/slug";
+import { httpUrlSchema, isCloudinaryUrl, isHttpUrl } from "@/lib/url";
+import type { ActionResult, TagDTO } from "@/lib/types";
 
-// Configure Cloudinary
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-});
+const idSchema = z.string().min(1).max(64);
 
-function slugify(text: string) {
-  return text
-    .toString()
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/[^\w\-]+/g, "")
-    .replace(/\-\-+/g, "-");
+// ---------- Tags ----------
+
+export async function getTags(categoryId: string): Promise<ActionResult<TagDTO[]>> {
+  if (!(await getAdminSession())) return UNAUTHORIZED;
+  const id = idSchema.safeParse(categoryId);
+  if (!id.success) return { success: false, error: "Invalid category" };
+
+  const rows = await db
+    .select({ id: tags.id, name: tags.name, slug: tags.slug })
+    .from(tags)
+    .where(eq(tags.categoryId, id.data))
+    .orderBy(tags.name);
+  return { success: true, data: rows };
 }
-
-// -- Schemas --
-
-const fetchMetadataSchema = z.object({
-  url: z.string().url(),
-});
-
-const saveBookmarkSchema = z.object({
-  url: z.string().url(),
-  resourceTypeId: z.string().min(1),
-  categoryId: z.string().min(1),
-  title: z.string(),
-  description: z.string().optional(),
-  imageUrl: z.string().optional(),
-  tagIds: z.array(z.string()).optional(),
-});
 
 const createTagSchema = z.object({
-  name: z.string().min(1),
-  categoryId: z.string().min(1),
+  name: z.string().trim().min(1).max(40),
+  categoryId: idSchema,
 });
 
-// -- Actions --
+export async function createTag(input: z.infer<typeof createTagSchema>): Promise<ActionResult<TagDTO>> {
+  if (!(await getAdminSession())) return UNAUTHORIZED;
+  const parsed = createTagSchema.safeParse(input);
+  if (!parsed.success) return { success: false, error: parsed.error.issues[0].message };
 
-export async function getTags(categoryId: string) {
+  const { name, categoryId } = parsed.data;
+  const slug = slugify(name);
+  if (!slug) return { success: false, error: "Tag name needs letters or numbers" };
+
   try {
-    const session = await auth.api.getSession({ headers: await headers() });
-    if (!session || session.user.role !== "admin") return { success: false, error: "Unauthorized" };
-
-    const categoryTags = await db.select().from(tags).where(eq(tags.categoryId, categoryId));
-    return { success: true, data: categoryTags };
+    const id = randomUUID();
+    await db.insert(tags).values({ id, categoryId, name, slug });
+    return { success: true, data: { id, name, slug } };
   } catch (error) {
-    console.error("Failed to fetch tags:", error);
-    return { success: false, error: "Failed to fetch tags" };
-  }
-}
-
-export async function createTag(input: z.infer<typeof createTagSchema>) {
-  try {
-    const session = await auth.api.getSession({ headers: await headers() });
-    if (!session || session.user.role !== "admin") return { success: false, error: "Unauthorized" };
-    
-    const validated = createTagSchema.safeParse(input);
-    if (!validated.success) return { success: false, error: validated.error.issues[0].message };
-
-    const { name, categoryId } = validated.data;
-    const slug = slugify(name);
-
-    // Check for duplicate slug in this category
-    const existing = await db.select().from(tags).where(
-        and(eq(tags.slug, slug), eq(tags.categoryId, categoryId))
-    );
-    
-    if (existing.length > 0) {
-       return { success: false, error: "Tag already exists in this category" };
-    }
-
-    const newTagId = randomUUID();
-    await db.insert(tags).values({
-      id: newTagId,
-      categoryId,
-      name,
-      slug,
-    });
-
-    return { success: true, data: { id: newTagId, name, slug } };
-  } catch (error) {
-    console.error("Failed to create tag:", error);
+    if (isUniqueViolation(error)) return { success: false, error: "Tag already exists in this category" };
+    console.error("createTag failed:", error);
     return { success: false, error: "Failed to create tag" };
   }
 }
 
-export async function fetchUrlMetadata(input: z.infer<typeof fetchMetadataSchema>) {
+// ---------- Metadata scraping ----------
+
+const BROWSER_HEADERS = {
+  "User-Agent":
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+  Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+  "Accept-Language": "en-US,en;q=0.9",
+};
+
+export interface UrlMetadata {
+  title: string;
+  description: string;
+  imageUrl: string;
+  duplicate: ExistingLink | null;
+}
+
+export async function fetchUrlMetadata(input: { url: string }): Promise<ActionResult<UrlMetadata>> {
+  if (!(await getAdminSession())) return UNAUTHORIZED;
+  const parsed = httpUrlSchema.safeParse(input.url);
+  if (!parsed.success) return { success: false, error: parsed.error.issues[0].message };
+  const url = parsed.data;
+
+  // Duplicate warning first: no point scraping a link we already have.
+  const duplicate = await findExistingLink(url);
+  if (duplicate) {
+    return { success: true, data: { title: duplicate.title, description: "", imageUrl: "", duplicate } };
+  }
+
   try {
-    const session = await auth.api.getSession({ headers: await headers() });
-    if (!session || session.user.role !== "admin") return { success: false, error: "Unauthorized" };
-
-    const validated = fetchMetadataSchema.safeParse(input);
-    if (!validated.success) return { success: false, error: validated.error.issues[0].message };
-
-    const { url } = validated.data;
-
-    const response = await fetch(url, {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Accept-Encoding": "gzip, deflate, br",
-        "Cache-Control": "max-age=0",
-        "Sec-Ch-Ua": '"Not_A Brand";v="8", "Chromium";v="120", "Google Chrome";v="120"',
-        "Sec-Ch-Ua-Mobile": "?0",
-        "Sec-Ch-Ua-Platform": '"Windows"',
-        "Sec-Fetch-Dest": "document",
-        "Sec-Fetch-Mode": "navigate",
-        "Sec-Fetch-Site": "none",
-        "Sec-Fetch-User": "?1",
-        "Upgrade-Insecure-Requests": "1",
-      }
-    });
-    
-    if (!response.ok) {
-       // Log detailed error for debugging
-       console.error(`Fetch failed for ${url}: ${response.status} ${response.statusText}`);
-       throw new Error(`Failed to fetch URL: ${response.statusText} (${response.status})`);
-    }
-    
-    const html = await response.text();
+    const { html, finalUrl } = await fetchPublicHtml(url, BROWSER_HEADERS);
     const $ = cheerio.load(html);
 
-    const title = ($('meta[property="og:title"]').attr('content') || $('title').text() || "Untitled").trim();
-    const description = ($('meta[property="og:description"]').attr('content') || $('meta[name="description"]').attr('content') || "").trim();
-    
-    let rawImageUrl = 
-      $('meta[property="og:image"]').attr('content') || 
-      $('meta[name="twitter:image"]').attr('content') || 
-      $('link[rel="icon"]').attr('href');
+    const title = ($('meta[property="og:title"]').attr("content") || $("title").first().text() || "Untitled")
+      .trim()
+      .slice(0, 200);
+    const description = (
+      $('meta[property="og:description"]').attr("content") ||
+      $('meta[name="description"]').attr("content") ||
+      ""
+    )
+      .trim()
+      .slice(0, 1000);
 
-    let finalImageUrl = "";
+    let rawImage =
+      $('meta[property="og:image"]').attr("content") ||
+      $('meta[name="twitter:image"]').attr("content") ||
+      $('link[rel="icon"]').attr("href");
 
-    if (rawImageUrl) {
-      if (!rawImageUrl.startsWith("http")) {
+    let imageUrl = "";
+    if (rawImage) {
+      try {
+        rawImage = new URL(rawImage, finalUrl).toString();
+      } catch {
+        rawImage = undefined;
+      }
+      if (rawImage && isHttpUrl(rawImage)) {
         try {
-          const urlObj = new URL(url);
-          rawImageUrl = new URL(rawImageUrl, urlObj.origin).toString();
-        } catch (e) {
-          console.error("Failed to resolve relative image URL", e);
+          const upload = await cloudinary.uploader.upload(rawImage, {
+            folder: "synap_directory",
+            resource_type: "image",
+            timeout: 15000,
+          });
+          imageUrl = upload.secure_url;
+        } catch (uploadError) {
+          console.error("Cloudinary upload failed:", uploadError);
         }
       }
-
-      try {
-        const uploadResponse = await cloudinary.uploader.upload(rawImageUrl, {
-          folder: "synap_directory",
-        });
-        finalImageUrl = uploadResponse.secure_url;
-      } catch (uploadError) {
-        console.error("Cloudinary upload failed:", uploadError);
-        finalImageUrl = ""; 
-      }
     }
 
-    return { 
-      success: true, 
-      data: {
-        title,
-        description,
-        imageUrl: finalImageUrl
-      }
-    };
-
+    return { success: true, data: { title, description, imageUrl, duplicate: null } };
   } catch (error) {
-    console.error("Fetch metadata error:", error);
-    return { success: false, error: error instanceof Error ? error.message : "Failed to fetch metadata" };
+    console.error("fetchUrlMetadata failed:", error);
+    return { success: false, error: "Couldn't read that page. Enter the details manually." };
   }
 }
 
-export async function saveBookmark(input: z.infer<typeof saveBookmarkSchema>) {
-  try {
-    const session = await auth.api.getSession({ headers: await headers() });
-    if (!session || session.user.role !== "admin") return { success: false, error: "Unauthorized" };
+// ---------- Save ----------
 
-    const validated = saveBookmarkSchema.safeParse(input);
-    if (!validated.success) return { success: false, error: validated.error.issues[0].message };
+const saveBookmarkSchema = z.object({
+  url: httpUrlSchema,
+  kind: z.enum(["tool", "article"]),
+  categoryId: idSchema,
+  title: z.string().trim().min(1, "Title is required").max(200),
+  description: z.string().trim().max(1000).optional().default(""),
+  imageUrl: z
+    .string()
+    .optional()
+    .transform((v) => (v ? v : undefined))
+    .refine((v) => v === undefined || isCloudinaryUrl(v), "Image must be uploaded to Cloudinary"),
+  tagIds: z.array(idSchema).max(20).optional().default([]),
+});
 
-    const { url, resourceTypeId, categoryId, title, description, imageUrl, tagIds } = validated.data;
+export async function saveBookmark(input: z.input<typeof saveBookmarkSchema>): Promise<ActionResult> {
+  if (!(await getAdminSession())) return UNAUTHORIZED;
+  const parsed = saveBookmarkSchema.safeParse(input);
+  if (!parsed.success) return { success: false, error: parsed.error.issues[0].message };
+  const result = await insertLink(parsed.data);
+  if (!result.ok) return { success: false, error: result.error };
 
-    // Get Resource Type details to know which table to insert into
-    const [resType] = await db.select().from(resourceTypes).where(eq(resourceTypes.id, resourceTypeId));
-    if (!resType) return { success: false, error: "Invalid resource type" };
-
-    const bookmarkId = randomUUID();
-    
-    // Insert into bookmarks with correct column names (matching schema camelCase)
-    await db.insert(bookmarks).values({
-      id: bookmarkId,
-      resourceTypeId: resourceTypeId,
-      categoryId: categoryId,
-    });
-
-    if (tagIds && tagIds.length > 0) {
-      for (const tagId of tagIds) {
-        await db.insert(bookmarkTags).values({
-          bookmarkId: bookmarkId,
-          tagId: tagId,
-        }).onConflictDoNothing();
-      }
-    }
-
-    // Determine extension table based on Resource Type slug
-    if (resType.slug === "article" || resType.slug === "articles") {
-         await db.insert(articles).values({
-          id: randomUUID(),
-          bookmarkId: bookmarkId,
-          url: url,
-          title: title,
-          description: description,
-          imageUrl: imageUrl,
-        });
-    } else {
-        // Default to appsAndTools for "Link", "Tool", etc.
-        await db.insert(appsAndTools).values({
-          id: randomUUID(),
-          bookmarkId: bookmarkId,
-          url: url,
-          toolName: title,
-          description: description,
-          imageUrl: imageUrl,
-        });
-    }
-
-    revalidatePath("/admin/dashboard");
-    
-    const [cat] = await db.select().from(categories).where(eq(categories.id, categoryId));
-    if (cat) {
-        revalidatePath(`/${cat.slug}`);
-    }
-
-    return { success: true };
-
-  } catch (error) {
-    console.error("Save bookmark error:", error);
-    return { success: false, error: error instanceof Error ? error.message : "Failed to save bookmark" };
-  }
+  revalidateSite();
+  return { success: true, data: null };
 }
 
-export async function getAllBookmarks() {
+// ---------- Organise ----------
+
+const moveSchema = z.object({ bookmarkId: idSchema, categoryId: idSchema.nullable() });
+
+/** Move a bookmark to another category (or to Unsorted with null). Tags from the old category are dropped. */
+export async function moveBookmark(input: z.infer<typeof moveSchema>): Promise<ActionResult> {
+  if (!(await getAdminSession())) return UNAUTHORIZED;
+  const parsed = moveSchema.safeParse(input);
+  if (!parsed.success) return { success: false, error: "Invalid input" };
+  const { bookmarkId, categoryId } = parsed.data;
+
   try {
-    const session = await auth.api.getSession({ headers: await headers() });
-    if (!session || session.user.role !== "admin") return { success: false, error: "Unauthorized" };
-
-    const result = await db.query.bookmarks.findMany({
-      with: {
-        appsAndTool: true,
-        article: true,
-        markdownPost: true,
-        category: true,
-        resourceType: true,
-      },
-      orderBy: (bookmarks, { desc }) => [desc(bookmarks.createdAt)],
-    });
-
-    const flattened = result.map((b) => {
-      let title = "Untitled";
-      let url = "";
-      
-      if (b.appsAndTool) {
-        title = b.appsAndTool.toolName;
-        url = b.appsAndTool.url;
-      } else if (b.article) {
-        title = b.article.title;
-        url = b.article.url;
-      } else if (b.markdownPost) {
-        title = b.markdownPost.title;
-        url = `/md/${b.id}`;
-      }
-
-      return {
-        id: b.id,
-        title,
-        url,
-        categoryName: b.category?.name || "Uncategorized",
-        resourceType: b.resourceType?.name || "Unknown",
-        createdAt: b.createdAt,
-      };
-    });
-
-    return { success: true, data: flattened };
+    await db.batch([
+      db.delete(bookmarkTags).where(eq(bookmarkTags.bookmarkId, bookmarkId)),
+      db.update(bookmarks).set({ categoryId }).where(eq(bookmarks.id, bookmarkId)),
+    ]);
   } catch (error) {
-    console.error("Get all bookmarks error:", error);
-    return { success: false, error: "Failed to fetch bookmarks" };
+    console.error("moveBookmark failed:", error);
+    return { success: false, error: "Failed to move bookmark" };
   }
+  revalidateSite();
+  return { success: true, data: null };
 }
 
-export async function deleteBookmark(bookmarkId: string) {
-  try {
-    const session = await auth.api.getSession({ headers: await headers() });
-    if (!session || session.user.role !== "admin") return { success: false, error: "Unauthorized" };
+// ---------- Recycle bin ----------
 
-    const bookmark = await db.query.bookmarks.findFirst({
-        where: eq(bookmarks.id, bookmarkId),
-        with: { category: true }
-    });
+export async function trashBookmark(bookmarkId: string): Promise<ActionResult> {
+  if (!(await getAdminSession())) return UNAUTHORIZED;
+  const id = idSchema.safeParse(bookmarkId);
+  if (!id.success) return { success: false, error: "Invalid bookmark" };
 
-    if (!bookmark) return { success: false, error: "Bookmark not found" };
+  const updated = await db
+    .update(bookmarks)
+    .set({ deletedAt: new Date() })
+    .where(eq(bookmarks.id, id.data))
+    .returning({ id: bookmarks.id });
+  if (updated.length === 0) return { success: false, error: "Bookmark not found" };
 
-    await db.delete(bookmarks).where(eq(bookmarks.id, bookmarkId));
-    
-    revalidatePath("/admin/dashboard");
-    if (bookmark.category) {
-        revalidatePath(`/${bookmark.category.slug}`);
-    }
+  revalidateSite();
+  return { success: true, data: null };
+}
 
-    return { success: true };
-  } catch (error) {
-    console.error("Delete bookmark error:", error);
-    return { success: false, error: "Failed to delete bookmark" };
-  }
+export async function restoreBookmark(bookmarkId: string): Promise<ActionResult> {
+  if (!(await getAdminSession())) return UNAUTHORIZED;
+  const id = idSchema.safeParse(bookmarkId);
+  if (!id.success) return { success: false, error: "Invalid bookmark" };
+
+  const updated = await db
+    .update(bookmarks)
+    .set({ deletedAt: null })
+    .where(eq(bookmarks.id, id.data))
+    .returning({ id: bookmarks.id });
+  if (updated.length === 0) return { success: false, error: "Bookmark not found" };
+
+  revalidateSite();
+  return { success: true, data: null };
+}
+
+/** Permanently delete one item that is already in the recycle bin. */
+export async function deleteBookmarkForever(bookmarkId: string): Promise<ActionResult> {
+  if (!(await getAdminSession())) return UNAUTHORIZED;
+  const id = idSchema.safeParse(bookmarkId);
+  if (!id.success) return { success: false, error: "Invalid bookmark" };
+
+  const deleted = await db
+    .delete(bookmarks)
+    .where(and(eq(bookmarks.id, id.data), isNotNull(bookmarks.deletedAt)))
+    .returning({ id: bookmarks.id });
+  if (deleted.length === 0) return { success: false, error: "Only items in the recycle bin can be deleted forever" };
+
+  revalidateSite();
+  return { success: true, data: null };
+}
+
+export async function emptyRecycleBin(): Promise<ActionResult<number>> {
+  if (!(await getAdminSession())) return UNAUTHORIZED;
+  const deleted = await db.delete(bookmarks).where(isNotNull(bookmarks.deletedAt)).returning({ id: bookmarks.id });
+  revalidateSite();
+  return { success: true, data: deleted.length };
 }

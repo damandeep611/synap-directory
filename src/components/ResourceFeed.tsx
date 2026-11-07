@@ -1,84 +1,43 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import ResourceCard from "./ResourceCard";
-import ArticleCard from "./ArticleCard";
-import MarkdownCard from "./MarkdownCard";
-import { motion, AnimatePresence } from "framer-motion";
+import { useMemo, useState } from "react";
 import { X } from "lucide-react";
+import ResourceCard from "./ResourceCard";
+import { PillButton } from "@/components/ui/Pill";
+import { EmptyState } from "@/components/ui/EmptyState";
+import type { ResourceDTO, TagDTO } from "@/lib/types";
 
-interface Resource {
-  id: string;
-  categorySlug: string;
-  title: string;
-  description: string;
-  url: string;
-  imageUrl: string | null;
-  content?: string | null;
-  createdAt: Date;
-  tags: { id: string; name: string; slug: string }[];
-}
+/** Category grid with instant client-side multi-tag (AND) filtering. */
+export default function ResourceFeed({ resources, availableTags }: { resources: ResourceDTO[]; availableTags: TagDTO[] }) {
+  const [selected, setSelected] = useState<string[]>([]);
 
-interface ResourceFeedProps {
-  resources: Resource[];
-  availableTags: { id: string; name: string; slug: string }[];
-}
+  const filtered = useMemo(() => {
+    if (selected.length === 0) return resources;
+    return resources.filter((r) => selected.every((id) => r.tags.some((t) => t.id === id)));
+  }, [resources, selected]);
 
-export default function ResourceFeed({ resources, availableTags }: ResourceFeedProps) {
-  const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
-
-  const filteredResources = useMemo(() => {
-    if (selectedTagIds.length === 0) return resources;
-    return resources.filter((res) =>
-      selectedTagIds.every((tagId) => res.tags.some((t) => t.id === tagId))
-    );
-  }, [resources, selectedTagIds]);
-
-  const toggleTag = (tagId: string) => {
-    setSelectedTagIds((prev) =>
-      prev.includes(tagId)
-        ? prev.filter((id) => id !== tagId)
-        : [...prev, tagId]
-    );
-  };
+  const toggle = (id: string) =>
+    setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
   return (
     <div>
-      {/* Sticky Tag Filter Bar — pill-tab style */}
       {availableTags.length > 0 && (
-        <div className="sticky top-0 z-40 bg-black/80 backdrop-blur-xl border-b border-white/[0.06] -mx-6 px-6 mb-8">
-          <div className="flex items-center gap-2 py-2.5 overflow-x-auto no-scrollbar scroll-smooth">
-            {/* "All" pill */}
-            <button
-              onClick={() => setSelectedTagIds([])}
-              className={`shrink-0 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all duration-200 shadow-sm
-                ${selectedTagIds.length === 0
-                  ? "bg-white text-zinc-950 font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.3)] border border-white"
-                  : "bg-zinc-900/90 text-zinc-400 hover:text-white hover:bg-zinc-800 border border-white/[0.08] hover:border-white/20"
-                }`}
-            >
+        <div className="sticky top-0 z-30 -mx-4 mb-6 border-b border-white/[0.06] bg-black/80 px-4 backdrop-blur-xl sm:-mx-6 sm:px-6">
+          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto py-2.5" role="group" aria-label="Filter by tag">
+            <PillButton active={selected.length === 0} onClick={() => setSelected([])}>
               All
-            </button>
+            </PillButton>
             {availableTags.map((tag) => (
-              <button
-                key={tag.id}
-                onClick={() => toggleTag(tag.id)}
-                className={`shrink-0 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all duration-200 shadow-sm
-                  ${selectedTagIds.includes(tag.id)
-                    ? "bg-white text-zinc-950 font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.3)] border border-white"
-                    : "bg-zinc-900/90 text-zinc-400 hover:text-white hover:bg-zinc-800 border border-white/[0.08] hover:border-white/20"
-                  }`}
-              >
+              <PillButton key={tag.id} active={selected.includes(tag.id)} onClick={() => toggle(tag.id)}>
                 {tag.name}
-              </button>
+              </PillButton>
             ))}
-
-            {/* Clear indicator */}
-            {selectedTagIds.length > 0 && (
+            {selected.length > 0 && (
               <button
-                onClick={() => setSelectedTagIds([])}
-                className="shrink-0 ml-1 size-7 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
-                title="Clear filters"
+                type="button"
+                onClick={() => setSelected([])}
+                aria-label="Clear filters"
+                className="ml-1 flex size-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-zinc-900 text-zinc-400 transition-colors hover:text-white"
               >
                 <X className="size-3.5" />
               </button>
@@ -87,73 +46,15 @@ export default function ResourceFeed({ resources, availableTags }: ResourceFeedP
         </div>
       )}
 
-      {/* Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 2xl:grid-cols-4 gap-5">
-        <AnimatePresence mode="popLayout">
-          {filteredResources.map((res) => (
-            <motion.div
-              key={res.id}
-              layout
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.3 }}
-            >
-              {renderCard(res)}
-            </motion.div>
+      {filtered.length > 0 ? (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+          {filtered.map((r) => (
+            <ResourceCard key={r.id} resource={r} />
           ))}
-        </AnimatePresence>
-      </div>
-
-      {filteredResources.length === 0 && (
-        <div className="p-20 border border-dashed border-white/[0.06] rounded-xl bg-white/[0.01] text-center">
-          <p className="text-zinc-600 text-sm">
-            No resources match the selected filters.
-          </p>
         </div>
+      ) : (
+        <EmptyState title="No resources match the selected tags" />
       )}
     </div>
-  );
-}
-
-function renderCard(res: Resource) {
-  // Articles
-  if (res.categorySlug === "articles") {
-    return (
-      <ArticleCard
-        title={res.title}
-        description={res.description}
-        url={res.url}
-        imageUrl={res.imageUrl}
-        createdAt={res.createdAt}
-      />
-    );
-  }
-
-  // Markdown Posts (checking content presence)
-  if (res.content) {
-    return (
-      <MarkdownCard
-        post={{
-          id: res.id,
-          title: res.title,
-          description: res.description,
-          content: res.content,
-          createdAt: res.createdAt,
-        }}
-      />
-    );
-  }
-
-  // Default Fallback (Tools / AI / Web3 etc)
-  return (
-    <ResourceCard
-      title={res.title}
-      description={res.description}
-      url={res.url}
-      imageUrl={res.imageUrl}
-      date={res.createdAt}
-      tags={res.tags}
-    />
   );
 }

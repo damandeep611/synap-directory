@@ -1,42 +1,51 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
+import { Toaster } from "react-hot-toast";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
-import { Toaster } from "react-hot-toast";
 
-const inter = Inter({
+// Fonts are bundled in src/app/fonts (OFL licensed), so dev and builds never need to reach Google Fonts.
+const inter = localFont({
+  src: "./fonts/InterVariable-latin.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
+});
+const geistMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "SynapDirectory",
-  description: "Dev Tools library ",
+  title: { default: "SynapDirectory", template: "%s · SynapDirectory" },
+  description: "A curated directory of AI and developer tools, articles and prompts.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} antialiased bg-black text-white`}>
-        <Toaster 
+      {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla) add attributes to <body> */}
+      <body
+        suppressHydrationWarning
+        className={`${inter.variable} ${geistMono.variable} font-sans antialiased bg-bg text-white`}
+      >
+        <Toaster
           position="bottom-right"
           toastOptions={{
             style: {
-              background: '#0A0A0A',
-              color: '#fff',
-              border: '1px solid rgba(255,255,255,0.1)',
-              fontSize: '12px',
-              borderRadius: '12px',
+              background: "#111111",
+              color: "#fff",
+              border: "1px solid rgba(255,255,255,0.1)",
+              fontSize: "13px",
+              borderRadius: "12px",
             },
           }}
         />
-        <div className="flex h-screen w-full overflow-hidden font-sans">
+        <div className="flex h-dvh w-full flex-col overflow-hidden md:flex-row">
           <Sidebar />
-          <main className="flex-1 h-full relative overflow-y-auto no-scrollbar transition-[margin] duration-300 ease-in-out" style={{ marginLeft: 'var(--sidebar-width)' }}>
+          <main className="relative min-h-0 flex-1 overflow-y-auto no-scrollbar transition-[margin] duration-300 ease-in-out md:ml-[var(--sidebar-width)]">
             {children}
           </main>
         </div>

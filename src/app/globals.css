@@ -1,34 +1,43 @@
 @import "tailwindcss";
 
+/*
+ * Design baseline (see AUDIT.md "Proposed design baseline").
+ * One background scale, one gray scale (zinc), one accent (amber), one danger (red).
+ */
 :root {
-  --background: #050505;
-  --foreground: #ededed;
-  --sidebar-width: 256px; /* 64 * 4 */
-  --sidebar-collapsed-width: 80px; /* 20 * 4 */
+  --sidebar-width: 256px;
+  --sidebar-collapsed-width: 80px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: #000000;
+  --color-surface: #111111;
+  --color-surface-raised: #1a1a1a;
+  --color-surface-active: #222222;
+  --color-accent: var(--color-amber-400);
+
+  --color-background: var(--color-bg);
+  --color-foreground: #ffffff;
+
   --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 }
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
-*/
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: 'Inter', sans-serif;
+  background: var(--color-bg);
+  color: var(--color-foreground);
 }
 
-/* Custom scrollbar hide */
+/* Visible keyboard focus everywhere (mouse clicks don't show it). */
+:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--color-amber-400) 70%, transparent);
+  outline-offset: 2px;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -38,9 +47,9 @@ body {
   scrollbar-width: none;
 }
 
-/* Custom scrollbar for cards */
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
+  height: 4px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
@@ -54,4 +63,13 @@ body {
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
