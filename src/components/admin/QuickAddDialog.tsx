@@ -24,6 +24,7 @@ import {
   saveBookmark,
   type EditableBookmark,
   type FetchMetadataResult,
+  type SuggestedCategoryOption,
 } from "@/lib/actions/bookmarks";
 import type { QuickAddData } from "@/lib/queries/quick-add";
 import { detectKindFromUrl } from "@/lib/url-pattern";
@@ -79,6 +80,11 @@ export function QuickAddDialog({
     initialEdit?.tags ?? []
   );
   const [suggestedTags, setSuggestedTags] = useState<string[]>([]);
+  const [similarTags, setSimilarTags] = useState<string[]>([]);
+  const [suggestedCategories, setSuggestedCategories] = useState<
+    SuggestedCategoryOption[]
+  >([]);
+  const [categorySuggested, setCategorySuggested] = useState(false);
   const [sourceLabel, setSourceLabel] = useState<string | undefined>(undefined);
   const [visibility, setVisibility] = useState<"public" | "pro">(
     initialEdit?.visibility ?? "public"
@@ -135,6 +141,9 @@ export function QuickAddDialog({
     setCategoryId(defaultCategoryId ?? null);
     setSelectedTags([]);
     setSuggestedTags([]);
+    setSimilarTags([]);
+    setSuggestedCategories([]);
+    setCategorySuggested(false);
     setSourceLabel(undefined);
     setVisibility("public");
     setNotes("");
@@ -173,13 +182,22 @@ export function QuickAddDialog({
           setImageUrl((prev) => prev || res.metadata.imageUrl);
         }
         setSuggestedTags(res.metadata.suggestedTags);
+        setSimilarTags(res.similarTags);
+        setSuggestedCategories(res.suggestedCategories);
+        if (!isEdit && res.suggestedCategories.length > 0) {
+          setCategoryId((prev) => {
+            if (prev !== null) return prev;
+            setCategorySuggested(true);
+            return res.suggestedCategories[0].id;
+          });
+        }
         setSourceLabel(res.metadata.sourceLabel);
         setFetchState("fetched");
       } catch {
         setFetchState("idle");
       }
     },
-    [data.kinds, initialEdit?.id]
+    [data.kinds, initialEdit?.id, isEdit]
   );
 
   useEffect(() => {
@@ -453,82 +471,115 @@ export function QuickAddDialog({
 
           {/* Category */}
           <span className="text-[var(--text-3)] pt-1.5">Category</span>
-          <div>
-            <Popover open={catOpen} onOpenChange={setCatOpen}>
-              <PopoverTrigger
-                type="button"
-                className="flex items-center gap-2 h-[30px] max-w-full px-2 border border-white/[0.08] rounded-[8px] bg-transparent hover:bg-white/[0.05] text-[var(--text-1)] text-[13px] cursor-pointer transition-colors"
-              >
-                {categoryParts ? (
-                  <>
-                    {categoryParts.parent && (
-                      <>
-                        <span className="text-[var(--text-3)] truncate">
-                          {categoryParts.parent}
-                        </span>
-                        <span className="text-[var(--text-4)]">/</span>
-                      </>
-                    )}
-                    <span className="truncate">{categoryParts.leaf}</span>
-                  </>
-                ) : (
-                  <span className="text-[var(--text-3)]">Uncategorized</span>
-                )}
-                <ChevronDown
-                  size={12}
-                  strokeWidth={2.2}
-                  className="text-[var(--text-4)] shrink-0"
-                />
-              </PopoverTrigger>
+          <div className="flex flex-col gap-1.5">
+            <div className="flex items-center gap-2 flex-wrap">
+              <Popover open={catOpen} onOpenChange={setCatOpen}>
+                <PopoverTrigger
+                  type="button"
+                  className="flex items-center gap-2 h-[30px] max-w-full px-2 border border-white/[0.08] rounded-[8px] bg-transparent hover:bg-white/[0.05] text-[var(--text-1)] text-[13px] cursor-pointer transition-colors"
+                >
+                  {categoryParts ? (
+                    <>
+                      {categoryParts.parent && (
+                        <>
+                          <span className="text-[var(--text-3)] truncate">
+                            {categoryParts.parent}
+                          </span>
+                          <span className="text-[var(--text-4)]">/</span>
+                        </>
+                      )}
+                      <span className="truncate">{categoryParts.leaf}</span>
+                    </>
+                  ) : (
+                    <span className="text-[var(--text-3)]">Uncategorized</span>
+                  )}
+                  <ChevronDown
+                    size={12}
+                    strokeWidth={2.2}
+                    className="text-[var(--text-4)] shrink-0"
+                  />
+                </PopoverTrigger>
 
-              <PopoverContent
-                align="start"
-                className="w-[280px] p-0 bg-[var(--bg-raised)] border-[var(--border-strong)]"
-              >
-                <Command className="bg-transparent">
-                  <CommandInput placeholder="Search categories…" />
-                  <CommandList className="max-h-[240px]">
-                    <CommandEmpty>No category found.</CommandEmpty>
-                    <CommandGroup>
-                      <CommandItem
-                        value="uncategorized"
-                        onSelect={() => {
-                          setCategoryId(null);
-                          setCatOpen(false);
-                        }}
-                        className="cursor-pointer text-[var(--text-3)]"
-                      >
-                        Uncategorized
-                      </CommandItem>
-                      {scopedCategories.map((cat) => (
+                <PopoverContent
+                  align="start"
+                  className="w-[280px] p-0 bg-[var(--bg-raised)] border-[var(--border-strong)]"
+                >
+                  <Command className="bg-transparent">
+                    <CommandInput placeholder="Search categories…" />
+                    <CommandList className="max-h-[240px]">
+                      <CommandEmpty>No category found.</CommandEmpty>
+                      <CommandGroup>
                         <CommandItem
-                          key={cat.id}
-                          value={`${cat.path} ${cat.name}`}
+                          value="uncategorized"
                           onSelect={() => {
-                            setCategoryId(cat.id);
+                            setCategoryId(null);
+                            setCategorySuggested(false);
                             setCatOpen(false);
                           }}
-                          className="cursor-pointer"
+                          className="cursor-pointer text-[var(--text-3)]"
                         >
-                          <span
-                            style={{ paddingLeft: `${cat.depth * 12}px` }}
-                            className="flex-1 truncate"
-                          >
-                            {cat.name}
-                          </span>
-                          {cat.id === categoryId && (
-                            <Check
-                              size={13}
-                              className="text-[var(--accent-text)] shrink-0"
-                            />
-                          )}
+                          Uncategorized
                         </CommandItem>
-                      ))}
-                    </CommandGroup>
-                  </CommandList>
-                </Command>
-              </PopoverContent>
-            </Popover>
+                        {scopedCategories.map((cat) => (
+                          <CommandItem
+                            key={cat.id}
+                            value={`${cat.path} ${cat.name}`}
+                            onSelect={() => {
+                              setCategoryId(cat.id);
+                              setCategorySuggested(false);
+                              setCatOpen(false);
+                            }}
+                            className="cursor-pointer"
+                          >
+                            <span
+                              style={{ paddingLeft: `${cat.depth * 12}px` }}
+                              className="flex-1 truncate"
+                            >
+                              {cat.name}
+                            </span>
+                            {cat.id === categoryId && (
+                              <Check
+                                size={13}
+                                className="text-[var(--accent-text)] shrink-0"
+                              />
+                            )}
+                          </CommandItem>
+                        ))}
+                      </CommandGroup>
+                    </CommandList>
+                  </Command>
+                </PopoverContent>
+              </Popover>
+
+              {categorySuggested && (
+                <span className="text-[11.5px] text-[var(--accent-text)]">
+                  Suggested
+                </span>
+              )}
+            </div>
+
+            {suggestedCategories.length > 1 && (
+              <div className="flex items-center gap-1.5 flex-wrap text-[12px] text-[var(--text-4)]">
+                <span>Also fits:</span>
+                {suggestedCategories.slice(1, 3).map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setCategoryId(cat.id);
+                      setCategorySuggested(false);
+                    }}
+                    className={`bg-transparent border-0 p-0 text-[12px] cursor-pointer hover:underline ${
+                      categoryId === cat.id
+                        ? "text-[var(--accent-text)] font-medium"
+                        : "text-[var(--text-2)] hover:text-[var(--text-1)]"
+                    }`}
+                  >
+                    {cat.name}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Tags */}
@@ -539,6 +590,7 @@ export function QuickAddDialog({
             allTags={data.tags}
             recentTagSlugs={data.recentTagSlugs}
             suggestedTags={suggestedTags}
+            similarTags={similarTags}
           />
 
           {/* Visibility */}

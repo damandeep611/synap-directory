@@ -14,8 +14,8 @@ Read this at the start of every session. Update it at the end of every phase, be
 
 ## Current state
 - **Branch:** `rebuild`.
-- **Next phase:** Phase 11 (Embeddings, hybrid search and the home page).
-- **Branch database** (`DATABASE_URL`): migrated (2 migrations), pgvector enabled. Contents: 151 bookmarks, 29 categories, 9 kinds, 21 tags, 66 bookmark–tag links, 1 admin, 0 embeddings (embeddings come in Phase 11). Verified 2026-11-28.
+- **Next phase:** Phase 12 (AI explanation).
+- **Branch database** (`DATABASE_URL`): migrated (2 migrations), pgvector enabled. Contents: 151 bookmarks, 29 categories, 9 kinds, 21 tags, 66 bookmark–tag links, 1 admin, 151 embeddings. Verified 2026-11-28.
 - **Live database** (`LIVE_DATABASE_URL`): untouched; old schema, 155 bookmarks. Becomes obsolete at the Phase 13 switch-over.
 - **Who runs database commands:** the owner only (see rule 9 in `phases/00-rules.md`).
 
@@ -33,12 +33,22 @@ Read this at the start of every session. Update it at the end of every phase, be
 | 8 Taxonomy | B | done | `5e97dbd` | `/taxonomy` Categories tree (`@dnd-kit/sortable`) + inspector, Kinds table, Tags cleanup & merge. |
 | — Owner review of Part B | — | done | — | Proceeded to Part C at owner's request. |
 | 9 ⌘K palette | C | done | `8de1714` | `CommandPalette`, `GET /api/search?mode=quick`, `quickSearch` query, `?p=` prompt deep-link. |
-| 10 Suggest a link | C | done | `pending` | `/suggest` form with honeypot + IP rate limit, `/manage?view=suggestions` review queue, palette action. |
-| 11 AI search & home | C | todo | — | Owner runs `bun run db:embed`. |
+| 10 Suggest a link | C | done | `5895645` | `/suggest` form with honeypot + IP rate limit, `/manage?view=suggestions` review queue, palette action. |
+| 11 AI search & home | C | done | `pending` | Gemini embeddings, `hybridSearch` (RRF + LRU cache), `/` home + AI search UI, vector Related & Quick-add suggestions; all 151 bookmarks embedded. |
 | 12 AI explanation | C | todo | — | |
 | 13 Polish & switch-over | C | todo | — | Owner runs `bun run db:thumbnails` and does the switch-over. |
 
 ## Session notes
+### 2026-11-28: Phase 11 — Embeddings, hybrid search and the home page
+- Built `src/lib/ai/gemini.ts` (`embed`, `GeminiError`, `getGeminiEmbedModel`, `getGeminiChatModel`) and `src/lib/ai/embedding-text.ts` (`buildEmbeddingText`, `reembedBookmarks`), and wired background `after()` re-embedding into `src/lib/actions/bookmarks.ts` and `src/lib/actions/taxonomy.ts`.
+- Created `scripts/embed-all.ts` (`db:embed` in `package.json`) with `assertNotLiveDb()`, 5-per-batch processing, and 429 retry-with-backoff; owner ran `bun run db:embed` (101 embedded first run, remaining 50 completed second run).
+- Built `src/lib/search.ts` (`hybridSearch` combining FTS + `pgvector` cosine distance via RRF, 200-entry LRU query cache, keyword-only fallback) and extended `GET /api/search` with `mode=hybrid` (30 req/min per IP).
+- Built `/` home page (`src/app/(site)/page.tsx`, `src/lib/queries/home.ts`, `src/components/search/HomeSearch.tsx`) with hero, category scope dropdown, Explain switch (disabled for visitors), example chips, Recently added cards, Browse category cards, and search results.
+- Updated `getRelatedBookmarks` in `src/lib/queries/bookmarks.ts` to use vector nearest neighbours with same-category fallback, and added vector-based category & tag suggestions to `fetchMetadataAction`, `QuickAddDialog.tsx`, and `TagPicker.tsx`.
+- Added `guide.md` at owner's request.
+- Updated Phase 10 commit hash in `PROGRESS.md` to `5895645`.
+- Verified `bun run lint`, `bunx tsc --noEmit`, and `bun run build` all pass cleanly.
+
 ### 2026-11-28: Phase 10 — Suggest a link
 - Built `src/lib/actions/suggestions.ts` (`createSuggestion` with `website` honeypot, `zod` validation, 5/hr per-IP rate limit via `getClientIpHash()` + `rateLimit()`, duplicate bookmark URL check, and admin-only `approveSuggestion` / `rejectSuggestion`).
 - Built `/suggest` (`src/app/(site)/suggest/page.tsx` and `src/components/suggest/SuggestForm.tsx`) inside the app shell with URL, Note (500 char max), Email, and hidden `website` honeypot.

@@ -1,9 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { and, count, eq, inArray, isNull, notInArray, sql } from "drizzle-orm";
 import { db } from "@/db/drizzle";
 import { bookmarks, bookmarkTags, categories, kinds, tags } from "@/db/schema/content";
+import { reembedBookmarks } from "@/lib/ai/embedding-text";
 import { normaliseTag } from "@/lib/tags";
 import { requireAdmin } from "@/lib/viewer";
 import type { CategoryScope } from "@/lib/queries/taxonomy";
@@ -480,6 +482,15 @@ export async function renameTag(input: {
     .set({ name: normalised, slug: normalised })
     .where(eq(tags.id, input.id));
 
+  const affected = await db
+    .select({ bookmarkId: bookmarkTags.bookmarkId })
+    .from(bookmarkTags)
+    .where(eq(bookmarkTags.tagId, input.id));
+  const affectedIds = affected.map((r) => r.bookmarkId);
+  if (affectedIds.length > 0) {
+    after(() => reembedBookmarks(affectedIds));
+  }
+
   revalidateTaxonomyPaths();
   return { ok: true };
 }
@@ -502,6 +513,12 @@ export async function mergeTags(input: {
     return { ok: false, error: "One or both tags were not found." };
   }
 
+  const affected = await db
+    .select({ bookmarkId: bookmarkTags.bookmarkId })
+    .from(bookmarkTags)
+    .where(eq(bookmarkTags.tagId, input.sourceId));
+  const affectedIds = affected.map((r) => r.bookmarkId);
+
   await db.transaction(async (tx) => {
     await tx.execute(sql`
       INSERT INTO bookmark_tags (bookmark_id, tag_id)
@@ -512,6 +529,10 @@ export async function mergeTags(input: {
     `);
     await tx.delete(tags).where(eq(tags.id, input.sourceId));
   });
+
+  if (affectedIds.length > 0) {
+    after(() => reembedBookmarks(affectedIds));
+  }
 
   revalidateTaxonomyPaths();
   return { ok: true };

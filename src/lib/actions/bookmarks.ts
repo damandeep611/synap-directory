@@ -1,10 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { eq, inArray, or } from "drizzle-orm";
+import { after } from "next/server";
+import { eq, inArray, isNotNull, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db/drizzle";
-import { bookmarks, bookmarkTags, kinds, tags } from "@/db/schema/content";
+import { bookmarks, bookmarkTags, categories, kinds, tags } from "@/db/schema/content";
+import { reembedBookmarks } from "@/lib/ai/embedding-text";
+import { embed } from "@/lib/ai/gemini";
 import { uploadImageFromUrl } from "@/lib/cloudinary";
 import { fetchUrlMetadata, type FetchedMetadata } from "@/lib/metadata";
 import { normaliseTag } from "@/lib/tags";
@@ -48,6 +51,7 @@ export async function moveBookmarks(ids: string[], categoryId: string | null) {
     .set({ categoryId: validCat })
     .where(inArray(bookmarks.id, validIds));
 
+  after(() => reembedBookmarks(validIds));
   revalidatePath("/", "layout");
 }
 
@@ -82,6 +86,12 @@ function normaliseUrlInput(raw: string): string {
   return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
 }
 
+export type SuggestedCategoryOption = {
+  id: string;
+  name: string;
+  path: string;
+};
+
 export type FetchMetadataResult = {
   duplicate: {
     id: string;
@@ -90,7 +100,95 @@ export type FetchMetadataResult = {
     hasContent: boolean;
   } | null;
   metadata: FetchedMetadata;
+  suggestedCategories: SuggestedCategoryOption[];
+  similarTags: string[];
 };
+
+async function getSimilarSuggestions(
+  title: string,
+  description: string
+): Promise<{
+  suggestedCategories: SuggestedCategoryOption[];
+  similarTags: string[];
+}> {
+  const queryText = [title.trim(), description.trim()].filter(Boolean).join("\n");
+  if (!queryText) {
+    return { suggestedCategories: [], similarTags: [] };
+  }
+
+  try {
+    const vec = await embed(queryText, "RETRIEVAL_QUERY");
+    const vecLiteral = `[${vec.join(",")}]`;
+
+    const nearest = await db
+      .select({
+        id: bookmarks.id,
+        categoryId: bookmarks.categoryId,
+      })
+      .from(bookmarks)
+      .where(isNotNull(bookmarks.embedding))
+      .orderBy(sql`${bookmarks.embedding} <=> ${vecLiteral}::vector`)
+      .limit(8);
+
+    if (nearest.length === 0) {
+      return { suggestedCategories: [], similarTags: [] };
+    }
+
+    const catCounts = new Map<string, number>();
+    for (const row of nearest) {
+      if (row.categoryId) {
+        catCounts.set(row.categoryId, (catCounts.get(row.categoryId) ?? 0) + 1);
+      }
+    }
+
+    const topCatIds = Array.from(catCounts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([id]) => id);
+
+    const nearestIds = nearest.map((r) => r.id);
+
+    const [catRows, tagRows] = await Promise.all([
+      topCatIds.length > 0
+        ? db
+            .select({
+              id: categories.id,
+              name: categories.name,
+              path: categories.path,
+            })
+            .from(categories)
+            .where(inArray(categories.id, topCatIds))
+        : Promise.resolve([]),
+      db
+        .select({
+          slug: tags.slug,
+        })
+        .from(bookmarkTags)
+        .innerJoin(tags, eq(bookmarkTags.tagId, tags.id))
+        .where(inArray(bookmarkTags.bookmarkId, nearestIds)),
+    ]);
+
+    const catById = new Map(catRows.map((c) => [c.id, c]));
+    const suggestedCategories = topCatIds
+      .map((id) => catById.get(id))
+      .filter((c): c is SuggestedCategoryOption => Boolean(c));
+
+    const tagCounts = new Map<string, number>();
+    for (const row of tagRows) {
+      tagCounts.set(row.slug, (tagCounts.get(row.slug) ?? 0) + 1);
+    }
+
+    const similarTags = Array.from(tagCounts.entries())
+      .filter(([, count]) => count >= 2)
+      .sort((a, b) => b[1] - a[1])
+      .map(([slug]) => slug);
+
+    return { suggestedCategories, similarTags };
+  } catch (err) {
+    console.warn("Similar bookmark suggestions failed:", err);
+    return { suggestedCategories: [], similarTags: [] };
+  }
+}
 
 export async function fetchMetadataAction(
   rawUrl: string,
@@ -107,6 +205,8 @@ export async function fetchMetadataAction(
         imageUrl: null,
         suggestedTags: [],
       },
+      suggestedCategories: [],
+      similarTags: [],
     };
   }
 
@@ -145,7 +245,12 @@ export async function fetchMetadataAction(
         }
       : null;
 
-  return { duplicate, metadata };
+  const { suggestedCategories, similarTags } = await getSimilarSuggestions(
+    metadata.title,
+    metadata.description
+  );
+
+  return { duplicate, metadata, suggestedCategories, similarTags };
 }
 
 export type EditableBookmark = {
@@ -303,6 +408,11 @@ export async function saveBookmark(
     await attachTagsToBookmarks([bookmarkId], normalizedSlugs);
   }
 
+  if (bookmarkId) {
+    const idToEmbed = bookmarkId;
+    after(() => reembedBookmarks([idToEmbed]));
+  }
+
   revalidatePath("/", "layout");
   return { id: bookmarkId!, title: parsed.title };
 }
@@ -344,6 +454,7 @@ export async function addTags(ids: string[], names: string[]) {
   const validNames = z.array(z.string()).parse(names);
 
   await attachTagsToBookmarks(validIds, validNames);
+  after(() => reembedBookmarks(validIds));
   revalidatePath("/", "layout");
 }
 
@@ -367,5 +478,6 @@ export async function setKind(ids: string[], kindId: string) {
     .set({ kindId: validKindId })
     .where(inArray(bookmarks.id, validIds));
 
+  after(() => reembedBookmarks(validIds));
   revalidatePath("/", "layout");
 }

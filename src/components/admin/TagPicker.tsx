@@ -12,6 +12,7 @@ type TagPickerProps = {
   allTags: QuickAddTag[];
   recentTagSlugs: string[];
   suggestedTags?: string[];
+  similarTags?: string[];
 };
 
 export function TagPicker({
@@ -20,6 +21,7 @@ export function TagPicker({
   allTags,
   recentTagSlugs,
   suggestedTags = [],
+  similarTags = [],
 }: TagPickerProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -46,6 +48,21 @@ export function TagPicker({
     [availableSuggested]
   );
 
+  const availableSimilar = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return similarTags.filter(
+      (slug) =>
+        !selectedSet.has(slug) &&
+        !suggestedSet.has(slug) &&
+        (!q || slug.includes(q))
+    );
+  }, [similarTags, selectedSet, suggestedSet, query]);
+
+  const similarSet = useMemo(
+    () => new Set(availableSimilar),
+    [availableSimilar]
+  );
+
   const availableRecent = useMemo(() => {
     const q = query.trim().toLowerCase();
     return recentTagSlugs
@@ -53,11 +70,12 @@ export function TagPicker({
         (slug) =>
           !selectedSet.has(slug) &&
           !suggestedSet.has(slug) &&
+          !similarSet.has(slug) &&
           (!q || slug.includes(q))
       )
       .map((slug) => tagBySlug.get(slug))
       .filter((t): t is QuickAddTag => Boolean(t));
-  }, [recentTagSlugs, selectedSet, suggestedSet, query, tagBySlug]);
+  }, [recentTagSlugs, selectedSet, suggestedSet, similarSet, query, tagBySlug]);
 
   const recentSet = useMemo(
     () => new Set(availableRecent.map((t) => t.slug)),
@@ -70,10 +88,11 @@ export function TagPicker({
       (t) =>
         !selectedSet.has(t.slug) &&
         !suggestedSet.has(t.slug) &&
+        !similarSet.has(t.slug) &&
         !recentSet.has(t.slug) &&
         (!q || t.slug.includes(q) || t.name.toLowerCase().includes(q))
     );
-  }, [allTags, selectedSet, suggestedSet, recentSet, query]);
+  }, [allTags, selectedSet, suggestedSet, similarSet, recentSet, query]);
 
   const addTag = (raw: string) => {
     const slug = normaliseTag(raw);
@@ -170,6 +189,7 @@ export function TagPicker({
 
         {open &&
           (availableSuggested.length > 0 ||
+            availableSimilar.length > 0 ||
             availableRecent.length > 0 ||
             availableAll.length > 0 ||
             canCreate) && (
@@ -190,6 +210,27 @@ export function TagPicker({
                         <span className="flex-1 truncate">{slug}</span>
                         <span className="text-[11.5px] text-[var(--accent-text)]">
                           suggested
+                        </span>
+                      </CommandPrimitive.Item>
+                    ))}
+                  </CommandPrimitive.Group>
+                )}
+
+                {availableSimilar.length > 0 && (
+                  <CommandPrimitive.Group
+                    heading="From similar bookmarks"
+                    className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-[var(--text-4)]"
+                  >
+                    {availableSimilar.map((slug) => (
+                      <CommandPrimitive.Item
+                        key={`sim-${slug}`}
+                        value={slug}
+                        onSelect={() => addTag(slug)}
+                        className="flex items-center gap-2 h-[30px] px-2 rounded-[6px] text-[13px] text-[var(--text-1)] cursor-pointer data-[selected=true]:bg-white/[0.07]"
+                      >
+                        <span className="flex-1 truncate">{slug}</span>
+                        <span className="text-[11.5px] text-[var(--accent-text)]">
+                          similar
                         </span>
                       </CommandPrimitive.Item>
                     ))}

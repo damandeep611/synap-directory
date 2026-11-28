@@ -6,6 +6,7 @@ import {
   gte,
   ilike,
   inArray,
+  isNotNull,
   like,
   ne,
   or,
@@ -461,19 +462,49 @@ export async function getRelatedBookmarks(
   const baseCond = [eq(kinds.hasContent, false), ne(bookmarks.id, bookmark.id)];
   if (vis) baseCond.push(vis);
 
-  const sameCatIds: string[] = [];
-  if (bookmark.categoryId) {
+  const relatedIds: string[] = [];
+
+  const [source] = await db
+    .select({ embedding: bookmarks.embedding })
+    .from(bookmarks)
+    .where(eq(bookmarks.id, bookmark.id))
+    .limit(1);
+
+  if (source?.embedding && source.embedding.length > 0) {
+    const vecLiteral = `[${source.embedding.join(",")}]`;
+    const nearest = await db
+      .select({ id: bookmarks.id })
+      .from(bookmarks)
+      .innerJoin(kinds, eq(bookmarks.kindId, kinds.id))
+      .where(and(...baseCond, isNotNull(bookmarks.embedding)))
+      .orderBy(sql`${bookmarks.embedding} <=> ${vecLiteral}::vector`)
+      .limit(3);
+    relatedIds.push(...nearest.map((r) => r.id));
+  }
+
+  if (relatedIds.length < 3 && bookmark.categoryId) {
     const sameCat = await db
       .select({ id: bookmarks.id })
       .from(bookmarks)
       .innerJoin(kinds, eq(bookmarks.kindId, kinds.id))
-      .where(and(...baseCond, eq(bookmarks.categoryId, bookmark.categoryId)))
+      .where(
+        and(
+          ...baseCond,
+          eq(bookmarks.categoryId, bookmark.categoryId),
+          relatedIds.length > 0
+            ? sql`${bookmarks.id} NOT IN (${sql.join(
+                relatedIds.map((id) => sql`${id}`),
+                sql`, `
+              )})`
+            : undefined
+        )
+      )
       .orderBy(desc(bookmarks.createdAt))
-      .limit(3);
-    sameCatIds.push(...sameCat.map((r) => r.id));
+      .limit(3 - relatedIds.length);
+    relatedIds.push(...sameCat.map((r) => r.id));
   }
 
-  if (sameCatIds.length < 3) {
+  if (relatedIds.length < 3) {
     const extra = await db
       .select({ id: bookmarks.id })
       .from(bookmarks)
@@ -481,23 +512,23 @@ export async function getRelatedBookmarks(
       .where(
         and(
           ...baseCond,
-          sameCatIds.length > 0
+          relatedIds.length > 0
             ? sql`${bookmarks.id} NOT IN (${sql.join(
-                sameCatIds.map((id) => sql`${id}`),
+                relatedIds.map((id) => sql`${id}`),
                 sql`, `
               )})`
             : undefined
         )
       )
       .orderBy(desc(bookmarks.createdAt))
-      .limit(3 - sameCatIds.length);
-    sameCatIds.push(...extra.map((r) => r.id));
+      .limit(3 - relatedIds.length);
+    relatedIds.push(...extra.map((r) => r.id));
   }
 
-  if (sameCatIds.length === 0) return [];
+  if (relatedIds.length === 0) return [];
   const all = await listBookmarks(viewer, { limit: 200 });
   const byId = new Map(all.map((b) => [b.id, b]));
-  return sameCatIds
+  return relatedIds
     .map((id) => byId.get(id))
     .filter((b): b is BookmarkItem => Boolean(b));
 }
