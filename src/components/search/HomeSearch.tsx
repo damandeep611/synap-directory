@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -33,6 +33,28 @@ type HomeSearchProps = {
   isAdmin: boolean;
   canSeePro: boolean;
 };
+
+const EXPLAIN_STORAGE_KEY = "devbin:explain-enabled";
+
+function parseExplainLine(
+  rawLine: string
+): { summary?: string; id?: string; why?: string } | null {
+  const trimmed = rawLine.trim();
+  if (!trimmed || trimmed.startsWith("```")) return null;
+  try {
+    const parsed = JSON.parse(trimmed) as Record<string, unknown>;
+    const summary =
+      typeof parsed.summary === "string" ? parsed.summary.trim() : undefined;
+    const id = typeof parsed.id === "string" ? parsed.id.trim() : undefined;
+    const why = typeof parsed.why === "string" ? parsed.why.trim() : undefined;
+    if (summary || (id && why)) {
+      return { summary, id, why };
+    }
+  } catch {
+    // Ignore malformed or partial JSON lines
+  }
+  return null;
+}
 
 const EXAMPLE_QUERIES = [
   {
@@ -77,8 +99,120 @@ export function HomeSearch({
   const [query, setQuery] = useState(initialQuery);
   const [scope, setScope] = useState(initialScope);
   const [explainEnabled, setExplainEnabled] = useState(false);
+  const [explainSummary, setExplainSummary] = useState<string | null>(null);
+  const [whyById, setWhyById] = useState<Record<string, string>>({});
+  const [isExplaining, setIsExplaining] = useState(false);
+  const [explainError, setExplainError] = useState(false);
 
   const selectedCategory = data.categories.find((c) => c.slug === scope);
+
+  useEffect(() => {
+    if (!canSeePro) return;
+    try {
+      const saved = window.localStorage.getItem(EXPLAIN_STORAGE_KEY);
+      if (saved === "true") {
+        setExplainEnabled(true);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [canSeePro]);
+
+  const hasQuery = initialQuery.trim().length > 0 && initialResult !== null;
+  const topExplainIds =
+    hasQuery && initialResult
+      ? initialResult.items.slice(0, 8).map((item) => item.id)
+      : [];
+  const topExplainIdsKey = topExplainIds.join(",");
+  const shouldExplain =
+    hasQuery && canSeePro && explainEnabled && topExplainIds.length > 0;
+
+  useEffect(() => {
+    if (!shouldExplain) {
+      setExplainSummary(null);
+      setWhyById({});
+      setIsExplaining(false);
+      setExplainError(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    const ids = topExplainIdsKey ? topExplainIdsKey.split(",") : [];
+
+    setExplainSummary(null);
+    setWhyById({});
+    setIsExplaining(true);
+    setExplainError(false);
+
+    async function runExplain() {
+      let gotAny = false;
+      try {
+        const res = await fetch("/api/explain", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            query: initialQuery.trim(),
+            ids,
+          }),
+          signal: controller.signal,
+        });
+
+        if (!res.ok || !res.body) {
+          if (!controller.signal.aborted) setExplainError(true);
+          return;
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        const applyParsed = (rawLine: string) => {
+          const parsed = parseExplainLine(rawLine);
+          if (!parsed) return;
+          if (parsed.summary) {
+            gotAny = true;
+            setExplainSummary(parsed.summary);
+          }
+          if (parsed.id && parsed.why) {
+            gotAny = true;
+            const id = parsed.id;
+            const why = parsed.why;
+            setWhyById((prev) => ({ ...prev, [id]: why }));
+          }
+        };
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split(/\r?\n/);
+          buffer = lines.pop() ?? "";
+          for (const line of lines) {
+            applyParsed(line);
+          }
+        }
+
+        buffer += decoder.decode();
+        if (buffer.trim()) {
+          applyParsed(buffer);
+        }
+
+        if (!controller.signal.aborted && !gotAny) {
+          setExplainError(true);
+        }
+      } catch (err) {
+        if (err instanceof Error && err.name === "AbortError") return;
+        if (!controller.signal.aborted) setExplainError(true);
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsExplaining(false);
+        }
+      }
+    }
+
+    runExplain();
+    return () => controller.abort();
+  }, [shouldExplain, initialQuery, topExplainIdsKey]);
 
   function navigateSearch(nextQuery: string, nextScope: string) {
     const trimmed = nextQuery.trim();
@@ -120,7 +254,7 @@ export function HomeSearch({
     window.open(item.url, "_blank", "noopener,noreferrer");
   }
 
-  const hasQuery = initialQuery.trim().length > 0 && initialResult !== null;
+  const showExplainSwitch = canSeePro && explainEnabled;
 
   return (
     <div className="px-5 sm:px-9 pt-4 pb-16">
@@ -225,7 +359,19 @@ export function HomeSearch({
             disabled={!canSeePro}
             title={!canSeePro ? "Sign in to get an explanation" : undefined}
             onClick={() => {
-              if (canSeePro) setExplainEnabled((prev) => !prev);
+              if (!canSeePro) return;
+              setExplainEnabled((prev) => {
+                const next = !prev;
+                try {
+                  window.localStorage.setItem(
+                    EXPLAIN_STORAGE_KEY,
+                    next ? "true" : "false"
+                  );
+                } catch {
+                  // Ignore storage access errors
+                }
+                return next;
+              });
             }}
             className={`inline-flex items-center gap-2 h-[30px] px-2.5 rounded-[8px] border text-[12.5px] transition-colors ${
               !canSeePro
@@ -315,6 +461,36 @@ export function HomeSearch({
             </button>
           </div>
 
+          {showExplainSwitch && initialResult.items.length > 0 && (
+            <>
+              {explainError ? (
+                <p className="m-0 text-[12.5px] text-[var(--text-3)]">
+                  Couldn&apos;t generate an explanation
+                </p>
+              ) : isExplaining || explainSummary ? (
+                <div className="bg-[var(--bg-raised)] border border-[rgba(139,140,248,0.24)] rounded-[14px] px-[18px] py-4 flex flex-col gap-2">
+                  <div className="flex items-center gap-2 text-[12.5px] font-medium text-[var(--accent-text)]">
+                    <Sparkles size={13} strokeWidth={2} />
+                    <span>devbin&apos;s take</span>
+                  </div>
+                  {explainSummary ? (
+                    <p className="m-0 text-[14.5px] leading-[1.65] text-[var(--text-1)]/90">
+                      {explainSummary}
+                    </p>
+                  ) : (
+                    <div
+                      className="flex flex-col gap-2 py-0.5"
+                      aria-label="Generating explanation"
+                    >
+                      <div className="h-3.5 w-11/12 rounded bg-white/[0.07] animate-pulse" />
+                      <div className="h-3.5 w-4/5 rounded bg-white/[0.07] animate-pulse" />
+                    </div>
+                  )}
+                </div>
+              ) : null}
+            </>
+          )}
+
           {initialResult.items.length === 0 ? (
             <div className="rounded-[12px] bg-[var(--bg-card)] border border-[var(--border)] p-8 text-center">
               <p className="m-0 text-[14px] text-[var(--text-2)]">
@@ -367,10 +543,16 @@ export function HomeSearch({
                           )}
                         </div>
 
-                        {item.description && (
-                          <p className="m-0 text-[13px] leading-[1.45] text-[var(--text-2)] line-clamp-1">
-                            {item.description}
+                        {showExplainSwitch && whyById[item.id] ? (
+                          <p className="m-0 text-[13.5px] leading-[1.5] text-[#c8c8cd]">
+                            {whyById[item.id]}
                           </p>
+                        ) : (
+                          item.description && (
+                            <p className="m-0 text-[13px] leading-[1.45] text-[var(--text-2)] line-clamp-1">
+                              {item.description}
+                            </p>
+                          )
                         )}
 
                         {item.categoryBreadcrumb && (

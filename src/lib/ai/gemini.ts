@@ -123,3 +123,141 @@ export async function embed(
 
   return l2Normalize(numeric);
 }
+
+export async function streamExplanation(
+  systemInstruction: string,
+  userMessage: string,
+  signal?: AbortSignal
+): Promise<ReadableStream<Uint8Array>> {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    throw new GeminiError("GEMINI_API_KEY is not configured", {
+      code: "MISSING_API_KEY",
+    });
+  }
+
+  const model = getGeminiChatModel();
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
+
+  const timeoutSignal = AbortSignal.timeout(25_000);
+  const combinedSignal = signal
+    ? AbortSignal.any([signal, timeoutSignal])
+    : timeoutSignal;
+
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "x-goog-api-key": apiKey,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemInstruction }] },
+        contents: [{ role: "user", parts: [{ text: userMessage }] }],
+        generationConfig: {
+          temperature: 0.4,
+          maxOutputTokens: 600,
+        },
+      }),
+      signal: combinedSignal,
+    });
+  } catch (err) {
+    const isTimeout =
+      err instanceof Error &&
+      (err.name === "TimeoutError" || err.name === "AbortError");
+    throw new GeminiError(
+      isTimeout ? "Gemini explanation request timed out" : "Gemini network error",
+      {
+        code: isTimeout ? "TIMEOUT" : "NETWORK_ERROR",
+        cause: err,
+      }
+    );
+  }
+
+  if (!res.ok) {
+    let detail = "";
+    try {
+      detail = await res.text();
+    } catch {
+      detail = "";
+    }
+    throw new GeminiError(
+      `Gemini API error (${res.status})${detail ? `: ${detail.slice(0, 200)}` : ""}`,
+      {
+        status: res.status,
+        code: "HTTP_ERROR",
+      }
+    );
+  }
+
+  if (!res.body) {
+    throw new GeminiError("Gemini response has no body", {
+      code: "INVALID_RESPONSE",
+    });
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  const encoder = new TextEncoder();
+
+  return new ReadableStream<Uint8Array>({
+    async start(controller) {
+      let buffer = "";
+
+      function emitSseLine(rawLine: string) {
+        const line = rawLine.trim();
+        if (!line.startsWith("data:")) return;
+        const payload = line.slice(5).trim();
+        if (!payload || payload === "[DONE]") return;
+        try {
+          const parsed = JSON.parse(payload) as {
+            candidates?: Array<{
+              content?: {
+                parts?: Array<{ text?: string }>;
+              };
+            }>;
+          };
+          const parts = parsed.candidates?.[0]?.content?.parts;
+          if (!Array.isArray(parts)) return;
+          for (const part of parts) {
+            if (typeof part.text === "string" && part.text.length > 0) {
+              controller.enqueue(encoder.encode(part.text));
+            }
+          }
+        } catch {
+          // Ignore malformed SSE JSON chunks
+        }
+      }
+
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split(/\r?\n/);
+          buffer = lines.pop() ?? "";
+          for (const line of lines) {
+            emitSseLine(line);
+          }
+        }
+        buffer += decoder.decode();
+        if (buffer.trim()) {
+          emitSseLine(buffer);
+        }
+        controller.close();
+      } catch (err) {
+        if (signal?.aborted) {
+          controller.close();
+          return;
+        }
+        controller.error(err);
+      } finally {
+        reader.releaseLock();
+      }
+    },
+    cancel() {
+      reader.cancel().catch(() => undefined);
+    },
+  });
+}

@@ -14,7 +14,7 @@ Read this at the start of every session. Update it at the end of every phase, be
 
 ## Current state
 - **Branch:** `rebuild`.
-- **Next phase:** Phase 12 (AI explanation).
+- **Next phase:** Phase 13 (Thumbnails, polish, docs and switch-over).
 - **Branch database** (`DATABASE_URL`): migrated (2 migrations), pgvector enabled. Contents: 151 bookmarks, 29 categories, 9 kinds, 21 tags, 66 bookmark–tag links, 1 admin, 151 embeddings. Verified 2026-11-28.
 - **Live database** (`LIVE_DATABASE_URL`): untouched; old schema, 155 bookmarks. Becomes obsolete at the Phase 13 switch-over.
 - **Who runs database commands:** the owner only (see rule 9 in `phases/00-rules.md`).
@@ -34,11 +34,19 @@ Read this at the start of every session. Update it at the end of every phase, be
 | — Owner review of Part B | — | done | — | Proceeded to Part C at owner's request. |
 | 9 ⌘K palette | C | done | `8de1714` | `CommandPalette`, `GET /api/search?mode=quick`, `quickSearch` query, `?p=` prompt deep-link. |
 | 10 Suggest a link | C | done | `5895645` | `/suggest` form with honeypot + IP rate limit, `/manage?view=suggestions` review queue, palette action. |
-| 11 AI search & home | C | done | `pending` | Gemini embeddings, `hybridSearch` (RRF + LRU cache), `/` home + AI search UI, vector Related & Quick-add suggestions; all 151 bookmarks embedded. |
-| 12 AI explanation | C | todo | — | |
+| 11 AI search & home | C | done | `31121be` | Gemini embeddings, `hybridSearch` (RRF + LRU cache), `/` home + AI search UI, vector Related & Quick-add suggestions; all 151 bookmarks embedded. |
+| 12 AI explanation | C | done | `pending` | `POST /api/explain` SSE-to-text stream (`admin`/`pro`, 30/day pro rate limit), Appendix D JSONL prompt, progressive `devbin's take` card & `why` lines in `HomeSearch`, `localStorage` switch persistence. |
 | 13 Polish & switch-over | C | todo | — | Owner runs `bun run db:thumbnails` and does the switch-over. |
 
 ## Session notes
+### 2026-11-28: Phase 12 — AI explanation (admin and Pro only)
+- Added `streamExplanation` in `src/lib/ai/gemini.ts` (`POST ...:streamGenerateContent?alt=sse`, `temperature: 0.4`, `maxOutputTokens: 600`, abort-aware SSE-to-plain-text `ReadableStream`).
+- Added visibility-aware `getBookmarksByIdsForExplain` in `src/lib/queries/bookmarks.ts` (includes both library and prompt bookmarks).
+- Built `POST /api/explain` (`src/app/api/explain/route.ts`) with `zod` validation (max 10 ids), `admin`/`pro` gate (403 otherwise), `pro` daily rate limit (30/day via `explain:<userId>:<YYYY-MM-DD>`), and Appendix D JSON Lines prompt.
+- Updated `src/components/search/HomeSearch.tsx` to persist the Explain switch in `localStorage` (`devbin:explain-enabled`), stream `/api/explain` for the top 8 results, show a shimmer while waiting, progressively render **devbin's take** and per-row `why` lines, and gracefully hide the card with an error message on failure.
+- Updated Phase 11 commit hash in `PROGRESS.md` to `31121be`.
+- Verified `bun run lint`, `bunx tsc --noEmit`, and `bun run build` all pass cleanly.
+
 ### 2026-11-28: Phase 11 — Embeddings, hybrid search and the home page
 - Built `src/lib/ai/gemini.ts` (`embed`, `GeminiError`, `getGeminiEmbedModel`, `getGeminiChatModel`) and `src/lib/ai/embedding-text.ts` (`buildEmbeddingText`, `reembedBookmarks`), and wired background `after()` re-embedding into `src/lib/actions/bookmarks.ts` and `src/lib/actions/taxonomy.ts`.
 - Created `scripts/embed-all.ts` (`db:embed` in `package.json`) with `assertNotLiveDb()`, 5-per-batch processing, and 429 retry-with-backoff; owner ran `bun run db:embed` (101 embedded first run, remaining 50 completed second run).

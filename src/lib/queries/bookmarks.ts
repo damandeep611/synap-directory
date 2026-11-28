@@ -543,3 +543,74 @@ export async function getAllLibraryCategories(): Promise<CategoryOption[]> {
     depth: c.path.split("/").length - 1,
   }));
 }
+
+export type ExplainBookmarkInput = {
+  id: string;
+  title: string;
+  kindName: string;
+  categoryBreadcrumb: string | null;
+  description: string | null;
+  notes: string | null;
+};
+
+export async function getBookmarksByIdsForExplain(
+  viewer: Viewer,
+  ids: string[]
+): Promise<ExplainBookmarkInput[]> {
+  if (ids.length === 0) return [];
+
+  const allCats = await db
+    .select({
+      id: categories.id,
+      parentId: categories.parentId,
+      name: categories.name,
+    })
+    .from(categories);
+  const catById = new Map(allCats.map((c) => [c.id, c]));
+
+  function buildBreadcrumb(catId: string | null): string | null {
+    if (!catId) return null;
+    const names: string[] = [];
+    let cur = catById.get(catId);
+    while (cur) {
+      names.unshift(cur.name);
+      cur = cur.parentId ? catById.get(cur.parentId) : undefined;
+    }
+    return names.length > 0 ? names.join(" / ") : null;
+  }
+
+  const vis = visFilter(viewer);
+  const conditions = [inArray(bookmarks.id, ids)];
+  if (vis) conditions.push(vis);
+
+  const rows = await db
+    .select({
+      id: bookmarks.id,
+      title: bookmarks.title,
+      kindName: kinds.name,
+      categoryId: bookmarks.categoryId,
+      description: bookmarks.description,
+      notes: bookmarks.notes,
+    })
+    .from(bookmarks)
+    .innerJoin(kinds, eq(bookmarks.kindId, kinds.id))
+    .where(and(...conditions));
+
+  const byId = new Map(
+    rows.map((r) => [
+      r.id,
+      {
+        id: r.id,
+        title: r.title,
+        kindName: r.kindName,
+        categoryBreadcrumb: buildBreadcrumb(r.categoryId),
+        description: r.description,
+        notes: r.notes,
+      },
+    ])
+  );
+
+  return ids
+    .map((id) => byId.get(id))
+    .filter((b): b is ExplainBookmarkInput => Boolean(b));
+}
