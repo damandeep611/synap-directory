@@ -4,8 +4,10 @@ import { drizzle } from "drizzle-orm/neon-http";
 import { user, account } from "../src/db/schema/auth";
 import { eq } from "drizzle-orm";
 import { hashPassword } from "better-auth/crypto";
+import { assertNotLiveDb } from "./lib/guard";
 
 config({ path: ".env" });
+assertNotLiveDb();
 
 async function seedAdmin() {
     const adminEmail = process.env.ADMIN_EMAIL;

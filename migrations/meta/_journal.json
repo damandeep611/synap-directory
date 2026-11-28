@@ -5,15 +5,15 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1766372348225,
-      "tag": "0000_bumpy_steel_serpent",
+      "when": 1795849979007,
+      "tag": "0000_enable_pgvector",
       "breakpoints": true
     },
     {
       "idx": 1,
       "version": "7",
-      "when": 1766382570134,
-      "tag": "0001_magenta_genesis",
+      "when": 1795850016427,
+      "tag": "0001_init",
       "breakpoints": true
     }
   ]

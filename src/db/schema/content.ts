@@ -1,175 +1,129 @@
-import { pgTable, text, timestamp, integer } from "drizzle-orm/pg-core";
-import { relations } from "drizzle-orm";
+import { relations, sql, type SQL } from "drizzle-orm";
+import {
+  pgTable, pgEnum, text, timestamp, integer, boolean, vector, index, uniqueIndex,
+  primaryKey, customType, type AnyPgColumn,
+} from "drizzle-orm/pg-core";
 
-// 1. Resource Types (formerly "categories" table: Apps & Tools, Articles, etc.)
-export const resourceTypes = pgTable("resource_types", {
-  id: text("id").primaryKey(),
+const id = () => text("id").primaryKey().$defaultFn(() => crypto.randomUUID());
+const createdAt = () => timestamp("created_at", { withTimezone: true }).defaultNow().notNull();
+const updatedAt = () => timestamp("updated_at", { withTimezone: true }).defaultNow().notNull().$onUpdate(() => new Date());
+
+const tsvector = customType<{ data: string }>({ dataType: () => "tsvector" });
+
+export const categoryScope = pgEnum("category_scope", ["library", "prompts"]);
+export const visibility = pgEnum("visibility", ["public", "pro"]);
+export const suggestionStatus = pgEnum("suggestion_status", ["pending", "approved", "rejected"]);
+
+export const kinds = pgTable("kinds", {
+  id: id(),
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  icon: text("icon").notNull().default("bookmark"),
+  hasContent: boolean("has_content").notNull().default(false),
+  urlPattern: text("url_pattern"),
+  sortOrder: integer("sort_order").notNull().default(0),
+  createdAt: createdAt(),
 });
 
-// 2. Sidebar Sections (Headers like "Discover", "Directory", "Tech")
-export const sidebarSections = pgTable("sidebar_sections", {
-  id: text("id").primaryKey(),
-  title: text("title").notNull(),
-  slug: text("slug").notNull().unique(),
-  sortOrder: integer("sort_order").default(0).notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-});
-
-// 3. Categories (Items in Sidebar like "Web3", "AI", "Design")
 export const categories = pgTable("categories", {
-  id: text("id").primaryKey(),
+  id: id(),
+  parentId: text("parent_id").references((): AnyPgColumn => categories.id, { onDelete: "restrict" }),
+  scope: categoryScope("scope").notNull().default("library"),
+  name: text("name").notNull(),
+  slug: text("slug").notNull(),
+  path: text("path").notNull(),
+  description: text("description"),
+  icon: text("icon"),
+  color: text("color"),
+  sortOrder: integer("sort_order").notNull().default(0),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+}, (t) => [
+  uniqueIndex("categories_scope_path_unique").on(t.scope, t.path),
+  index("categories_parent_idx").on(t.parentId),
+]);
+
+export const tags = pgTable("tags", {
+  id: id(),
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
-  sectionId: text("section_id")
-    .references(() => sidebarSections.id, { onDelete: "cascade" }),
-  iconUrl: text("icon_url"),
-  iconName: text("icon_name"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdAt: createdAt(),
 });
 
-// 4. Bookmarks
 export const bookmarks = pgTable("bookmarks", {
-  id: text("id").primaryKey(),
-  resourceTypeId: text("resource_type_id")
-    .notNull()
-    .references(() => resourceTypes.id),
-  categoryId: text("category_id")
-    .references(() => categories.id),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  deletedAt: timestamp("deleted_at"),
-});
-
-// Extension: Apps & Tools
-export const appsAndTools = pgTable("apps_and_tools", {
-  id: text("id").primaryKey(),
-  bookmarkId: text("bookmark_id")
-    .notNull()
-    .references(() => bookmarks.id, { onDelete: "cascade" }),
-  url: text("url").notNull(),
-  toolName: text("tool_name").notNull(),
-  description: text("description"),
-  imageUrl: text("image_url"),
-});
-
-// Extension: Articles
-export const articles = pgTable("articles", {
-  id: text("id").primaryKey(),
-  bookmarkId: text("bookmark_id")
-    .notNull()
-    .references(() => bookmarks.id, { onDelete: "cascade" }),
-  url: text("url").notNull(),
+  id: id(),
+  legacyId: text("legacy_id").unique(),
+  kindId: text("kind_id").notNull().references(() => kinds.id, { onDelete: "restrict" }),
+  categoryId: text("category_id").references(() => categories.id, { onDelete: "set null" }),
   title: text("title").notNull(),
+  url: text("url"),
+  domain: text("domain"),
   description: text("description"),
+  notes: text("notes"),
+  content: text("content"),
   imageUrl: text("image_url"),
-});
+  visibility: visibility("visibility").notNull().default("public"),
+  pinnedAt: timestamp("pinned_at", { withTimezone: true }),
+  clickCount: integer("click_count").notNull().default(0),
+  copyCount: integer("copy_count").notNull().default(0),
+  embedding: vector("embedding", { dimensions: 768 }),
+  embeddedAt: timestamp("embedded_at", { withTimezone: true }),
+  searchTsv: tsvector("search_tsv").generatedAlwaysAs(
+    (): SQL => sql`setweight(to_tsvector('english', coalesce(${bookmarks.title}, '')), 'A') ||
+                   setweight(to_tsvector('english', coalesce(${bookmarks.description}, '')), 'B') ||
+                   setweight(to_tsvector('english', coalesce(${bookmarks.notes}, '')), 'B') ||
+                   setweight(to_tsvector('english', coalesce(${bookmarks.domain}, '')), 'C')`
+  ),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+}, (t) => [
+  uniqueIndex("bookmarks_url_unique").on(t.url).where(sql`${t.url} is not null`),
+  index("bookmarks_category_idx").on(t.categoryId),
+  index("bookmarks_kind_idx").on(t.kindId),
+  index("bookmarks_created_idx").on(t.createdAt),
+  index("bookmarks_search_idx").using("gin", t.searchTsv),
+  index("bookmarks_embedding_idx").using("hnsw", t.embedding.op("vector_cosine_ops")),
+]);
 
-// Extension: Markdown Posts
-export const markdownPosts = pgTable("markdown_posts", {
-  id: text("id").primaryKey(),
-  bookmarkId: text("bookmark_id")
-    .notNull()
-    .references(() => bookmarks.id, { onDelete: "cascade" }),
-  title: text("title").notNull(),
-  description: text("description").notNull(),
-  content: text("content").notNull(), 
-});
-
-// Tags Table (Scoped to Categories)
-export const tags = pgTable("tags", {
-  id: text("id").primaryKey(),
-  categoryId: text("category_id")
-    .notNull()
-    .references(() => categories.id, { onDelete: "cascade" }),
-  name: text("name").notNull(),
-  slug: text("slug").notNull(), 
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-});
-
-// Bookmark Tags Junction Table
 export const bookmarkTags = pgTable("bookmark_tags", {
-  bookmarkId: text("bookmark_id")
-    .notNull()
-    .references(() => bookmarks.id, { onDelete: "cascade" }),
-  tagId: text("tag_id")
-    .notNull()
-    .references(() => tags.id, { onDelete: "cascade" }),
-}, (t) => ({
-  pk: [t.bookmarkId, t.tagId],
-}));
+  bookmarkId: text("bookmark_id").notNull().references(() => bookmarks.id, { onDelete: "cascade" }),
+  tagId: text("tag_id").notNull().references(() => tags.id, { onDelete: "cascade" }),
+}, (t) => [
+  primaryKey({ columns: [t.bookmarkId, t.tagId] }),
+  index("bookmark_tags_tag_idx").on(t.tagId),
+]);
 
-// Relations
+export const suggestions = pgTable("suggestions", {
+  id: id(),
+  url: text("url").notNull(),
+  note: text("note"),
+  email: text("email"),
+  status: suggestionStatus("status").notNull().default("pending"),
+  ipHash: text("ip_hash"),
+  createdAt: createdAt(),
+  reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+});
 
-export const resourceTypesRelations = relations(resourceTypes, ({ many }) => ({
-  bookmarks: many(bookmarks),
-}));
+export const rateLimits = pgTable("rate_limits", {
+  key: text("key").primaryKey(),
+  count: integer("count").notNull().default(0),
+  windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
+});
 
-export const sidebarSectionsRelations = relations(sidebarSections, ({ many }) => ({
-  categories: many(categories),
-}));
-
+// relations
+export const kindsRelations = relations(kinds, ({ many }) => ({ bookmarks: many(bookmarks) }));
 export const categoriesRelations = relations(categories, ({ one, many }) => ({
-  section: one(sidebarSections, {
-    fields: [categories.sectionId],
-    references: [sidebarSections.id],
-  }),
+  parent: one(categories, { fields: [categories.parentId], references: [categories.id], relationName: "tree" }),
+  children: many(categories, { relationName: "tree" }),
   bookmarks: many(bookmarks),
-  tags: many(tags),
 }));
-
 export const bookmarksRelations = relations(bookmarks, ({ one, many }) => ({
-  resourceType: one(resourceTypes, {
-    fields: [bookmarks.resourceTypeId],
-    references: [resourceTypes.id],
-  }),
-  category: one(categories, {
-    fields: [bookmarks.categoryId],
-    references: [categories.id],
-  }),
-  appsAndTool: one(appsAndTools),
-  article: one(articles),
-  markdownPost: one(markdownPosts),
+  kind: one(kinds, { fields: [bookmarks.kindId], references: [kinds.id] }),
+  category: one(categories, { fields: [bookmarks.categoryId], references: [categories.id] }),
   tags: many(bookmarkTags),
 }));
-
-export const appsAndToolsRelations = relations(appsAndTools, ({ one }) => ({
-  bookmark: one(bookmarks, {
-    fields: [appsAndTools.bookmarkId],
-    references: [bookmarks.id],
-  }),
-}));
-
-export const articlesRelations = relations(articles, ({ one }) => ({
-  bookmark: one(bookmarks, {
-    fields: [articles.bookmarkId],
-    references: [bookmarks.id],
-  }),
-}));
-
-export const markdownPostsRelations = relations(markdownPosts, ({ one }) => ({
-  bookmark: one(bookmarks, {
-    fields: [markdownPosts.bookmarkId],
-    references: [bookmarks.id],
-  }),
-}));
-
-export const tagsRelations = relations(tags, ({ one, many }) => ({
-  category: one(categories, {
-    fields: [tags.categoryId],
-    references: [categories.id],
-  }),
-  bookmarks: many(bookmarkTags),
-}));
-
+export const tagsRelations = relations(tags, ({ many }) => ({ bookmarks: many(bookmarkTags) }));
 export const bookmarkTagsRelations = relations(bookmarkTags, ({ one }) => ({
-  bookmark: one(bookmarks, {
-    fields: [bookmarkTags.bookmarkId],
-    references: [bookmarks.id],
-  }),
-  tag: one(tags, {
-    fields: [bookmarkTags.tagId],
-    references: [tags.id],
-  }),
+  bookmark: one(bookmarks, { fields: [bookmarkTags.bookmarkId], references: [bookmarks.id] }),
+  tag: one(tags, { fields: [bookmarkTags.tagId], references: [tags.id] }),
 }));

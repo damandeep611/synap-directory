@@ -3,8 +3,10 @@ import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import { user, account, session } from "../src/db/schema/auth";
 import { eq } from "drizzle-orm";
+import { assertNotLiveDb } from "./lib/guard";
 
 config({ path: ".env" });
+assertNotLiveDb();
 
 async function deleteAdmin() {
     const adminEmail = process.env.ADMIN_EMAIL;
