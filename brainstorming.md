@@ -117,4 +117,4 @@ Use **embeddings for search** and call an **LLM only for the optional explanatio
 - **Implementing agent:** Gemini CLI. `GEMINI.md` gets rewritten as working rules that point to the plan.
 
 ## Open TODOs
-- None. The build plan is in `phases/` (rules, parts A/B/C, appendix), and status is in `PROGRESS.md`. The owner runs every database command.
+- The rebuild (phases 0–13) is done. The current task is in `phase.md`: obsidian theme, instant home navigation and the animated home search. The owner runs every database command.

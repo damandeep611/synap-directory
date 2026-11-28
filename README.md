@@ -49,7 +49,7 @@ A curated personal library of developer tools, libraries, repos, models, article
 
 ## Project docs
 
-- [phases/](phases/) — Rebuild build plan and rules
-- [PROGRESS.md](PROGRESS.md) — Phase status, session notes, and owner DB steps
+- [phase.md](phase.md) — Current task for the coding agent (theme, navigation speed, home search)
+- [guide.md](guide.md) — Owner's guide to how the scripts and systems work
 - [brainstorming.md](brainstorming.md) — Product background and design decisions
 - [CODEBASE.md](CODEBASE.md) — Architecture, data model, and security rules
