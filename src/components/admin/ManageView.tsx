@@ -340,7 +340,7 @@ export function ManageView({ data, initialView }: ManageViewProps) {
         <button
           type="button"
           onClick={handleExportJson}
-          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[8px] border border-white/[0.09] text-[13px] text-[#d4d4d8] hover:bg-white/[0.05] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[8px] border border-white/[0.09] text-[13px] text-[var(--text-soft)] hover:bg-white/[0.05] transition-colors cursor-pointer"
         >
           <Download className="size-3.5" />
           Export JSON
@@ -357,7 +357,7 @@ export function ManageView({ data, initialView }: ManageViewProps) {
       </div>
 
       {data.counts.attention > 0 && (
-        <div className="flex items-center gap-2.5 flex-wrap mx-6 md:mx-8 mt-5 px-3.5 py-2.5 rounded-[10px] bg-[color-mix(in_srgb,var(--warn)_7%,transparent)] border border-[color-mix(in_srgb,var(--warn)_20%,transparent)] text-[13px] text-[#e8d5b5]">
+        <div className="flex items-center gap-2.5 flex-wrap mx-6 md:mx-8 mt-5 px-3.5 py-2.5 rounded-[10px] bg-[color-mix(in_srgb,var(--warn)_7%,transparent)] border border-[color-mix(in_srgb,var(--warn)_20%,transparent)] text-[13px] text-[var(--warn-text)]">
           <AlertCircle className="size-[15px] text-[var(--warn)] shrink-0" />
           <span className="flex-1">
             {data.counts.attention} bookmark
@@ -367,7 +367,7 @@ export function ManageView({ data, initialView }: ManageViewProps) {
           <button
             type="button"
             onClick={() => setView("attention")}
-            className="h-[26px] px-2.5 rounded-[6px] bg-[color-mix(in_srgb,var(--warn)_16%,transparent)] text-[#f3d9ab] text-[12.5px] font-medium hover:bg-[color-mix(in_srgb,var(--warn)_24%,transparent)] transition-colors cursor-pointer"
+            className="h-[26px] px-2.5 rounded-[6px] bg-[color-mix(in_srgb,var(--warn)_16%,transparent)] text-[var(--warn-text)] text-[12.5px] font-medium hover:bg-[color-mix(in_srgb,var(--warn)_24%,transparent)] transition-colors cursor-pointer"
           >
             Review them
           </button>

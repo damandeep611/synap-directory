@@ -5,7 +5,6 @@ import {
   bookmarkTags,
   categories,
   kinds,
-  tags,
 } from "@/db/schema/content";
 import type { Viewer } from "@/lib/viewer";
 
@@ -44,22 +43,17 @@ export async function getHomeData(viewer: Viewer): Promise<HomeData> {
     : eq(bookmarks.visibility, "public");
 
   const [
-    totalRows,
-    tagCountRows,
+    countsRows,
     recentRows,
     allCategories,
     categoryCountsRows,
   ] = await Promise.all([
     db
-      .select({ count: sql<number>`count(*)::int` })
-      .from(bookmarks)
-      .where(visWhere),
-    db
-      .select({ count: sql<number>`count(distinct ${tags.id})::int` })
-      .from(tags)
-      .innerJoin(bookmarkTags, eq(tags.id, bookmarkTags.tagId))
-      .innerJoin(bookmarks, eq(bookmarkTags.bookmarkId, bookmarks.id))
-      .where(visWhere),
+      .select({
+        bookmarkCount: sql<number>`(SELECT count(*)::int FROM ${bookmarks} WHERE ${visWhere ?? sql`true`})`,
+        tagCount: sql<number>`(SELECT count(distinct ${bookmarkTags.tagId})::int FROM ${bookmarkTags} INNER JOIN ${bookmarks} ON ${eq(bookmarkTags.bookmarkId, bookmarks.id)} WHERE ${visWhere ?? sql`true`})`,
+      })
+      .from(sql`(SELECT 1) AS _counts`),
     db
       .select({
         id: bookmarks.id,
@@ -142,8 +136,8 @@ export async function getHomeData(viewer: Viewer): Promise<HomeData> {
     });
 
   return {
-    bookmarkCount: Number(totalRows[0]?.count ?? 0),
-    tagCount: Number(tagCountRows[0]?.count ?? 0),
+    bookmarkCount: Number(countsRows[0]?.bookmarkCount ?? 0),
+    tagCount: Number(countsRows[0]?.tagCount ?? 0),
     recent: recentRows.map((r) => ({
       ...r,
       createdAt: r.createdAt.toISOString(),

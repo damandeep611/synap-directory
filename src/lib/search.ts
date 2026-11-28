@@ -24,6 +24,7 @@ export type HybridSearchItem = {
   categoryColor: string | null;
   description: string | null;
   notes: string | null;
+  imageUrl: string | null;
   tags: string[];
   visibility: "public" | "pro";
 };
@@ -98,7 +99,8 @@ export async function hybridSearch(
     .leftJoin(categories, eq(bookmarks.categoryId, categories.id))
     .where(and(visWhere, scopeWhere, or(ftsMatch, titleMatch)))
     .orderBy(desc(rankExpr), desc(bookmarks.clickCount))
-    .limit(30);
+    .limit(30)
+    .execute();
 
   let degraded = false;
   let vectorPromise: Promise<{ id: string }[]>;
@@ -114,7 +116,8 @@ export async function hybridSearch(
       .leftJoin(categories, eq(bookmarks.categoryId, categories.id))
       .where(and(visWhere, scopeWhere, isNotNull(bookmarks.embedding)))
       .orderBy(distanceExpr)
-      .limit(30);
+      .limit(30)
+      .execute();
   } catch (err) {
     console.warn("Hybrid search embedding failed, falling back to keyword-only:", err);
     degraded = true;
@@ -164,6 +167,7 @@ export async function hybridSearch(
         domain: bookmarks.domain,
         description: bookmarks.description,
         notes: bookmarks.notes,
+        imageUrl: bookmarks.imageUrl,
         visibility: bookmarks.visibility,
         categoryId: bookmarks.categoryId,
         kindName: kinds.name,
@@ -244,6 +248,7 @@ export async function hybridSearch(
       categoryColor: cat.topColor,
       description: row.description,
       notes: row.notes,
+      imageUrl: row.imageUrl,
       tags: tagsByBookmark.get(row.id) ?? [],
       visibility: row.visibility,
     });

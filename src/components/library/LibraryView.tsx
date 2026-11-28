@@ -286,7 +286,7 @@ export function LibraryView({
           </PopoverTrigger>
           <PopoverContent
             align="start"
-            className="w-[220px] p-1.5 bg-[#19191c] border-white/[0.09] rounded-[11px] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.7)] max-h-72 overflow-y-auto"
+            className="w-[220px] p-1.5 bg-[var(--bg-popover)] border-white/[0.09] rounded-[11px] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.7)] max-h-72 overflow-y-auto"
           >
             <div className="px-2 py-1.5 text-[11.5px] text-[var(--text-4)]">
               Tag
@@ -303,7 +303,7 @@ export function LibraryView({
                     key={tag.id}
                     type="button"
                     onClick={() => toggleTag(tag.slug)}
-                    className="w-full flex items-center gap-2.5 h-[30px] px-2 rounded-[7px] text-[#d4d4d8] hover:bg-white/[0.04] text-[13px] text-left cursor-pointer transition-colors"
+                    className="w-full flex items-center gap-2.5 h-[30px] px-2 rounded-[7px] text-[var(--text-soft)] hover:bg-white/[0.04] text-[13px] text-left cursor-pointer transition-colors"
                   >
                     <span
                       className={`w-3.5 h-3.5 rounded-[4px] flex items-center justify-center border ${

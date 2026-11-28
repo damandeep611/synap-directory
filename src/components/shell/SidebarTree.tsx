@@ -136,8 +136,8 @@ export function SidebarTree({
               isActive
                 ? "bg-[var(--bg-hover)] text-white font-medium shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]"
                 : depth === 0
-                  ? "text-[#e8e8eb] font-medium hover:bg-[var(--bg-hover)]/60"
-                  : "text-[#b8b8bf] font-normal hover:bg-[var(--bg-hover)]/60 hover:text-[#e8e8eb]"
+                  ? "text-[var(--text-nav)] font-medium hover:bg-[var(--bg-hover)]/60"
+                  : "text-[var(--text-2)] font-normal hover:bg-[var(--bg-hover)]/60 hover:text-[var(--text-nav)]"
             }`}
           >
             {guides.map((leftPx, idx) => (

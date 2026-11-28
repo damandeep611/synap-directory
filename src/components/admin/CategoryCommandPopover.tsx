@@ -117,7 +117,7 @@ export function CategoryCommandPopover({
         className={cn(
           "flex w-full items-center gap-[9px] h-[30px] pr-2 rounded-[7px] text-left text-[13px] transition-colors cursor-pointer",
           "hover:bg-[rgba(255,255,255,0.05)]",
-          isTop ? "text-[#e8e8eb]" : "text-[#c8c8cd]",
+          isTop ? "text-[var(--text-nav)]" : "text-[var(--text-body)]",
           isSelected && "bg-[var(--accent-soft)] text-[var(--accent-text)]"
         )}
       >

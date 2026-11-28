@@ -53,7 +53,7 @@ export function BookmarkList({
                 }}
                 className="flex items-center gap-3 min-w-0 no-underline text-inherit"
               >
-                <span className="w-7 h-7 shrink-0 rounded-[7px] bg-[var(--bg-hover)] border border-white/[0.06] flex items-center justify-center text-[12px] font-semibold text-[#d4d4d8]">
+                <span className="w-7 h-7 shrink-0 rounded-[7px] bg-[var(--bg-hover)] border border-white/[0.06] flex items-center justify-center text-[12px] font-semibold text-[var(--text-soft)]">
                   {initial}
                 </span>
                 <span className="flex flex-col min-w-0">

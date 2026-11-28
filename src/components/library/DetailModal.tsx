@@ -117,7 +117,7 @@ export function DetailModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-[9px] bg-[#18181b]/90 border border-white/10 text-[#d4d4d8] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)] transition-colors cursor-pointer"
+            className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-[9px] bg-[var(--bg-overlay)] border border-white/10 text-[var(--text-soft)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)] transition-colors cursor-pointer"
           >
             <X size={14} strokeWidth={2.2} />
           </button>
@@ -125,7 +125,7 @@ export function DetailModal({
 
         {/* Header */}
         <div className="px-6 pt-5 flex items-start gap-3.5 flex-wrap">
-          <span className="w-10 h-10 shrink-0 rounded-[11px] bg-[#2a2f45] text-[#9db7f7] flex items-center justify-center text-[17px] font-bold">
+          <span className="w-10 h-10 shrink-0 rounded-[11px] bg-[color-mix(in_srgb,var(--cat-blue)_16%,var(--bg-panel))] text-[var(--cat-blue)] flex items-center justify-center text-[17px] font-bold">
             {initial}
           </span>
 
@@ -146,7 +146,7 @@ export function DetailModal({
                 onClick={handleCopy}
                 aria-label={copied ? "Link copied" : "Copy link"}
                 className="w-9 h-9 flex items-center justify-center border border-white/10 rounded-[9px] bg-transparent hover:bg-white/[0.06] transition-colors cursor-pointer"
-                style={{ color: copied ? "var(--success)" : "#d4d4d8" }}
+                style={{ color: copied ? "var(--success)" : "var(--text-soft)" }}
               >
                 {copied ? (
                   <Check size={15} strokeWidth={2.6} />
@@ -160,7 +160,7 @@ export function DetailModal({
               <button
                 type="button"
                 onClick={() => toast.info("Quick-edit opens in Phase 6")}
-                className="h-9 flex items-center px-3 border border-white/10 rounded-[9px] text-[13.5px] text-[#d4d4d8] hover:bg-white/[0.06] transition-colors cursor-pointer"
+                className="h-9 flex items-center px-3 border border-white/10 rounded-[9px] text-[13.5px] text-[var(--text-soft)] hover:bg-white/[0.06] transition-colors cursor-pointer"
               >
                 Edit
               </button>
@@ -187,7 +187,7 @@ export function DetailModal({
 
         {/* Description */}
         {bookmark.description && (
-          <p className="mx-6 mt-3.5 mb-0 text-[14.5px] leading-[1.6] text-[#d4d4d8]">
+          <p className="mx-6 mt-3.5 mb-0 text-[14.5px] leading-[1.6] text-[var(--text-soft)]">
             {bookmark.description}
           </p>
         )}
@@ -196,11 +196,11 @@ export function DetailModal({
         <div className="px-6 pt-5 flex gap-4 flex-wrap">
           <div className="flex-[999_1_320px] min-w-0 flex flex-col gap-4">
             {bookmark.notes && bookmark.notes.trim() !== "" && (
-              <div className="flex flex-col gap-2 px-4 py-3.5 rounded-[12px] bg-[#252529] border border-white/[0.06]">
+              <div className="flex flex-col gap-2 px-4 py-3.5 rounded-[12px] bg-[var(--bg-card-hover)] border border-white/[0.06]">
                 <span className="text-[12.5px] font-medium text-[var(--text-3)]">
                   When to use it
                 </span>
-                <p className="m-0 text-[14px] leading-[1.6] text-[#e8e8eb]">
+                <p className="m-0 text-[14px] leading-[1.6] text-[var(--text-nav)]">
                   {bookmark.notes}
                 </p>
               </div>
@@ -213,7 +213,7 @@ export function DetailModal({
                     key={tag.id}
                     href={`/library?tags=${encodeURIComponent(tag.slug)}`}
                     onClick={onClose}
-                    className="h-[26px] inline-flex items-center px-2.5 rounded-[7px] bg-[var(--bg-hover)] hover:bg-white/10 text-[12.5px] text-[#d4d4d8] no-underline transition-colors"
+                    className="h-[26px] inline-flex items-center px-2.5 rounded-[7px] bg-[var(--bg-hover)] hover:bg-white/10 text-[12.5px] text-[var(--text-soft)] no-underline transition-colors"
                   >
                     {tag.name}
                   </Link>
@@ -237,7 +237,7 @@ export function DetailModal({
                   <Link
                     href={`/c/${bookmark.categoryPath}`}
                     onClick={onClose}
-                    className="truncate no-underline text-[#d4d4d8] hover:text-[var(--text-1)]"
+                    className="truncate no-underline text-[var(--text-soft)] hover:text-[var(--text-1)]"
                   >
                     {bookmark.categoryBreadcrumb}
                   </Link>
@@ -248,17 +248,17 @@ export function DetailModal({
             </dd>
 
             <dt className="text-[var(--text-4)]">Kind</dt>
-            <dd className="m-0 text-[#d4d4d8]">{bookmark.kindName}</dd>
+            <dd className="m-0 text-[var(--text-soft)]">{bookmark.kindName}</dd>
 
             <dt className="text-[var(--text-4)]">Added</dt>
-            <dd className="m-0 text-[#d4d4d8]">
+            <dd className="m-0 text-[var(--text-soft)]">
               {formatAddedLong(bookmark.createdAt)}
             </dd>
 
             {isAdmin && (
               <>
                 <dt className="text-[var(--text-4)]">Visibility</dt>
-                <dd className="m-0 text-[#d4d4d8] capitalize">
+                <dd className="m-0 text-[var(--text-soft)] capitalize">
                   {bookmark.visibility}
                 </dd>
               </>
@@ -279,7 +279,7 @@ export function DetailModal({
                 onClick={() => onSelectId(rel.id)}
                 className="flex items-center gap-3 px-2.5 py-2 -mx-2.5 rounded-[10px] hover:bg-white/[0.06] transition-colors text-left cursor-pointer"
               >
-                <span className="w-[30px] h-[30px] shrink-0 rounded-[8px] bg-[var(--bg-chip)] flex items-center justify-center text-[12.5px] font-semibold text-[#e8e8eb]">
+                <span className="w-[30px] h-[30px] shrink-0 rounded-[8px] bg-[var(--bg-chip)] flex items-center justify-center text-[12.5px] font-semibold text-[var(--text-nav)]">
                   {(rel.title.trim()[0] ?? "?").toUpperCase()}
                 </span>
                 <span className="flex-1 min-w-0 flex flex-col gap-px">
@@ -301,21 +301,21 @@ export function DetailModal({
         )}
 
         {/* Footer keyboard hints */}
-        <div className="flex items-center gap-3.5 flex-wrap mt-3 px-6 py-[11px] border-t border-[var(--border)] bg-[#1c1c1f] text-[12px] text-[var(--text-3)]">
+        <div className="flex items-center gap-3.5 flex-wrap mt-3 px-6 py-[11px] border-t border-[var(--border)] bg-[var(--bg-sunken)] text-[12px] text-[var(--text-3)]">
           <span className="flex items-center gap-1.5">
-            <kbd className="font-mono text-[10.5px] px-[5px] py-px rounded-[4px] bg-[var(--bg-chip)] text-[#d4d4d8]">
+            <kbd className="font-mono text-[10.5px] px-[5px] py-px rounded-[4px] bg-[var(--bg-chip)] text-[var(--text-soft)]">
               esc
             </kbd>
             Close
           </span>
           <span className="flex items-center gap-1.5">
-            <kbd className="font-mono text-[10.5px] px-[5px] py-px rounded-[4px] bg-[var(--bg-chip)] text-[#d4d4d8]">
+            <kbd className="font-mono text-[10.5px] px-[5px] py-px rounded-[4px] bg-[var(--bg-chip)] text-[var(--text-soft)]">
               ←→
             </kbd>
             Previous / next
           </span>
           <span className="flex items-center gap-1.5">
-            <kbd className="font-mono text-[10.5px] px-[5px] py-px rounded-[4px] bg-[var(--bg-chip)] text-[#d4d4d8]">
+            <kbd className="font-mono text-[10.5px] px-[5px] py-px rounded-[4px] bg-[var(--bg-chip)] text-[var(--text-soft)]">
               ↵
             </kbd>
             Open site

@@ -36,14 +36,14 @@ export const COMMON_CATEGORY_ICONS = [
 ] as const;
 
 export const CATEGORY_SWATCHES = [
-  { token: "var(--cat-rose)", hex: "#e58fb0", label: "Rose" },
-  { token: "var(--cat-sky)", hex: "#6cc0e5", label: "Sky" },
-  { token: "var(--cat-green)", hex: "#6fcf9a", label: "Green" },
-  { token: "var(--cat-amber)", hex: "#e5b85a", label: "Amber" },
+  { token: "var(--cat-rose)", hex: "#d993ad", label: "Rose" },
+  { token: "var(--cat-sky)", hex: "#74bde0", label: "Sky" },
+  { token: "var(--cat-green)", hex: "#72c59a", label: "Green" },
+  { token: "var(--cat-amber)", hex: "#d9b46a", label: "Amber" },
   { token: "var(--cat-violet)", hex: "#a99cf3", label: "Violet" },
-  { token: "var(--cat-orange)", hex: "#e9a15f", label: "Orange" },
+  { token: "var(--cat-orange)", hex: "#dba06c", label: "Orange" },
   { token: "var(--cat-blue)", hex: "#7fa6f5", label: "Blue" },
-  { token: "var(--cat-gray)", hex: "#9a9aa3", label: "Gray" },
+  { token: "var(--cat-gray)", hex: "#9298a3", label: "Gray" },
 ] as const;
 
 function toKebabCase(pascal: string): string {

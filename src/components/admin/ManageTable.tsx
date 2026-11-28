@@ -146,7 +146,7 @@ export function ManageTable({
                     role="cell"
                     className="flex items-center gap-2.5 min-w-0"
                   >
-                    <span className="size-[26px] shrink-0 rounded-[7px] bg-[var(--bg-hover)] border border-white/[0.06] flex items-center justify-center text-[11.5px] font-semibold text-[#d4d4d8]">
+                    <span className="size-[26px] shrink-0 rounded-[7px] bg-[var(--bg-hover)] border border-white/[0.06] flex items-center justify-center text-[11.5px] font-semibold text-[var(--text-soft)]">
                       {mono}
                     </span>
                     <span className="flex flex-col min-w-0">
@@ -180,7 +180,7 @@ export function ManageTable({
 
                   <span role="cell" className="min-w-0">
                     {row.categoryPath ? (
-                      <span className="flex items-center gap-[7px] text-[13px] text-[#d4d4d8] min-w-0">
+                      <span className="flex items-center gap-[7px] text-[13px] text-[var(--text-soft)] min-w-0">
                         <DynamicIcon
                           name={row.topCategoryIcon}
                           className="size-[14px] shrink-0"
@@ -218,7 +218,7 @@ export function ManageTable({
                         {row.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
-                            className="inline-flex items-center h-[22px] px-[7px] rounded-[5px] bg-[var(--bg-hover)] text-[12px] text-[#c8c8cd]"
+                            className="inline-flex items-center h-[22px] px-[7px] rounded-[5px] bg-[var(--bg-hover)] text-[12px] text-[var(--text-body)]"
                           >
                             {tag}
                           </span>

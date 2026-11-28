@@ -35,11 +35,23 @@ type SidebarContentProps = {
 };
 
 const PIN_TONES = [
-  { bg: "#f2f2f3", fg: "#141416" },
-  { bg: "#1f3a2e", fg: "#6fcf9a" },
-  { bg: "#2a2f45", fg: "#9db7f7" },
-  { bg: "#35283a", fg: "#e58fb0" },
-  { bg: "#382f1f", fg: "#e5b85a" },
+  { bg: "var(--text-1)", fg: "var(--bg-app)" },
+  {
+    bg: "color-mix(in srgb, var(--cat-green) 16%, var(--bg-panel))",
+    fg: "var(--cat-green)",
+  },
+  {
+    bg: "color-mix(in srgb, var(--cat-blue) 16%, var(--bg-panel))",
+    fg: "var(--cat-blue)",
+  },
+  {
+    bg: "color-mix(in srgb, var(--cat-rose) 16%, var(--bg-panel))",
+    fg: "var(--cat-rose)",
+  },
+  {
+    bg: "color-mix(in srgb, var(--cat-amber) 16%, var(--bg-panel))",
+    fg: "var(--cat-amber)",
+  },
 ];
 
 function SidebarNavLinks({
@@ -77,7 +89,7 @@ function SidebarNavLinks({
       label: "Prompts",
       href: "/prompts",
       icon: Terminal,
-      iconColor: "#b097f2",
+      iconColor: "var(--cat-prompt)",
       count: data.promptCount,
       active: pathname === "/prompts",
     },
@@ -105,7 +117,7 @@ function SidebarNavLinks({
             className={`flex items-center gap-[11px] h-[34px] px-2.5 rounded-[8px] text-[14px] font-medium no-underline transition-colors ${
               item.active
                 ? "bg-[var(--bg-hover)] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]"
-                : "text-[#e8e8eb] hover:bg-[var(--bg-hover)]/60"
+                : "text-[var(--text-nav)] hover:bg-[var(--bg-hover)]/60"
             }`}
           >
             <Icon
@@ -154,7 +166,7 @@ export function SidebarContent({
   return (
     <nav
       aria-label="Main"
-      className="w-full min-h-full box-border bg-[var(--bg-app)] text-[#e8e8eb] flex flex-col gap-[18px] pt-4 pr-2.5 pb-3 pl-3"
+      className="w-full min-h-full box-border bg-[var(--bg-app)] text-[var(--text-nav)] flex flex-col gap-[18px] pt-4 pr-2.5 pb-3 pl-3"
     >
       {/* Logo */}
       <Link
@@ -168,7 +180,7 @@ export function SidebarContent({
             height="15"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#141416"
+            stroke="var(--bg-app)"
             strokeWidth="2.4"
             strokeLinecap="round"
             aria-hidden="true"
@@ -191,7 +203,7 @@ export function SidebarContent({
           onNavigate?.();
           onOpenSearch?.();
         }}
-        className="flex items-center gap-2 w-full h-9 pl-2.5 pr-1.5 bg-[#1c1c1f] border border-white/[0.08] rounded-[9px] text-[var(--text-3)] text-[13.5px] cursor-pointer hover:border-white/[0.14] transition-colors"
+        className="flex items-center gap-2 w-full h-9 pl-2.5 pr-1.5 bg-[var(--bg-sunken)] border border-white/[0.08] rounded-[9px] text-[var(--text-3)] text-[13.5px] cursor-pointer hover:border-white/[0.14] transition-colors"
       >
         <Search size={15} strokeWidth={1.8} className="shrink-0" />
         <span className="flex-1 text-left truncate">Search everything…</span>
@@ -230,7 +242,7 @@ export function SidebarContent({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onNavigate}
-                className="flex items-center gap-2.5 h-8 px-2.5 rounded-[8px] text-[#d4d4d8] no-underline text-[14px] hover:bg-[var(--bg-hover)]/60 transition-colors"
+                className="flex items-center gap-2.5 h-8 px-2.5 rounded-[8px] text-[var(--text-soft)] no-underline text-[14px] hover:bg-[var(--bg-hover)]/60 transition-colors"
               >
                 <span
                   style={{ backgroundColor: tone.bg, color: tone.fg }}
@@ -260,7 +272,7 @@ export function SidebarContent({
             className={`flex items-center gap-[11px] h-[34px] px-2.5 rounded-[8px] text-[14px] font-medium no-underline transition-colors ${
               pathname === "/manage"
                 ? "bg-[var(--bg-hover)] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]"
-                : "text-[#e8e8eb] hover:bg-[var(--bg-hover)]/60"
+                : "text-[var(--text-nav)] hover:bg-[var(--bg-hover)]/60"
             }`}
           >
             <ListFilter
@@ -283,7 +295,7 @@ export function SidebarContent({
             className={`flex items-center gap-[11px] h-[34px] px-2.5 rounded-[8px] text-[14px] font-medium no-underline transition-colors ${
               pathname === "/taxonomy"
                 ? "bg-[var(--bg-hover)] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]"
-                : "text-[#e8e8eb] hover:bg-[var(--bg-hover)]/60"
+                : "text-[var(--text-nav)] hover:bg-[var(--bg-hover)]/60"
             }`}
           >
             <Network
@@ -301,7 +313,7 @@ export function SidebarContent({
       {/* Bottom: Visitor */}
       {viewer.role === "visitor" && (
         <div className="flex flex-col gap-2">
-          <div className="flex flex-col gap-2 p-3 rounded-[12px] bg-[#1c1c1f] border border-[var(--border)]">
+          <div className="flex flex-col gap-2 p-3 rounded-[12px] bg-[var(--bg-sunken)] border border-[var(--border)]">
             <span className="text-[13px] font-medium text-[var(--text-1)]">
               Search with AI
             </span>
@@ -335,7 +347,7 @@ export function SidebarContent({
               onNavigate?.();
               quickAdd?.openAdd();
             }}
-            className="flex items-center gap-2.5 h-[34px] pl-2.5 pr-2 rounded-[8px] text-[#d4d4d8] text-[14px] hover:bg-[var(--bg-hover)]/60 transition-colors cursor-pointer"
+            className="flex items-center gap-2.5 h-[34px] pl-2.5 pr-2 rounded-[8px] text-[var(--text-soft)] text-[14px] hover:bg-[var(--bg-hover)]/60 transition-colors cursor-pointer"
           >
             <Plus size={16} strokeWidth={1.9} className="shrink-0" />
             <span className="flex-1 text-left">Add bookmark</span>
@@ -349,7 +361,7 @@ export function SidebarContent({
               type="button"
               className="flex items-center gap-2.5 w-full p-2 mt-1 rounded-[10px] hover:bg-[var(--bg-hover)]/60 transition-colors cursor-pointer text-left"
             >
-              <span className="w-7 h-7 shrink-0 rounded-full bg-[#2c2c31] text-[var(--text-1)] flex items-center justify-center text-[12px] font-semibold">
+              <span className="w-7 h-7 shrink-0 rounded-full bg-[var(--bg-avatar)] text-[var(--text-1)] flex items-center justify-center text-[12px] font-semibold">
                 {initial}
               </span>
               <span className="flex-1 flex flex-col min-w-0">
@@ -392,7 +404,7 @@ export function SidebarContent({
               type="button"
               className="flex items-center gap-2.5 w-full p-2 rounded-[10px] hover:bg-[var(--bg-hover)]/60 transition-colors cursor-pointer text-left"
             >
-              <span className="w-7 h-7 shrink-0 rounded-full bg-[#2c2c31] text-[var(--text-1)] flex items-center justify-center text-[12px] font-semibold">
+              <span className="w-7 h-7 shrink-0 rounded-full bg-[var(--bg-avatar)] text-[var(--text-1)] flex items-center justify-center text-[12px] font-semibold">
                 {initial}
               </span>
               <span className="flex-1 flex flex-col min-w-0">

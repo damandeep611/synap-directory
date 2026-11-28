@@ -612,7 +612,7 @@ export function CommandPalette({
                         {item.kind === "prompt" ? (
                           <span
                             className="w-7 h-7 shrink-0 rounded-[8px] flex items-center justify-center"
-                            style={colorTintStyle("#b097f2")}
+                            style={colorTintStyle("var(--cat-prompt)")}
                           >
                             <Terminal size={15} strokeWidth={1.8} />
                           </span>
@@ -629,7 +629,7 @@ export function CommandPalette({
                           </span>
                         )}
                         <span className="flex-1 min-w-0 flex items-baseline gap-2.5">
-                          <span className="text-[14px] text-[#e8e8eb] truncate">
+                          <span className="text-[14px] text-[var(--text-nav)] truncate">
                             {item.title}
                           </span>
                           {meta && (
@@ -659,10 +659,10 @@ export function CommandPalette({
                       onSelect={() => action.run()}
                       className={ITEM_CLASS}
                     >
-                      <span className="w-7 h-7 shrink-0 rounded-[8px] flex items-center justify-center bg-[var(--bg-chip)] text-[#d4d4d8]">
+                      <span className="w-7 h-7 shrink-0 rounded-[8px] flex items-center justify-center bg-[var(--bg-chip)] text-[var(--text-soft)]">
                         {renderActionIcon(action.icon)}
                       </span>
-                      <span className="flex-1 min-w-0 text-[14px] text-[#e8e8eb] truncate">
+                      <span className="flex-1 min-w-0 text-[14px] text-[var(--text-nav)] truncate">
                         {action.label}
                       </span>
                       {action.kbd ? (
@@ -696,10 +696,10 @@ export function CommandPalette({
                       onSelect={() => action.run()}
                       className={ITEM_CLASS}
                     >
-                      <span className="w-7 h-7 shrink-0 rounded-[8px] flex items-center justify-center bg-[var(--bg-chip)] text-[#d4d4d8]">
+                      <span className="w-7 h-7 shrink-0 rounded-[8px] flex items-center justify-center bg-[var(--bg-chip)] text-[var(--text-soft)]">
                         {renderActionIcon(action.icon)}
                       </span>
-                      <span className="flex-1 min-w-0 text-[14px] text-[#e8e8eb]">
+                      <span className="flex-1 min-w-0 text-[14px] text-[var(--text-nav)]">
                         <HighlightedLabel
                           label={action.label}
                           query={actionQuery}
@@ -755,7 +755,7 @@ export function CommandPalette({
                           />
                         </span>
                         <span className="flex-1 min-w-0 flex items-baseline gap-2.5">
-                          <span className="text-[14px] text-[#e8e8eb] shrink-0 max-w-[60%] truncate">
+                          <span className="text-[14px] text-[var(--text-nav)] shrink-0 max-w-[60%] truncate">
                             <HighlightedLabel label={b.title} query={trimmed} />
                           </span>
                           {meta && (
@@ -799,7 +799,7 @@ export function CommandPalette({
                           <Folder size={15} strokeWidth={1.8} />
                         </span>
                         <span className="flex-1 min-w-0 flex items-baseline gap-2.5">
-                          <span className="text-[14px] text-[#e8e8eb] shrink-0">
+                          <span className="text-[14px] text-[var(--text-nav)] shrink-0">
                             <HighlightedLabel label={c.name} query={trimmed} />
                           </span>
                           <span className="text-[12.5px] text-[var(--text-4)] truncate">
@@ -833,12 +833,12 @@ export function CommandPalette({
                       >
                         <span
                           className="w-7 h-7 shrink-0 rounded-[8px] flex items-center justify-center"
-                          style={colorTintStyle("#b097f2")}
+                          style={colorTintStyle("var(--cat-prompt)")}
                         >
                           <Terminal size={15} strokeWidth={1.8} />
                         </span>
                         <span className="flex-1 min-w-0 flex items-baseline gap-2.5">
-                          <span className="text-[14px] text-[#e8e8eb] shrink-0 max-w-[60%] truncate">
+                          <span className="text-[14px] text-[var(--text-nav)] shrink-0 max-w-[60%] truncate">
                             <HighlightedLabel label={p.title} query={trimmed} />
                           </span>
                           {meta && (
@@ -876,7 +876,7 @@ export function CommandPalette({
                     <Sparkles size={15} strokeWidth={1.8} />
                   </span>
                   <span className="flex-1 min-w-0 flex items-baseline gap-2.5">
-                    <span className="text-[14px] text-[#e8e8eb] truncate">
+                    <span className="text-[14px] text-[var(--text-nav)] truncate">
                       Find tools for &ldquo;{trimmed}&rdquo;
                     </span>
                     <span className="text-[12.5px] text-[var(--text-4)] truncate hidden sm:inline">
@@ -893,21 +893,21 @@ export function CommandPalette({
         </CommandList>
 
         {/* Footer */}
-        <div className="flex items-center gap-4 flex-wrap px-4 py-2.5 border-t border-[var(--border)] bg-[#1c1c1f] text-[12px] text-[var(--text-3)]">
+        <div className="flex items-center gap-4 flex-wrap px-4 py-2.5 border-t border-[var(--border)] bg-[var(--bg-sunken)] text-[12px] text-[var(--text-3)]">
           <span className="flex items-center gap-1.5">
-            <kbd className="font-mono text-[10.5px] px-1.5 py-px rounded-[4px] bg-[var(--bg-chip)] text-[#d4d4d8]">
+            <kbd className="font-mono text-[10.5px] px-1.5 py-px rounded-[4px] bg-[var(--bg-chip)] text-[var(--text-soft)]">
               ↑↓
             </kbd>
             Navigate
           </span>
           <span className="flex items-center gap-1.5">
-            <kbd className="font-mono text-[10.5px] px-1.5 py-px rounded-[4px] bg-[var(--bg-chip)] text-[#d4d4d8]">
+            <kbd className="font-mono text-[10.5px] px-1.5 py-px rounded-[4px] bg-[var(--bg-chip)] text-[var(--text-soft)]">
               ↵
             </kbd>
             Open
           </span>
           <span className="flex items-center gap-1.5">
-            <kbd className="font-mono text-[10.5px] px-1.5 py-px rounded-[4px] bg-[var(--bg-chip)] text-[#d4d4d8]">
+            <kbd className="font-mono text-[10.5px] px-1.5 py-px rounded-[4px] bg-[var(--bg-chip)] text-[var(--text-soft)]">
               ⌘↵
             </kbd>
             Open site

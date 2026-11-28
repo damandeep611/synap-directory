@@ -44,7 +44,7 @@ export function AppShell({
               height="14"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#141416"
+              stroke="var(--bg-app)"
               strokeWidth="2.4"
               strokeLinecap="round"
               aria-hidden="true"

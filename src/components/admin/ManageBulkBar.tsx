@@ -130,7 +130,7 @@ export function ManageBulkBar({
                 type="button"
                 disabled={busy}
                 className={cn(
-                  "flex items-center gap-[7px] h-8 px-2.5 rounded-[8px] text-[13px] text-[#e8e8eb] transition-colors cursor-pointer",
+                  "flex items-center gap-[7px] h-8 px-2.5 rounded-[8px] text-[13px] text-[var(--text-nav)] transition-colors cursor-pointer",
                   moveOpen
                     ? "bg-white/10 text-[var(--text-1)]"
                     : "hover:bg-white/[0.05]"
@@ -152,7 +152,7 @@ export function ManageBulkBar({
                   type="button"
                   disabled={busy}
                   className={cn(
-                    "flex items-center gap-[7px] h-8 px-2.5 rounded-[8px] text-[13px] text-[#e8e8eb] transition-colors cursor-pointer",
+                    "flex items-center gap-[7px] h-8 px-2.5 rounded-[8px] text-[13px] text-[var(--text-nav)] transition-colors cursor-pointer",
                     tagsOpen
                       ? "bg-white/10 text-[var(--text-1)]"
                       : "hover:bg-white/[0.05]"
@@ -205,7 +205,7 @@ export function ManageBulkBar({
                 <button
                   type="button"
                   disabled={busy}
-                  className="flex items-center gap-[7px] h-8 px-2.5 rounded-[8px] text-[13px] text-[#e8e8eb] hover:bg-white/[0.05] transition-colors cursor-pointer"
+                  className="flex items-center gap-[7px] h-8 px-2.5 rounded-[8px] text-[13px] text-[var(--text-nav)] hover:bg-white/[0.05] transition-colors cursor-pointer"
                 >
                   <Layers className="size-3.5" />
                   <span>Set kind</span>
@@ -240,7 +240,7 @@ export function ManageBulkBar({
                 <button
                   type="button"
                   disabled={busy}
-                  className="flex items-center gap-[7px] h-8 px-2.5 rounded-[8px] text-[13px] text-[#e8e8eb] hover:bg-white/[0.05] transition-colors cursor-pointer"
+                  className="flex items-center gap-[7px] h-8 px-2.5 rounded-[8px] text-[13px] text-[var(--text-nav)] hover:bg-white/[0.05] transition-colors cursor-pointer"
                 >
                   <Eye className="size-3.5" />
                   <span>Visibility</span>

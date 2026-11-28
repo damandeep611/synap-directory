@@ -1,19 +1,21 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   ChevronDown,
-  ExternalLink,
   Folder,
-  Info,
   Plus,
   Sparkles,
+  X,
 } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useQuickAdd } from "@/components/admin/QuickAddProvider";
 import { Thumbnail } from "@/components/library/Thumbnail";
+import { SearchResultCard } from "@/components/search/SearchResultCard";
+import { SearchResultsSkeleton } from "@/components/search/SearchResultsSkeleton";
 import { DynamicIcon } from "@/components/shell/DynamicIcon";
 import {
   DropdownMenu,
@@ -23,7 +25,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { formatAge } from "@/lib/format";
 import type { HomeData } from "@/lib/queries/home";
-import type { HybridSearchResult } from "@/lib/search";
+import type { HybridSearchItem, HybridSearchResult } from "@/lib/search";
 
 type HomeSearchProps = {
   data: HomeData;
@@ -34,7 +36,15 @@ type HomeSearchProps = {
   canSeePro: boolean;
 };
 
+type Stage = "idle" | "searching" | "results" | "error";
+
+const EASE = [0.2, 0.8, 0.2, 1] as const;
 const EXPLAIN_STORAGE_KEY = "devbin:explain-enabled";
+const MIN_SKELETON_MS = 450;
+
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 function parseExplainLine(
   rawLine: string
@@ -93,16 +103,35 @@ export function HomeSearch({
   canSeePro,
 }: HomeSearchProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const quickAdd = useQuickAdd();
-  const [isPending, startTransition] = useTransition();
+  const reduceMotion = useReducedMotion();
 
   const [query, setQuery] = useState(initialQuery);
   const [scope, setScope] = useState(initialScope);
+  const [stage, setStage] = useState<Stage>(
+    initialResult ? "results" : "idle"
+  );
+  const [result, setResult] = useState<HybridSearchResult | null>(
+    initialResult
+  );
+  const [activeQuery, setActiveQuery] = useState(
+    initialResult ? initialQuery.trim() : ""
+  );
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
   const [explainEnabled, setExplainEnabled] = useState(false);
   const [explainSummary, setExplainSummary] = useState<string | null>(null);
   const [whyById, setWhyById] = useState<Record<string, string>>({});
   const [isExplaining, setIsExplaining] = useState(false);
   const [explainError, setExplainError] = useState(false);
+
+  const abortRef = useRef<AbortController | null>(null);
+  const expectedUrlKeyRef = useRef<string | null>(null);
+  const lastSearchRef = useRef<{ q: string; scope: string }>({
+    q: initialQuery.trim(),
+    scope: initialScope,
+  });
 
   const selectedCategory = data.categories.find((c) => c.slug === scope);
 
@@ -118,14 +147,138 @@ export function HomeSearch({
     }
   }, [canSeePro]);
 
-  const hasQuery = initialQuery.trim().length > 0 && initialResult !== null;
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, []);
+
+  const clearSearch = useCallback(
+    ({ push = true }: { push?: boolean } = {}) => {
+      abortRef.current?.abort();
+      setResult(null);
+      setErrorMessage(null);
+      setActiveQuery("");
+      setStage("idle");
+      setQuery("");
+      setScope("");
+      if (push) {
+        expectedUrlKeyRef.current = "\0";
+        window.history.pushState(null, "", "/");
+      }
+    },
+    []
+  );
+
+  const runSearch = useCallback(
+    async (
+      rawQ: string,
+      nextScope: string,
+      { push = true }: { push?: boolean } = {}
+    ) => {
+      const trimmed = rawQ.trim();
+      if (!trimmed) {
+        clearSearch({ push });
+        return;
+      }
+
+      abortRef.current?.abort();
+      const controller = new AbortController();
+      abortRef.current = controller;
+
+      lastSearchRef.current = { q: trimmed, scope: nextScope };
+      setErrorMessage(null);
+      setStage("searching");
+      setActiveQuery(trimmed);
+
+      if (push) {
+        const urlParams = new URLSearchParams();
+        urlParams.set("q", trimmed);
+        if (nextScope) {
+          urlParams.set("scope", nextScope);
+        }
+        expectedUrlKeyRef.current = `${trimmed}\0${nextScope}`;
+        window.history.pushState(null, "", `/?${urlParams.toString()}`);
+      }
+
+      const apiParams = new URLSearchParams({
+        mode: "hybrid",
+        q: trimmed,
+      });
+      if (nextScope) {
+        apiParams.set("scope", nextScope);
+      }
+
+      try {
+        const [res] = await Promise.all([
+          fetch(`/api/search?${apiParams.toString()}`, {
+            signal: controller.signal,
+          }),
+          wait(MIN_SKELETON_MS),
+        ]);
+
+        if (controller.signal.aborted) return;
+
+        if (!res.ok) {
+          setErrorMessage(
+            res.status === 429
+              ? "Too many searches. Wait a moment and try again."
+              : "Search failed. Try again."
+          );
+          setStage("error");
+          return;
+        }
+
+        const json = (await res.json()) as HybridSearchResult;
+        if (controller.signal.aborted) return;
+
+        setResult(json);
+        setStage("results");
+      } catch (err) {
+        if (err instanceof Error && err.name === "AbortError") return;
+        if (!controller.signal.aborted) {
+          setErrorMessage("Search failed. Try again.");
+          setStage("error");
+        }
+      }
+    },
+    [clearSearch]
+  );
+
+  // Sync browser Back / Forward navigation with search state
+  useEffect(() => {
+    const urlQ = searchParams.get("q") ?? "";
+    const urlScope = searchParams.get("scope") ?? "";
+    const urlTrimmed = urlQ.trim();
+    const urlKey = `${urlTrimmed}\0${urlScope}`;
+
+    if (expectedUrlKeyRef.current === urlKey) {
+      expectedUrlKeyRef.current = null;
+      return;
+    }
+
+    if (urlTrimmed !== activeQuery) {
+      if (!urlTrimmed) {
+        clearSearch({ push: false });
+      } else {
+        setQuery(urlQ);
+        setScope(urlScope);
+        void runSearch(urlQ, urlScope, { push: false });
+      }
+    }
+  }, [searchParams, activeQuery, clearSearch, runSearch]);
+
   const topExplainIds =
-    hasQuery && initialResult
-      ? initialResult.items.slice(0, 8).map((item) => item.id)
+    stage === "results" && result
+      ? result.items.slice(0, 8).map((item) => item.id)
       : [];
   const topExplainIdsKey = topExplainIds.join(",");
   const shouldExplain =
-    hasQuery && canSeePro && explainEnabled && topExplainIds.length > 0;
+    stage === "results" &&
+    activeQuery.length > 0 &&
+    canSeePro &&
+    explainEnabled &&
+    topExplainIds.length > 0;
 
   useEffect(() => {
     if (!shouldExplain) {
@@ -151,7 +304,7 @@ export function HomeSearch({
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({
-            query: initialQuery.trim(),
+            query: activeQuery,
             ids,
           }),
           signal: controller.signal,
@@ -212,40 +365,14 @@ export function HomeSearch({
 
     runExplain();
     return () => controller.abort();
-  }, [shouldExplain, initialQuery, topExplainIdsKey]);
-
-  function navigateSearch(nextQuery: string, nextScope: string) {
-    const trimmed = nextQuery.trim();
-    if (!trimmed) {
-      startTransition(() => {
-        router.push("/");
-      });
-      return;
-    }
-    const params = new URLSearchParams();
-    params.set("q", trimmed);
-    if (nextScope) {
-      params.set("scope", nextScope);
-    }
-    startTransition(() => {
-      router.push(`/?${params.toString()}`);
-    });
-  }
+  }, [shouldExplain, activeQuery, topExplainIdsKey]);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    navigateSearch(query, scope);
+    void runSearch(query, scope);
   }
 
-  function handleClear() {
-    setQuery("");
-    setScope("");
-    startTransition(() => {
-      router.push("/");
-    });
-  }
-
-  function handleResultClick(item: HybridSearchResult["items"][number]) {
+  function handleResultClick(item: HybridSearchItem) {
     if (item.hasContent || !item.url) {
       router.push(`/prompts?p=${encodeURIComponent(item.id)}`);
       return;
@@ -254,7 +381,14 @@ export function HomeSearch({
     window.open(item.url, "_blank", "noopener,noreferrer");
   }
 
+  const compact = stage !== "idle";
   const showExplainSwitch = canSeePro && explainEnabled;
+  const hintText =
+    stage === "searching"
+      ? `Searching ${data.bookmarkCount} bookmarks…`
+      : stage === "results"
+        ? "↵ to search again"
+        : "↵ to search";
 
   return (
     <div className="px-5 sm:px-9 pt-4 pb-16">
@@ -276,25 +410,83 @@ export function HomeSearch({
       </div>
 
       {/* Hero */}
-      <div className="max-w-[760px] mx-auto pt-12 sm:pt-14 flex flex-col items-center gap-3.5 text-center">
-        <span className="inline-flex items-center gap-[7px] h-7 px-3 pl-2.5 rounded-full border border-[rgba(139,140,248,0.22)] bg-[rgba(139,140,248,0.07)] text-[12.5px] text-[var(--accent-text)]">
-          <Sparkles size={12} strokeWidth={2} />
-          AI search across your library
-        </span>
-        <h1 className="m-0 text-[32px] sm:text-[40px] leading-[1.12] font-semibold tracking-[-0.03em] text-[var(--text-1)]">
-          What are you building?
-        </h1>
-        <p className="m-0 max-w-[520px] text-[15px] leading-[1.55] text-[var(--text-2)]">
-          Describe the project. devbin searches every tool, library, repo and
-          model you&apos;ve saved, and explains which ones fit.
-        </p>
-      </div>
+      <AnimatePresence initial={false}>
+        {!compact && (
+          <motion.div
+            key="home-hero"
+            initial={
+              reduceMotion
+                ? false
+                : { opacity: 0, height: 0, y: -16, scale: 0.98 }
+            }
+            animate={{ opacity: 1, height: "auto", y: 0, scale: 1 }}
+            exit={
+              reduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, height: 0, y: -16, scale: 0.98 }
+            }
+            transition={
+              reduceMotion ? { duration: 0 } : { duration: 0.46, ease: EASE }
+            }
+            className="overflow-hidden"
+          >
+            <div className="max-w-[760px] mx-auto pt-12 sm:pt-14 flex flex-col items-center gap-3.5 text-center">
+              <span className="inline-flex items-center gap-[7px] h-7 px-3 pl-2.5 rounded-full border border-[rgba(139,140,248,0.22)] bg-[rgba(139,140,248,0.07)] text-[12.5px] text-[var(--accent-text)]">
+                <Sparkles size={12} strokeWidth={2} />
+                AI search across your library
+              </span>
+              <h1 className="m-0 text-[32px] sm:text-[40px] leading-[1.12] font-semibold tracking-[-0.03em] text-[var(--text-1)]">
+                What are you building?
+              </h1>
+              <p className="m-0 max-w-[520px] text-[15px] leading-[1.55] text-[var(--text-2)]">
+                Describe the project. devbin searches every tool, library, repo
+                and model you&apos;ve saved, and explains which ones fit.
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Search form */}
-      <form
+      <motion.form
+        layout={!reduceMotion}
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { layout: { duration: 0.46, ease: EASE } }
+        }
         onSubmit={handleSubmit}
-        className="max-w-[760px] mx-auto mt-[30px] bg-[var(--bg-raised)] border border-white/10 rounded-[16px] pt-3.5 pr-3 pb-3 pl-[18px] flex flex-col gap-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_24px_48px_-24px_rgba(0,0,0,0.6)] focus-within:border-[rgba(139,140,248,0.55)] focus-within:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_0_0_3px_rgba(139,140,248,0.12),0_24px_48px_-24px_rgba(0,0,0,0.6)] transition-shadow"
+        className={`relative mx-auto bg-[var(--bg-raised)] border rounded-[16px] flex flex-col shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_24px_48px_-24px_rgba(0,0,0,0.6)] focus-within:border-[rgba(139,140,248,0.55)] focus-within:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_0_0_3px_rgba(139,140,248,0.12),0_24px_48px_-24px_rgba(0,0,0,0.6)] transition-[border-color,box-shadow] duration-200 ${
+          compact
+            ? "max-w-[1080px] mt-[14px] pt-[10px] pr-[10px] pb-[10px] pl-4 gap-2 border-[var(--accent-border)]"
+            : "max-w-[760px] mt-[30px] pt-3.5 pr-3 pb-3 pl-[18px] gap-3.5 border-white/10"
+        }`}
       >
+        {/* Searching indicator */}
+        <div
+          aria-hidden="true"
+          className="absolute left-4 right-4 top-0 h-[2px] overflow-hidden rounded-[2px]"
+        >
+          {stage === "searching" &&
+            (reduceMotion ? (
+              <span className="block h-full w-full bg-[var(--accent)] opacity-70" />
+            ) : (
+              <motion.span
+                className="block h-full w-[40%]"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent, var(--accent), transparent)",
+                }}
+                animate={{ x: ["-100%", "250%"] }}
+                transition={{
+                  duration: 1.1,
+                  ease: [0.4, 0, 0.2, 1],
+                  repeat: Infinity,
+                }}
+              />
+            ))}
+        </div>
+
         <label htmlFor="home-search-input" className="sr-only">
           Describe what you need
         </label>
@@ -304,14 +496,18 @@ export function HomeSearch({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="e.g. design inspiration for a SaaS dashboard I'm about to build"
-          className="w-full bg-transparent border-0 outline-none focus-visible:shadow-none text-[16px] text-[var(--text-1)] placeholder:text-[var(--text-4)] py-1.5"
+          className={`w-full bg-transparent border-0 outline-none focus-visible:shadow-none text-[var(--text-1)] placeholder:text-[var(--text-4)] py-1.5 transition-[font-size] duration-300 ${
+            compact ? "text-[15px]" : "text-[16px]"
+          }`}
         />
 
         <div className="flex items-center gap-2 flex-wrap">
           <DropdownMenu>
-            <DropdownMenuTrigger className="inline-flex items-center gap-1.5 h-[30px] px-2.5 border border-white/[0.09] rounded-[8px] bg-transparent hover:bg-white/[0.06] text-[12.5px] text-[#c8c8cd] cursor-pointer transition-colors">
+            <DropdownMenuTrigger className="inline-flex items-center gap-1.5 h-[30px] px-2.5 border border-white/[0.09] rounded-[8px] bg-transparent hover:bg-white/[0.06] text-[12.5px] text-[var(--text-body)] cursor-pointer transition-colors">
               <Folder size={13} strokeWidth={1.8} />
-              <span>{selectedCategory ? selectedCategory.name : "All categories"}</span>
+              <span>
+                {selectedCategory ? selectedCategory.name : "All categories"}
+              </span>
               <ChevronDown size={11} strokeWidth={2.2} />
             </DropdownMenuTrigger>
             <DropdownMenuContent
@@ -321,7 +517,7 @@ export function HomeSearch({
               <DropdownMenuItem
                 onClick={() => {
                   setScope("");
-                  if (query.trim()) navigateSearch(query, "");
+                  if (query.trim()) void runSearch(query, "");
                 }}
                 className="cursor-pointer"
               >
@@ -332,7 +528,7 @@ export function HomeSearch({
                   key={cat.id}
                   onClick={() => {
                     setScope(cat.slug);
-                    if (query.trim()) navigateSearch(query, cat.slug);
+                    if (query.trim()) void runSearch(query, cat.slug);
                   }}
                   className="cursor-pointer flex items-center justify-between"
                 >
@@ -378,7 +574,7 @@ export function HomeSearch({
                 ? "border-white/[0.06] text-[var(--text-4)] opacity-70 cursor-not-allowed"
                 : explainEnabled
                   ? "border-[rgba(139,140,248,0.35)] bg-[rgba(139,140,248,0.1)] text-[var(--text-1)] cursor-pointer"
-                  : "border-white/[0.09] text-[#c8c8cd] hover:bg-white/[0.06] cursor-pointer"
+                  : "border-white/[0.09] text-[var(--text-body)] hover:bg-white/[0.06] cursor-pointer"
             }`}
           >
             <span
@@ -398,77 +594,162 @@ export function HomeSearch({
 
           <span className="flex-1" />
 
-          <kbd className="hidden sm:inline font-mono text-[11px] text-[var(--text-4)]">
-            ↵ to search
-          </kbd>
+          <span className="hidden sm:inline font-mono text-[11px] text-[var(--text-4)]">
+            {hintText}
+          </span>
 
           <button
             type="submit"
-            disabled={isPending}
+            disabled={stage === "searching"}
             aria-label="Search"
             className="w-[34px] h-[34px] rounded-[10px] border-0 bg-[var(--accent)] text-[var(--bg-app)] flex items-center justify-center cursor-pointer hover:-translate-y-px transition-transform disabled:opacity-60"
           >
             <ArrowRight size={16} strokeWidth={2.3} />
           </button>
         </div>
-      </form>
+      </motion.form>
 
       {/* Example query chips */}
-      <div className="max-w-[760px] mx-auto mt-3.5 flex flex-wrap gap-2 justify-center">
-        {EXAMPLE_QUERIES.map((ex) => (
-          <button
-            key={ex.label}
-            type="button"
-            onClick={() => {
-              setQuery(ex.label);
-              navigateSearch(ex.label, scope);
-            }}
-            className="inline-flex items-center gap-[7px] h-8 px-[13px] pl-[11px] rounded-full bg-[var(--bg-card)] border border-white/[0.08] hover:bg-[var(--bg-hover)] hover:border-white/[0.16] text-[13px] text-[#c8c8cd] hover:text-[var(--text-1)] transition-colors cursor-pointer"
+      <AnimatePresence initial={false}>
+        {!compact && (
+          <motion.div
+            key="home-chips"
+            initial={
+              reduceMotion
+                ? false
+                : { opacity: 0, height: 0, y: -16, scale: 0.98 }
+            }
+            animate={{ opacity: 1, height: "auto", y: 0, scale: 1 }}
+            exit={
+              reduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, height: 0, y: -16, scale: 0.98 }
+            }
+            transition={
+              reduceMotion ? { duration: 0 } : { duration: 0.4, ease: EASE }
+            }
+            className="overflow-hidden"
           >
-            <DynamicIcon
-              name={ex.icon}
-              size={13}
-              strokeWidth={1.9}
-              style={{ color: ex.color }}
-              className="shrink-0"
-            />
-            <span>{ex.label}</span>
-          </button>
-        ))}
-      </div>
+            <div className="max-w-[760px] mx-auto mt-3.5 flex flex-wrap gap-2 justify-center">
+              {EXAMPLE_QUERIES.map((ex) => (
+                <button
+                  key={ex.label}
+                  type="button"
+                  onClick={() => {
+                    setQuery(ex.label);
+                    void runSearch(ex.label, scope);
+                  }}
+                  className="inline-flex items-center gap-[7px] h-8 px-[13px] pl-[11px] rounded-full bg-[var(--bg-card)] border border-white/[0.08] hover:bg-[var(--bg-hover)] hover:border-white/[0.16] text-[13px] text-[var(--text-body)] hover:text-[var(--text-1)] transition-colors cursor-pointer"
+                >
+                  <DynamicIcon
+                    name={ex.icon}
+                    size={13}
+                    strokeWidth={1.9}
+                    style={{ color: ex.color }}
+                    className="shrink-0"
+                  />
+                  <span>{ex.label}</span>
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {/* Results OR Default Home Sections */}
-      {hasQuery ? (
+      {/* Searching skeleton */}
+      {stage === "searching" && (
+        <SearchResultsSkeleton showExplain={showExplainSwitch} />
+      )}
+
+      {/* Error state */}
+      {stage === "error" && (
+        <motion.section
+          aria-label="Search error"
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: reduceMotion ? 0 : 0.3 }}
+          className="max-w-[1080px] mx-auto mt-7 flex flex-col gap-4"
+        >
+          <div className="flex items-baseline gap-2.5 flex-wrap min-h-[28px]">
+            <span className="flex-1" />
+            <button
+              type="button"
+              onClick={() => clearSearch()}
+              className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-[7px] bg-transparent hover:bg-white/[0.06] text-[12.5px] text-[var(--text-2)] cursor-pointer transition-colors"
+            >
+              <X size={12} strokeWidth={2.2} />
+              Clear search
+            </button>
+          </div>
+          <div className="rounded-[12px] bg-[var(--bg-card)] border border-[var(--border)] p-8 flex flex-col items-center gap-3 text-center">
+            <p className="m-0 text-[14px] text-[var(--text-2)]">
+              {errorMessage ?? "Search failed. Try again."}
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                void runSearch(
+                  lastSearchRef.current.q,
+                  lastSearchRef.current.scope
+                )
+              }
+              className="h-8 px-3.5 rounded-[8px] bg-[var(--bg-chip)] hover:bg-[var(--bg-hover)] border border-[var(--border)] text-[13px] font-medium text-[var(--text-1)] cursor-pointer transition-colors"
+            >
+              Try again
+            </button>
+          </div>
+        </motion.section>
+      )}
+
+      {/* Results */}
+      {stage === "results" && result && (
         <section
           aria-label="Search results"
-          className="max-w-[880px] mx-auto mt-12 flex flex-col gap-4"
+          className="max-w-[1080px] mx-auto mt-7 flex flex-col gap-4"
         >
-          <div className="flex items-baseline gap-2.5 flex-wrap">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: reduceMotion ? 0 : 0.3 }}
+            className="flex items-baseline gap-2.5 flex-wrap min-h-[28px]"
+          >
             <h2 className="m-0 text-[15px] font-semibold text-[var(--text-1)]">
-              {initialResult.items.length}{" "}
-              {initialResult.items.length === 1 ? "match" : "matches"}
+              {result.items.length}{" "}
+              {result.items.length === 1 ? "match" : "matches"}
             </h2>
             <span className="text-[12.5px] text-[var(--text-3)]">
-              {initialResult.degraded ? "keyword only" : "keyword + semantic"}
+              {result.degraded ? "keyword only" : "keyword + semantic"}
             </span>
             <span className="flex-1" />
             <button
               type="button"
-              onClick={handleClear}
-              className="h-7 px-2.5 rounded-[7px] bg-transparent hover:bg-white/[0.06] text-[12.5px] text-[var(--text-2)] cursor-pointer transition-colors"
+              onClick={() => clearSearch()}
+              className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-[7px] bg-transparent hover:bg-white/[0.06] text-[12.5px] text-[var(--text-2)] cursor-pointer transition-colors"
             >
-              Clear
+              <X size={12} strokeWidth={2.2} />
+              Clear search
             </button>
-          </div>
+          </motion.div>
 
-          {showExplainSwitch && initialResult.items.length > 0 && (
+          {showExplainSwitch && result.items.length > 0 && (
             <>
               {explainError ? (
                 <p className="m-0 text-[12.5px] text-[var(--text-3)]">
                   Couldn&apos;t generate an explanation
                 </p>
               ) : isExplaining || explainSummary ? (
-                <div className="bg-[var(--bg-raised)] border border-[rgba(139,140,248,0.24)] rounded-[14px] px-[18px] py-4 flex flex-col gap-2">
+                <motion.div
+                  initial={
+                    reduceMotion ? false : { opacity: 0, y: 10, scale: 0.985 }
+                  }
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={
+                    reduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.42, ease: EASE }
+                  }
+                  className="bg-[var(--bg-card)] border border-[rgba(139,140,248,0.22)] rounded-[14px] px-[18px] py-4 flex flex-col gap-2"
+                >
                   <div className="flex items-center gap-2 text-[12.5px] font-medium text-[var(--accent-text)]">
                     <Sparkles size={13} strokeWidth={2} />
                     <span>devbin&apos;s take</span>
@@ -482,122 +763,47 @@ export function HomeSearch({
                       className="flex flex-col gap-2 py-0.5"
                       aria-label="Generating explanation"
                     >
-                      <div className="h-3.5 w-11/12 rounded bg-white/[0.07] animate-pulse" />
-                      <div className="h-3.5 w-4/5 rounded bg-white/[0.07] animate-pulse" />
+                      <span className="skeleton w-[92%] h-[13px] rounded-[5px]" />
+                      <span className="skeleton w-[74%] h-[13px] rounded-[5px]" />
                     </div>
                   )}
-                </div>
+                </motion.div>
               ) : null}
             </>
           )}
 
-          {initialResult.items.length === 0 ? (
+          {result.items.length === 0 ? (
             <div className="rounded-[12px] bg-[var(--bg-card)] border border-[var(--border)] p-8 text-center">
               <p className="m-0 text-[14px] text-[var(--text-2)]">
                 No matches. Try fewer words, or ask AI.
               </p>
             </div>
           ) : (
-            <div className="flex flex-col gap-2">
-              {initialResult.items.map((item) => {
-                const mono =
-                  item.title
-                    .replace(/[^A-Za-z0-9]/g, "")
-                    .charAt(0)
-                    .toUpperCase() || "?";
-                const detailHref =
-                  item.hasContent || !item.url
-                    ? `/prompts?p=${encodeURIComponent(item.id)}`
-                    : `/library?b=${encodeURIComponent(item.id)}`;
-
-                return (
-                  <div
-                    key={item.id}
-                    className="group relative flex items-start gap-3.5 px-4 py-3.5 rounded-[12px] bg-[var(--bg-card)] border border-[var(--border)] hover:bg-[#252529] hover:border-white/[0.13] hover:-translate-y-0.5 transition-all"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => handleResultClick(item)}
-                      className="flex-1 min-w-0 flex items-start gap-3.5 text-left bg-transparent border-0 p-0 cursor-pointer"
-                    >
-                      <span className="w-9 h-9 shrink-0 rounded-[10px] bg-[var(--bg-chip)] border border-white/[0.06] flex items-center justify-center text-[14px] font-semibold text-[var(--text-1)]">
-                        {mono}
-                      </span>
-
-                      <div className="flex-1 min-w-0 flex flex-col gap-1">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[14.5px] font-medium text-[var(--text-1)]">
-                            {item.title}
-                          </span>
-                          <span className="text-[12.5px] text-[var(--text-3)]">
-                            {item.kindName}
-                            {item.domain ? ` · ${item.domain}` : ""}
-                          </span>
-                          {item.visibility === "pro" && (
-                            <span className="text-[10.5px] font-semibold px-1.5 py-px rounded-[4px] bg-[rgba(139,140,248,0.16)] text-[var(--accent-text)]">
-                              PRO
-                            </span>
-                          )}
-                        </div>
-
-                        {showExplainSwitch && whyById[item.id] ? (
-                          <p className="m-0 text-[13.5px] leading-[1.5] text-[#c8c8cd]">
-                            {whyById[item.id]}
-                          </p>
-                        ) : (
-                          item.description && (
-                            <p className="m-0 text-[13px] leading-[1.45] text-[var(--text-2)] line-clamp-1">
-                              {item.description}
-                            </p>
-                          )
-                        )}
-
-                        {item.categoryBreadcrumb && (
-                          <span className="flex items-center gap-1.5 text-[12px] text-[var(--text-3)]">
-                            <DynamicIcon
-                              name={item.categoryIcon}
-                              size={12}
-                              strokeWidth={1.9}
-                              style={{
-                                color: item.categoryColor ?? "var(--text-3)",
-                              }}
-                              className="shrink-0"
-                            />
-                            <span>{item.categoryBreadcrumb}</span>
-                          </span>
-                        )}
-                      </div>
-                    </button>
-
-                    <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity shrink-0">
-                      <Link
-                        href={detailHref}
-                        aria-label={`Details for ${item.title}`}
-                        title="View details"
-                        className="w-7 h-7 rounded-[7px] flex items-center justify-center text-[var(--text-3)] hover:text-[var(--text-1)] hover:bg-white/[0.08] transition-colors"
-                      >
-                        <Info size={14} strokeWidth={1.8} />
-                      </Link>
-                      {item.url && !item.hasContent && (
-                        <button
-                          type="button"
-                          onClick={() => handleResultClick(item)}
-                          aria-label={`Open ${item.title}`}
-                          title="Open site"
-                          className="w-7 h-7 rounded-[7px] flex items-center justify-center text-[var(--text-3)] hover:text-[var(--text-1)] hover:bg-white/[0.08] transition-colors cursor-pointer"
-                        >
-                          <ExternalLink size={14} strokeWidth={1.8} />
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
+            <div
+              key={activeQuery}
+              className="grid grid-cols-1 md:grid-cols-2 gap-3"
+            >
+              {result.items.map((item, index) => (
+                <SearchResultCard
+                  key={item.id}
+                  item={item}
+                  why={showExplainSwitch ? (whyById[item.id] ?? null) : null}
+                  index={index}
+                  onOpen={handleResultClick}
+                />
+              ))}
             </div>
           )}
         </section>
-      ) : (
-        <>
+      )}
+
+      {/* Idle sections */}
+      {stage === "idle" && (
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: reduceMotion ? 0 : 0.3 }}
+        >
           {/* Recently added */}
           <section
             aria-label="Recently added"
@@ -609,7 +815,7 @@ export function HomeSearch({
               </h2>
               <Link
                 href="/library"
-                className="text-[13px] text-[var(--accent-text)] hover:text-[#e0e0fd] no-underline"
+                className="text-[13px] text-[var(--accent-text)] hover:text-[var(--accent-hover)] no-underline"
               >
                 View library →
               </Link>
@@ -620,7 +826,7 @@ export function HomeSearch({
                 <Link
                   key={b.id}
                   href={`/library?b=${encodeURIComponent(b.id)}`}
-                  className="flex flex-col rounded-[14px] overflow-hidden bg-[var(--bg-card)] border border-[var(--border)] hover:bg-[#252529] hover:border-white/[0.13] hover:-translate-y-0.5 transition-all no-underline text-inherit"
+                  className="flex flex-col rounded-[14px] overflow-hidden bg-[var(--bg-card)] border border-[var(--border)] hover:bg-[var(--bg-card-hover)] hover:border-white/[0.13] hover:-translate-y-0.5 transition-all no-underline text-inherit"
                 >
                   <div className="px-1.5 pt-1.5">
                     <Thumbnail
@@ -665,7 +871,7 @@ export function HomeSearch({
                 <Link
                   key={c.id}
                   href={`/c/${c.path}`}
-                  className="flex flex-col gap-3 p-4 rounded-[14px] bg-[var(--bg-card)] border border-[var(--border)] hover:bg-[#252529] hover:border-white/[0.13] hover:-translate-y-0.5 transition-all no-underline text-inherit"
+                  className="flex flex-col gap-3 p-4 rounded-[14px] bg-[var(--bg-card)] border border-[var(--border)] hover:bg-[var(--bg-card-hover)] hover:border-white/[0.13] hover:-translate-y-0.5 transition-all no-underline text-inherit"
                 >
                   <div className="flex items-center justify-between">
                     <span
@@ -695,7 +901,7 @@ export function HomeSearch({
               ))}
             </div>
           </section>
-        </>
+        </motion.div>
       )}
     </div>
   );

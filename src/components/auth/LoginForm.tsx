@@ -66,7 +66,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                 height="24"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#141416"
+                stroke="var(--bg-app)"
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 aria-hidden="true"
@@ -94,7 +94,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 px-3 py-2.5 rounded-[10px] bg-[rgba(241,154,154,0.08)] border border-[rgba(241,154,154,0.25)] text-[13px] leading-[1.45] text-[#f5c2c2]"
+                className="flex items-start gap-2.5 px-3 py-2.5 rounded-[10px] bg-[rgba(241,154,154,0.08)] border border-[rgba(241,154,154,0.25)] text-[13px] leading-[1.45] text-[var(--danger-text)]"
               >
                 <AlertCircle
                   size={15}
@@ -109,7 +109,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
             )}
 
             <label className="flex flex-col gap-1.5">
-              <span className="text-[13px] font-medium text-[#d4d4d8]">
+              <span className="text-[13px] font-medium text-[var(--text-soft)]">
                 Email
               </span>
               <span className="flex items-center h-10 px-3 bg-[var(--bg-app)] border border-white/10 rounded-[10px] transition-all focus-within:border-[rgba(139,140,248,0.6)] focus-within:shadow-[0_0_0_3px_rgba(139,140,248,0.14)]">
@@ -126,7 +126,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
             </label>
 
             <label className="flex flex-col gap-1.5">
-              <span className="text-[13px] font-medium text-[#d4d4d8]">
+              <span className="text-[13px] font-medium text-[var(--text-soft)]">
                 Password
               </span>
               <span
@@ -176,7 +176,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
               {loading && (
                 <span
                   aria-hidden="true"
-                  className="w-3.5 h-3.5 rounded-full border-2 border-[rgba(20,20,22,0.25)] border-t-[#141416] animate-spin"
+                  className="w-3.5 h-3.5 rounded-full border-2 border-[color-mix(in_srgb,var(--bg-app)_25%,transparent)] border-t-[var(--bg-app)] animate-spin"
                 />
               )}
               {loading ? "Signing in…" : "Sign in"}

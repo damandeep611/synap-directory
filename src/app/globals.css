@@ -5,41 +5,54 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* surfaces */
-  --bg-app: #141416;
-  --bg-panel: #1a1a1d;
-  --bg-card: #202023;
-  --bg-raised: #222225;
-  --bg-hover: #26262a;
-  --bg-chip: #2a2a2e;
-  --bg-inset: #18181b;
-  --bg-dialog: #1f1f22;
-  --border: rgba(255, 255, 255, 0.07);
+  /* surfaces (cool blue-grey "obsidian") */
+  --bg-app: #111316;        /* sidebar + page behind the panel */
+  --bg-panel: #16181b;      /* main content panel */
+  --bg-card: #1c1f23;
+  --bg-card-hover: #21242a;
+  --bg-raised: #1f2226;     /* search box, raised panels */
+  --bg-hover: #23262b;
+  --bg-chip: #272a30;
+  --bg-avatar: #2a2e34;
+  --bg-inset: #14161a;
+  --bg-sunken: #1a1d21;     /* sidebar search button, dialog footers */
+  --bg-popover: #15171a;    /* dropdown / popover menus */
+  --bg-dialog: #1d2024;
+  --bg-overlay: rgba(20, 22, 26, 0.9); /* floating buttons on thumbnails */
+  --border: rgba(255, 255, 255, 0.065);
   --border-strong: rgba(255, 255, 255, 0.12);
 
   /* text */
-  --text-1: #f2f2f3;
-  --text-2: #b0b0b8;
-  --text-3: #9a9aa3;
-  --text-4: #85858e;
+  --text-1: #eef0f3;
+  --text-nav: #e6e8ec;      /* sidebar labels */
+  --text-soft: #d0d3d9;     /* secondary labels in menus and tables */
+  --text-body: #c5c9d0;     /* body text on cards, "why" text */
+  --text-2: #aab0ba;
+  --text-3: #9298a3;
+  --text-4: #7f8692;
 
   /* accents */
   --accent: #8b8cf8;
   --accent-text: #c4c4f9;
+  --accent-hover: #e0e0fd;
   --accent-soft: rgba(139, 140, 248, 0.12);
+  --accent-border: rgba(139, 140, 248, 0.32);
   --warn: #e9b35f;
+  --warn-text: #f3d9ab;
   --danger: #f19a9a;
+  --danger-text: #f5c2c2;
   --success: #6fcf9a;
 
-  /* category colours */
-  --cat-rose: #e58fb0;
-  --cat-sky: #6cc0e5;
-  --cat-green: #6fcf9a;
-  --cat-amber: #e5b85a;
+  /* category colours (toned down, less warm) */
+  --cat-rose: #d993ad;
+  --cat-sky: #74bde0;
+  --cat-green: #72c59a;
+  --cat-amber: #d9b46a;
   --cat-violet: #a99cf3;
-  --cat-orange: #e9a15f;
+  --cat-orange: #dba06c;
   --cat-blue: #7fa6f5;
-  --cat-gray: #9a9aa3;
+  --cat-gray: #9298a3;
+  --cat-prompt: #b097f2;    /* prompts icon in sidebar and palette */
 
   /* radius */
   --r-control: 8px;
@@ -164,4 +177,24 @@
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -460px 0;
+  }
+  100% {
+    background-position: 460px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.045) 0px,
+    rgba(255, 255, 255, 0.09) 120px,
+    rgba(255, 255, 255, 0.045) 240px
+  );
+  background-size: 920px 100%;
+  animation: shimmer 1.3s linear infinite;
 }

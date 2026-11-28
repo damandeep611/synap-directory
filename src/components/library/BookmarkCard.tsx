@@ -166,7 +166,7 @@ export function BookmarkCard({
           onClick={() => onOpenDetail(bookmark.id)}
           aria-label={`Show details for ${bookmark.title}`}
           title="Details"
-          className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute top-2.5 right-2.5 w-[30px] h-[30px] flex items-center justify-center rounded-[8px] bg-[#18181b]/85 border border-white/10 text-[#d4d4d8] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)] cursor-pointer"
+          className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute top-2.5 right-2.5 w-[30px] h-[30px] flex items-center justify-center rounded-[8px] bg-[var(--bg-overlay)] border border-white/10 text-[var(--text-soft)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)] cursor-pointer"
         >
           <Maximize2 size={14} strokeWidth={1.9} />
         </button>
@@ -176,7 +176,7 @@ export function BookmarkCard({
       {isAdmin && (
         <>
           <div
-            className={`transition-opacity duration-150 absolute top-2.5 left-2.5 w-6 h-6 flex items-center justify-center rounded-[6px] bg-[#18181b]/85 border border-white/10 ${
+            className={`transition-opacity duration-150 absolute top-2.5 left-2.5 w-6 h-6 flex items-center justify-center rounded-[6px] bg-[var(--bg-overlay)] border border-white/10 ${
               selected || moveOpen
                 ? "opacity-100"
                 : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
@@ -194,7 +194,7 @@ export function BookmarkCard({
           <div
             role="toolbar"
             aria-label="Bookmark actions"
-            className={`transition-opacity duration-150 absolute top-2.5 right-2.5 flex items-center gap-0.5 p-0.5 rounded-[8px] bg-[#18181b]/90 border border-white/10 ${
+            className={`transition-opacity duration-150 absolute top-2.5 right-2.5 flex items-center gap-0.5 p-0.5 rounded-[8px] bg-[var(--bg-overlay)] border border-white/10 ${
               moveOpen
                 ? "opacity-100"
                 : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
@@ -205,7 +205,7 @@ export function BookmarkCard({
               onClick={() => onOpenDetail(bookmark.id)}
               aria-label="Show details"
               title="Details"
-              className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[#d4d4d8] hover:bg-white/10 hover:text-[var(--text-1)] transition-colors cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[var(--text-soft)] hover:bg-white/10 hover:text-[var(--text-1)] transition-colors cursor-pointer"
             >
               <Maximize2 size={14} strokeWidth={1.9} />
             </button>
@@ -229,7 +229,7 @@ export function BookmarkCard({
               }
               aria-label="Edit"
               title="Edit"
-              className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[#d4d4d8] hover:bg-white/10 hover:text-[var(--text-1)] transition-colors cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[var(--text-soft)] hover:bg-white/10 hover:text-[var(--text-1)] transition-colors cursor-pointer"
             >
               <Pencil size={14} strokeWidth={1.9} />
             </button>
@@ -243,7 +243,7 @@ export function BookmarkCard({
               className={`w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-white/10 transition-colors cursor-pointer ${
                 isPinned
                   ? "text-[var(--accent-text)]"
-                  : "text-[#d4d4d8] hover:text-[var(--text-1)]"
+                  : "text-[var(--text-soft)] hover:text-[var(--text-1)]"
               }`}
             >
               <Pin size={14} strokeWidth={1.9} />
@@ -254,13 +254,13 @@ export function BookmarkCard({
                 type="button"
                 aria-label="Move to category"
                 title="Move to category"
-                className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[#d4d4d8] hover:bg-white/10 hover:text-[var(--text-1)] transition-colors cursor-pointer"
+                className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[var(--text-soft)] hover:bg-white/10 hover:text-[var(--text-1)] transition-colors cursor-pointer"
               >
                 <FolderInput size={14} strokeWidth={1.9} />
               </PopoverTrigger>
               <PopoverContent
                 align="end"
-                className="w-60 p-1.5 bg-[#19191c] border-white/[0.09] max-h-72 overflow-y-auto"
+                className="w-60 p-1.5 bg-[var(--bg-popover)] border-white/[0.09] max-h-72 overflow-y-auto"
               >
                 <div className="px-2 py-1 text-[11.5px] font-medium text-[var(--text-4)]">
                   Move to category
