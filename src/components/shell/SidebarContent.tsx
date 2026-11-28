@@ -21,6 +21,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useQuickAdd } from "@/components/admin/QuickAddProvider";
 import { authClient } from "@/utils/auth-client";
 import type { SidebarData } from "@/lib/queries/sidebar";
 import type { Viewer } from "@/lib/viewer";
@@ -138,6 +139,7 @@ export function SidebarContent({
 }: SidebarContentProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const quickAdd = useQuickAdd();
 
   const handleSignOut = async () => {
     await authClient.signOut();
@@ -323,6 +325,10 @@ export function SidebarContent({
         <div className="flex flex-col gap-[2px] pt-2.5 border-t border-white/[0.06]">
           <button
             type="button"
+            onClick={() => {
+              onNavigate?.();
+              quickAdd?.openAdd();
+            }}
             className="flex items-center gap-2.5 h-[34px] pl-2.5 pr-2 rounded-[8px] text-[#d4d4d8] text-[14px] hover:bg-[var(--bg-hover)]/60 transition-colors cursor-pointer"
           >
             <Plus size={16} strokeWidth={1.9} className="shrink-0" />

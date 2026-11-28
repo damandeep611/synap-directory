@@ -10,6 +10,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useQuickAdd } from "@/components/admin/QuickAddProvider";
 import {
   Dialog,
   DialogContent,
@@ -53,6 +54,7 @@ export function BookmarkCard({
   const [moveOpen, setMoveOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState(false);
+  const quickAdd = useQuickAdd();
 
   const handleLinkClick = () => {
     if (bookmark.url && typeof navigator !== "undefined" && navigator.sendBeacon) {
@@ -210,7 +212,21 @@ export function BookmarkCard({
 
             <button
               type="button"
-              onClick={() => toast.info("Quick-edit opens in Phase 6")}
+              onClick={() =>
+                quickAdd?.openEdit({
+                  id: bookmark.id,
+                  title: bookmark.title,
+                  url: bookmark.url,
+                  description: bookmark.description,
+                  notes: bookmark.notes,
+                  content: null,
+                  imageUrl: bookmark.imageUrl,
+                  kindId: bookmark.kindId,
+                  categoryId: bookmark.categoryId,
+                  visibility: bookmark.visibility,
+                  tags: bookmark.tags.map((t) => t.slug),
+                })
+              }
               aria-label="Edit"
               title="Edit"
               className="w-7 h-7 flex items-center justify-center rounded-[6px] text-[#d4d4d8] hover:bg-white/10 hover:text-[var(--text-1)] transition-colors cursor-pointer"

@@ -10,6 +10,7 @@ import {
 } from "react";
 import { ChevronDown, Plus, Search } from "lucide-react";
 import { toast } from "sonner";
+import { useQuickAdd } from "@/components/admin/QuickAddProvider";
 import { DynamicIcon } from "@/components/shell/DynamicIcon";
 import {
   DropdownMenu,
@@ -78,6 +79,7 @@ type PromptsViewProps = {
 
 export function PromptsView({ prompts, groups, isAdmin }: PromptsViewProps) {
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const quickAdd = useQuickAdd();
 
   const [selectedGroupId, setSelectedGroupId] = useState<string>("all");
   const [sort, setSort] = useState<PromptSort>("most-used");
@@ -239,7 +241,7 @@ export function PromptsView({ prompts, groups, isAdmin }: PromptsViewProps) {
         {isAdmin && (
           <button
             type="button"
-            onClick={() => toast.info("Quick-add opens in Phase 6")}
+            onClick={() => quickAdd?.openAdd({ defaultHasContent: true })}
             className="flex items-center gap-1.5 h-[34px] px-[13px] rounded-[9px] bg-[var(--text-1)] text-[var(--bg-app)] text-[13.5px] font-medium hover:opacity-90 transition-opacity cursor-pointer"
           >
             <Plus size={13} strokeWidth={2.4} />

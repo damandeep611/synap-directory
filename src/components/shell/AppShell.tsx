@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, Search } from "lucide-react";
+import { QuickAddProvider } from "@/components/admin/QuickAddProvider";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import type { QuickAddData } from "@/lib/queries/quick-add";
 import type { SidebarData } from "@/lib/queries/sidebar";
 import type { Viewer } from "@/lib/viewer";
 import { SidebarContent } from "./SidebarContent";
@@ -11,14 +13,21 @@ import { SidebarContent } from "./SidebarContent";
 type AppShellProps = {
   viewer: Viewer;
   sidebarData: SidebarData;
+  quickAddData: QuickAddData | null;
   children: React.ReactNode;
 };
 
-export function AppShell({ viewer, sidebarData, children }: AppShellProps) {
+export function AppShell({
+  viewer,
+  sidebarData,
+  quickAddData,
+  children,
+}: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="min-h-screen w-full bg-[var(--bg-app)] flex flex-col min-[900px]:flex-row">
+    <QuickAddProvider isAdmin={viewer.isAdmin} data={quickAddData}>
+      <div className="min-h-screen w-full bg-[var(--bg-app)] flex flex-col min-[900px]:flex-row">
       {/* Mobile top bar (< 900px) */}
       <header className="min-[900px]:hidden sticky top-0 z-30 h-12 px-3 flex items-center justify-between bg-[var(--bg-app)] border-b border-[var(--border)]">
         <Link href="/" className="flex items-center gap-2.5 no-underline">
@@ -87,6 +96,7 @@ export function AppShell({ viewer, sidebarData, children }: AppShellProps) {
       <main className="flex-1 min-w-0 min-h-[calc(100vh-48px)] min-[900px]:min-h-[calc(100vh-16px)] min-[900px]:my-2 min-[900px]:mr-2 bg-[var(--bg-panel)] min-[900px]:border min-[900px]:border-[var(--border)] min-[900px]:rounded-[14px] shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] overflow-x-hidden">
         {children}
       </main>
-    </div>
+      </div>
+    </QuickAddProvider>
   );
 }

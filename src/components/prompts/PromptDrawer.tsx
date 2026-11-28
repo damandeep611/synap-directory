@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, X } from "lucide-react";
-import { toast } from "sonner";
+import { useQuickAdd } from "@/components/admin/QuickAddProvider";
 import { DynamicIcon } from "@/components/shell/DynamicIcon";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import {
@@ -40,6 +40,7 @@ function PromptDrawerBody({
 }: DrawerBodyProps) {
   const [copied, setCopied] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const quickAdd = useQuickAdd();
 
   useEffect(() => {
     if (!copied) return;
@@ -195,7 +196,7 @@ function PromptDrawerBody({
         {isAdmin && (
           <button
             type="button"
-            onClick={() => toast.info("Quick-add opens in Phase 6")}
+            onClick={() => void quickAdd?.openEditById(prompt.id)}
             className="h-[34px] px-3 rounded-[9px] border border-white/[0.1] bg-transparent text-[var(--text-2)] hover:bg-white/[0.07] hover:text-[var(--text-1)] text-[13px] cursor-pointer transition-colors"
           >
             Edit

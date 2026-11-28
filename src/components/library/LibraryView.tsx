@@ -13,7 +13,7 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { toast } from "sonner";
+import { useQuickAdd } from "@/components/admin/QuickAddProvider";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -79,6 +79,7 @@ export function LibraryView({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const quickAdd = useQuickAdd();
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [searchValue, setSearchValue] = useState(activeQuery);
@@ -200,7 +201,9 @@ export function LibraryView({
         {isAdmin && (
           <button
             type="button"
-            onClick={() => toast.info("Quick-add opens in Phase 6")}
+            onClick={() =>
+              quickAdd?.openAdd({ defaultCategoryId: category?.id ?? null })
+            }
             className="flex items-center gap-1.5 h-[30px] px-3 rounded-[8px] bg-[var(--text-1)] text-[var(--bg-app)] text-[13px] font-medium hover:opacity-90 transition-opacity cursor-pointer"
           >
             <Plus size={13} strokeWidth={2.4} />
