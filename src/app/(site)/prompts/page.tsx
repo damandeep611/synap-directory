@@ -7,9 +7,14 @@ export const metadata: Metadata = {
   title: "Prompts — devbin",
 };
 
-export default async function PromptsPage() {
+type PromptsPageProps = {
+  searchParams: Promise<{ p?: string }>;
+};
+
+export default async function PromptsPage({ searchParams }: PromptsPageProps) {
   const viewer = await getViewer();
-  const [prompts, groups] = await Promise.all([
+  const [{ p }, prompts, groups] = await Promise.all([
+    searchParams,
     listPrompts(viewer),
     listPromptGroups(),
   ]);
@@ -19,6 +24,7 @@ export default async function PromptsPage() {
       prompts={prompts}
       groups={groups}
       isAdmin={viewer.isAdmin}
+      initialPromptId={p ?? null}
     />
   );
 }

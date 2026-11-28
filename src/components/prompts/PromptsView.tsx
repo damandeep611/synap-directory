@@ -75,16 +75,32 @@ type PromptsViewProps = {
   prompts: PromptItem[];
   groups: PromptGroup[];
   isAdmin: boolean;
+  initialPromptId?: string | null;
 };
 
-export function PromptsView({ prompts, groups, isAdmin }: PromptsViewProps) {
+export function PromptsView({
+  prompts,
+  groups,
+  isAdmin,
+  initialPromptId = null,
+}: PromptsViewProps) {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const quickAdd = useQuickAdd();
 
   const [selectedGroupId, setSelectedGroupId] = useState<string>("all");
   const [sort, setSort] = useState<PromptSort>("most-used");
   const [query, setQuery] = useState("");
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(initialPromptId);
+  const [prevInitialId, setPrevInitialId] = useState<string | null>(
+    initialPromptId
+  );
+
+  if (prevInitialId !== initialPromptId) {
+    setPrevInitialId(initialPromptId);
+    if (initialPromptId) {
+      setActiveId(initialPromptId);
+    }
+  }
   const [copyCounts, setCopyCounts] = useState<Record<string, number>>(() => {
     const map: Record<string, number> = {};
     for (const p of prompts) map[p.id] = p.copyCount;

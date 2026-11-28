@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, Search } from "lucide-react";
 import { QuickAddProvider } from "@/components/admin/QuickAddProvider";
+import { CommandPalette } from "@/components/search/CommandPalette";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import type { QuickAddData } from "@/lib/queries/quick-add";
 import type { SidebarData } from "@/lib/queries/sidebar";
@@ -24,9 +25,15 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   return (
     <QuickAddProvider isAdmin={viewer.isAdmin} data={quickAddData}>
+      <CommandPalette
+        open={paletteOpen}
+        onOpenChange={setPaletteOpen}
+        viewer={viewer}
+      />
       <div className="min-h-screen w-full bg-[var(--bg-app)] flex flex-col min-[900px]:flex-row">
       {/* Mobile top bar (< 900px) */}
       <header className="min-[900px]:hidden sticky top-0 z-30 h-12 px-3 flex items-center justify-between bg-[var(--bg-app)] border-b border-[var(--border)]">
@@ -57,6 +64,7 @@ export function AppShell({
           <button
             type="button"
             aria-label="Search"
+            onClick={() => setPaletteOpen(true)}
             className="w-9 h-9 flex items-center justify-center rounded-[8px] text-[var(--text-2)] hover:bg-[var(--bg-hover)] transition-colors"
           >
             <Search size={17} strokeWidth={1.8} />
@@ -83,13 +91,18 @@ export function AppShell({
             data={sidebarData}
             viewer={viewer}
             onNavigate={() => setMobileOpen(false)}
+            onOpenSearch={() => setPaletteOpen(true)}
           />
         </SheetContent>
       </Sheet>
 
       {/* Desktop sidebar */}
       <aside className="hidden min-[900px]:block w-[240px] shrink-0 sticky top-0 h-screen overflow-y-auto no-scrollbar">
-        <SidebarContent data={sidebarData} viewer={viewer} />
+        <SidebarContent
+          data={sidebarData}
+          viewer={viewer}
+          onOpenSearch={() => setPaletteOpen(true)}
+        />
       </aside>
 
       {/* Main content panel */}

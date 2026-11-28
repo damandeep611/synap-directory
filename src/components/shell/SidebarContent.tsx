@@ -31,6 +31,7 @@ type SidebarContentProps = {
   data: SidebarData;
   viewer: Viewer;
   onNavigate?: () => void;
+  onOpenSearch?: () => void;
 };
 
 const PIN_TONES = [
@@ -136,6 +137,7 @@ export function SidebarContent({
   data,
   viewer,
   onNavigate,
+  onOpenSearch,
 }: SidebarContentProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -182,9 +184,13 @@ export function SidebarContent({
         </span>
       </Link>
 
-      {/* Search trigger (wired in Phase 9) */}
+      {/* Search trigger */}
       <button
         type="button"
+        onClick={() => {
+          onNavigate?.();
+          onOpenSearch?.();
+        }}
         className="flex items-center gap-2 w-full h-9 pl-2.5 pr-1.5 bg-[#1c1c1f] border border-white/[0.08] rounded-[9px] text-[var(--text-3)] text-[13.5px] cursor-pointer hover:border-white/[0.14] transition-colors"
       >
         <Search size={15} strokeWidth={1.8} className="shrink-0" />
