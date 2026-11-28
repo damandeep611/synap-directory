@@ -300,29 +300,72 @@ export async function saveBookmark(
   }
 
   if (normalizedSlugs.length > 0 && bookmarkId) {
-    await db
-      .insert(tags)
-      .values(normalizedSlugs.map((slug) => ({ name: slug, slug })))
-      .onConflictDoNothing({ target: tags.slug });
-
-    const tagRows = await db
-      .select({ id: tags.id })
-      .from(tags)
-      .where(inArray(tags.slug, normalizedSlugs));
-
-    if (tagRows.length > 0) {
-      await db
-        .insert(bookmarkTags)
-        .values(
-          tagRows.map((t) => ({
-            bookmarkId: bookmarkId!,
-            tagId: t.id,
-          }))
-        )
-        .onConflictDoNothing();
-    }
+    await attachTagsToBookmarks([bookmarkId], normalizedSlugs);
   }
 
   revalidatePath("/", "layout");
   return { id: bookmarkId!, title: parsed.title };
+}
+
+async function attachTagsToBookmarks(
+  bookmarkIds: string[],
+  rawNames: string[]
+) {
+  const normalizedSlugs = Array.from(
+    new Set(rawNames.map((t) => normaliseTag(t)).filter(Boolean))
+  );
+  if (normalizedSlugs.length === 0 || bookmarkIds.length === 0) return;
+
+  await db
+    .insert(tags)
+    .values(normalizedSlugs.map((slug) => ({ name: slug, slug })))
+    .onConflictDoNothing({ target: tags.slug });
+
+  const tagRows = await db
+    .select({ id: tags.id })
+    .from(tags)
+    .where(inArray(tags.slug, normalizedSlugs));
+
+  if (tagRows.length === 0) return;
+
+  const pairs: { bookmarkId: string; tagId: string }[] = [];
+  for (const bookmarkId of bookmarkIds) {
+    for (const t of tagRows) {
+      pairs.push({ bookmarkId, tagId: t.id });
+    }
+  }
+
+  await db.insert(bookmarkTags).values(pairs).onConflictDoNothing();
+}
+
+export async function addTags(ids: string[], names: string[]) {
+  await requireAdmin();
+  const validIds = idsSchema.parse(ids);
+  const validNames = z.array(z.string()).parse(names);
+
+  await attachTagsToBookmarks(validIds, validNames);
+  revalidatePath("/", "layout");
+}
+
+export async function setKind(ids: string[], kindId: string) {
+  await requireAdmin();
+  const validIds = idsSchema.parse(ids);
+  const validKindId = idSchema.parse(kindId);
+
+  const [kind] = await db
+    .select({ id: kinds.id })
+    .from(kinds)
+    .where(eq(kinds.id, validKindId))
+    .limit(1);
+
+  if (!kind) {
+    throw new Error("Invalid kind");
+  }
+
+  await db
+    .update(bookmarks)
+    .set({ kindId: validKindId })
+    .where(inArray(bookmarks.id, validIds));
+
+  revalidatePath("/", "layout");
 }

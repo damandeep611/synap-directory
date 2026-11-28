@@ -14,7 +14,7 @@ Read this at the start of every session. Update it at the end of every phase, be
 
 ## Current state
 - **Branch:** `rebuild`.
-- **Next phase:** Phase 7 (Manage bookmarks).
+- **Next phase:** Phase 8 (Taxonomy).
 - **Branch database** (`DATABASE_URL`): migrated (2 migrations), pgvector enabled. Contents: 151 bookmarks, 29 categories, 9 kinds, 21 tags, 66 bookmark–tag links, 1 admin, 0 embeddings (embeddings come in Phase 11). Verified 2026-11-28.
 - **Live database** (`LIVE_DATABASE_URL`): untouched; old schema, 155 bookmarks. Becomes obsolete at the Phase 13 switch-over.
 - **Who runs database commands:** the owner only (see rule 9 in `phases/00-rules.md`).
@@ -28,8 +28,8 @@ Read this at the start of every session. Update it at the end of every phase, be
 | 3 Sign-in | A | done | `fb92345` | `/login`, `src/proxy.ts`, sign-up disabled, auth rate limit. |
 | 4 Library | B | done | `55ae94a` | `/library`, `/c/[...path]`, cards/list, detail modal, click counter, admin actions. |
 | 5 Prompts | B | done | `25a013c` | `/prompts`, group tabs, fill-in-the-blanks drawer, `recordCopy` action. |
-| 6 Quick-add | B | done | `pending` | Quick-add/edit dialog (`N` shortcut), `TagPicker`, metadata fetcher, `saveBookmark`. |
-| 7 Manage | B | todo | — | |
+| 6 Quick-add | B | done | `f1bdaaa` | Quick-add/edit dialog (`N` shortcut), `TagPicker`, metadata fetcher, `saveBookmark`. |
+| 7 Manage | B | done | `pending` | `/manage` table, views, filters, inline category picker, bulk bar (`M`/`T` shortcuts). |
 | 8 Taxonomy | B | todo | — | |
 | — Owner review of Part B | — | todo | — | |
 | 9 ⌘K palette | C | todo | — | |
@@ -39,6 +39,13 @@ Read this at the start of every session. Update it at the end of every phase, be
 | 13 Polish & switch-over | C | todo | — | Owner runs `bun run db:thumbnails` and does the switch-over. |
 
 ## Session notes
+### 2026-11-28: Phase 7 — Manage bookmarks (admin)
+- Built `src/lib/queries/manage.ts` (`getManageData`) and added admin-only `addTags` and `setKind` actions to `src/lib/actions/bookmarks.ts` (sharing `attachTagsToBookmarks`).
+- Built `src/components/admin/CategoryCommandPopover.tsx`, `ManageTable.tsx` (indeterminate header checkbox, Shift-click range selection, inline "Set category" picker, click title to edit, 50/page pagination), `ManageBulkBar.tsx` (Move to `M`, Add tags `T`, Set kind, Visibility, Delete confirmation), and `ManageView.tsx` (Export JSON, amber needs-attention banner, `?view=` tabs, text/kind/category/tag/visibility filters).
+- Wired `src/app/(site)/manage/page.tsx` (`requireAdmin()`).
+- Updated Phase 6 commit hash in `PROGRESS.md` to `f1bdaaa`.
+- Verified `bun run lint`, `bunx tsc --noEmit`, and `bun run build` all pass cleanly.
+
 ### 2026-11-28: Phase 6 — Quick-add / edit bookmark
 - Built `src/lib/tags.ts` (`normaliseTag`), `src/lib/url-pattern.ts` (`detectKindFromUrl`, `extractDomain`), `src/lib/metadata.ts` (8s timeout HTML + GitHub topics + Hugging Face tags), and `src/lib/queries/quick-add.ts` (`getQuickAddData`).
 - Added `fetchMetadataAction`, `getBookmarkForEditAction`, and `saveBookmark` (admin-only, zod-validated, Cloudinary `devbin/thumbnails` upload, tag upsert) to `src/lib/actions/bookmarks.ts`.
