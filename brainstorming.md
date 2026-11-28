@@ -114,7 +114,7 @@ Use **embeddings for search** and call an **LLM only for the optional explanatio
 - **Taxonomy:** final. The tree is Design / Development / AI / Learn, with prompt groups in a separate `prompts` scope. It's defined in `migration/taxonomy.json`; where each old bookmark goes is in `migration/bookmark-map.json`, and entries with `skip: true` are not imported. Portfolios go under Design › Inspiration, blogs under Learn, and the old Templates SaaS sites count as design inspiration.
 - **Suggest a link:** keep the public submission feature. Visitors submit a URL plus an optional note, and it lands in a Suggestions tab on the Manage screen to approve (pre-filled into quick-add) or reject.
 - **Old URLs:** no redirects, because the old app was a prototype with no users. Old routes are deleted.
-- **Implementing agent:** Gemini CLI. `GEMINI.md` gets rewritten as working rules that point to `phases.md`.
+- **Implementing agent:** Gemini CLI. `GEMINI.md` gets rewritten as working rules that point to the plan.
 
 ## Open TODOs
-- None. Next step: write `phases.md`.
+- None. The build plan is in `phases/` (rules, parts A/B/C, appendix), and status is in `PROGRESS.md`. The owner runs every database command.

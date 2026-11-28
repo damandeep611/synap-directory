@@ -1,7 +1,7 @@
 # SynapDirectory — Codebase Guide (OLD prototype)
 
 > **⚠️ This file describes the OLD prototype that is being replaced by devbin.**
-> Do **not** follow its patterns, folder layout, data model or "common tasks" — the rebuild changes all of them. Follow `phases.md` instead.
+> Do **not** follow its patterns, folder layout, data model or "common tasks" — the rebuild changes all of them. Follow `phases/` and `PROGRESS.md` instead.
 > Use this file only to understand the old code while deleting it (Phase 2) and to avoid repeating the bugs in §9. Phase 13 replaces this file with a description of the new app.
 
 A single-page reference for how this repo works, so you don't need to re-read the source to get oriented.

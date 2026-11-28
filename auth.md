@@ -1,6 +1,6 @@
 # better-auth notes for devbin
 
-Auth is already wired up in this repo. **Keep these files as they are:** `src/utils/auth.ts`, `src/utils/auth-client.ts`, `src/app/api/auth/[...all]/route.ts`, `src/db/schema/auth.ts`, `scripts/seed-admin.ts`. Phase 3 of `phases.md` only adds `/login`, `src/proxy.ts`, `disableSignUp` and rate limiting.
+Auth is already wired up in this repo. **Keep these files as they are:** `src/utils/auth.ts`, `src/utils/auth-client.ts`, `src/app/api/auth/[...all]/route.ts`, `src/db/schema/auth.ts`, `scripts/seed-admin.ts`. Phase 3 (`phases/part-a.md`) only adds `/login`, `src/proxy.ts`, `disableSignUp` and rate limiting.
 
 ## Rules
 1. **Always pass the schema to the Drizzle adapter:** `drizzleAdapter(db, { provider: "pg", schema })`. Without it you get "The model 'user' was not found in the schema object".
