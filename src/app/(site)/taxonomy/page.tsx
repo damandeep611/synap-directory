@@ -1,26 +1,45 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/viewer";
+import { getTaxonomyData, type CategoryScope } from "@/lib/queries/taxonomy";
+import { TaxonomyView } from "@/components/admin/TaxonomyView";
 
 export const metadata: Metadata = {
   title: "Taxonomy",
 };
 
-export default async function TaxonomyPage() {
+type SearchParams = Promise<{
+  tab?: string;
+  scope?: string;
+  category?: string;
+}>;
+
+export default async function TaxonomyPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
   try {
     await requireAdmin();
   } catch {
     redirect("/login?next=/taxonomy");
   }
 
+  const sp = await searchParams;
+  const initialTab =
+    sp.tab === "kinds" || sp.tab === "tags" ? sp.tab : "categories";
+  const initialScope: CategoryScope =
+    sp.scope === "prompts" ? "prompts" : "library";
+  const initialCategoryId = sp.category ?? null;
+
+  const data = await getTaxonomyData();
+
   return (
-    <div className="p-6 md:p-8">
-      <h1 className="text-[24px] font-semibold tracking-[-0.02em]">
-        Taxonomy
-      </h1>
-      <p className="mt-1 text-[var(--text-3)]">
-        Built in Phase 7.
-      </p>
-    </div>
+    <TaxonomyView
+      data={data}
+      initialTab={initialTab}
+      initialScope={initialScope}
+      initialCategoryId={initialCategoryId}
+    />
   );
 }

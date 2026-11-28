@@ -14,7 +14,7 @@ Read this at the start of every session. Update it at the end of every phase, be
 
 ## Current state
 - **Branch:** `rebuild`.
-- **Next phase:** Phase 8 (Taxonomy).
+- **Next phase:** Owner review of Part B, then Phase 9 (⌘K palette).
 - **Branch database** (`DATABASE_URL`): migrated (2 migrations), pgvector enabled. Contents: 151 bookmarks, 29 categories, 9 kinds, 21 tags, 66 bookmark–tag links, 1 admin, 0 embeddings (embeddings come in Phase 11). Verified 2026-11-28.
 - **Live database** (`LIVE_DATABASE_URL`): untouched; old schema, 155 bookmarks. Becomes obsolete at the Phase 13 switch-over.
 - **Who runs database commands:** the owner only (see rule 9 in `phases/00-rules.md`).
@@ -29,8 +29,8 @@ Read this at the start of every session. Update it at the end of every phase, be
 | 4 Library | B | done | `55ae94a` | `/library`, `/c/[...path]`, cards/list, detail modal, click counter, admin actions. |
 | 5 Prompts | B | done | `25a013c` | `/prompts`, group tabs, fill-in-the-blanks drawer, `recordCopy` action. |
 | 6 Quick-add | B | done | `f1bdaaa` | Quick-add/edit dialog (`N` shortcut), `TagPicker`, metadata fetcher, `saveBookmark`. |
-| 7 Manage | B | done | `pending` | `/manage` table, views, filters, inline category picker, bulk bar (`M`/`T` shortcuts). |
-| 8 Taxonomy | B | todo | — | |
+| 7 Manage | B | done | `127b490` | `/manage` table, views, filters, inline category picker, bulk bar (`M`/`T` shortcuts). |
+| 8 Taxonomy | B | done | `pending` | `/taxonomy` Categories tree (`@dnd-kit/sortable`) + inspector, Kinds table, Tags cleanup & merge. |
 | — Owner review of Part B | — | todo | — | |
 | 9 ⌘K palette | C | todo | — | |
 | 10 Suggest a link | C | todo | — | |
@@ -39,6 +39,14 @@ Read this at the start of every session. Update it at the end of every phase, be
 | 13 Polish & switch-over | C | todo | — | Owner runs `bun run db:thumbnails` and does the switch-over. |
 
 ## Session notes
+### 2026-11-28: Phase 8 — Taxonomy (admin)
+- Installed `@dnd-kit/core`, `@dnd-kit/sortable`, and `@dnd-kit/utilities`.
+- Built `src/lib/queries/taxonomy.ts` (`getTaxonomyData` with direct/subtree category counts, kind item counts, tag usage + top-2 "Mostly in" root categories + duplicate/unused tag cleanup suggestions) and `src/lib/actions/taxonomy.ts` (`requireAdmin()` on all mutations: category CRUD, sibling `sortOrder` reorder, depth <= 3 & cycle guards, recursive descendant `path` updates, kind CRUD, tag rename/merge/delete-unused).
+- Built `src/components/admin/CategoryTree.tsx`, `CategoryInspector.tsx`, `CategoryDialogs.tsx`, `KindsTab.tsx`, `TagsTab.tsx`, and `TaxonomyView.tsx`.
+- Wired `src/app/(site)/taxonomy/page.tsx` (`requireAdmin()`).
+- Updated Phase 7 commit hash in `PROGRESS.md` to `127b490`.
+- Verified `bun run lint`, `bunx tsc --noEmit`, and `bun run build` all pass cleanly.
+
 ### 2026-11-28: Phase 7 — Manage bookmarks (admin)
 - Built `src/lib/queries/manage.ts` (`getManageData`) and added admin-only `addTags` and `setKind` actions to `src/lib/actions/bookmarks.ts` (sharing `attachTagsToBookmarks`).
 - Built `src/components/admin/CategoryCommandPopover.tsx`, `ManageTable.tsx` (indeterminate header checkbox, Shift-click range selection, inline "Set category" picker, click title to edit, 50/page pagination), `ManageBulkBar.tsx` (Move to `M`, Add tags `T`, Set kind, Visibility, Delete confirmation), and `ManageView.tsx` (Export JSON, amber needs-attention banner, `?view=` tabs, text/kind/category/tag/visibility filters).
