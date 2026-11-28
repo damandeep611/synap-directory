@@ -1,43 +1,37 @@
-# Project Context: SynapDirectory
+# devbin — working rules for the coding agent
 
-## Overview
-SynapDirectory is a curated resource directory and knowledge base ("Neural Codex"). It aggregates developer tools, articles, and markdown-based posts into a structured, sidebar-navigated interface. The app features a high-impact, dark-themed UI with "hero" sections and a card-based layout for resources.
+This repo is being rebuilt from an old prototype ("SynapDirectory") into **devbin**. The full plan is in **`phases.md`**. Follow it.
 
-## Tech Stack
-- **Framework**: Next.js 16 (App Router)
-- **Language**: TypeScript
-- **Package Manager**: Bun 
-- **Database**: PostgreSQL (Neon Serverless)
-- **ORM**: Drizzle ORM
-- **Authentication**: Better Auth (Email/Password, Admin roles)
-- **Styling**: Tailwind CSS v4, Framer Motion
-- **Icons**: Lucide React
-- **UI Components**: Custom components (ResourceCard, ExploreHeader) with semantic theme classes.
+## Always
+1. Read `phases.md` → "How to work through this file" before doing anything.
+2. Work on branch `rebuild`, **one phase at a time, in order**. Never start the next phase before the current one is committed.
+3. Before coding a screen, open its mockup image in `public/mockups/` and read its source in `docs/mockup-source/` for exact sizes and colours. Use the design tokens from `phases.md`; never hard-code hex colours in components.
+4. At the end of each phase run `bun run lint`, `bunx tsc --noEmit` and `bun run build`, fix every error, tick every "Done when" item, then commit with the message given in the phase.
+5. Use `bun` / `bunx` only.
 
-## Architecture & Core Logic
+## Never
+- Never write to the live database. Every write script must call `assertNotLiveDb()` (`scripts/lib/guard.ts`). Never remove or bypass it. If `DATABASE_URL` equals `LIVE_DATABASE_URL`, stop and tell the owner.
+- Never commit `.env` or print secret values.
+- Never skip the visibility rule: all bookmark reads go through `src/lib/queries/*`, which hide `pro` bookmarks unless the viewer is `pro` or `admin`.
+- Never write a server action or API route that changes data without calling `requireAdmin()` first (the only public writes are click/copy counters and suggestions, which are rate-limited).
+- Never branch on a kind's slug in code (`if (kind === "repo")`). Use `kinds.hasContent` and `kinds.urlPattern`.
+- Never add features listed under "Not in scope" in `phases.md`, and never make product or design decisions on your own.
 
-### Data Model (`src/db/schema`)
-The content is structured hierarchically:
-1.  **Sidebar Sections** (`sidebarSections`): Top-level groupings (e.g., "Discover", "System Core").
-2.  **Categories** (`categories`): Items within sections (e.g., "Web3", "AI").
-3.  **Bookmarks** (`bookmarks`): The core content unit. Each bookmark belongs to a category and a `resourceType`.
-4.  **Content Extensions**: Bookmarks are polymorphic and link 1:1 to specific content tables:
-    - `appsAndTools`: External tools with URLs/images.
-    - `articles`: External articles.
-    - `markdownPosts`: Internal rich-text content.
+## When unsure
+Stop and ask the owner with a short, specific question. Steps marked **🧑 OWNER STEP** in `phases.md` must be done by the owner: explain exactly what to do and wait.
 
-### Key Workflows
-- **Navigation**: The `Sidebar` component fetches `sidebarSections` and `categories` via `getSidebarData` (Server Action).
-- **Explore Page**: The homepage (`/`) renders a "Feed" of all sections and categories, showing a preview (limit 4) of recent items per category (`getExplorePageData`).
-- **Dynamic Routing**: `src/app/[slug]/page.tsx` handles individual category pages, displaying full lists of resources.
-- **Admin**: `src/app/admin` (and `dashboard`) provides interfaces for managing content (protected by role checks).
+## Key files
+| Path | Purpose |
+|---|---|
+| `phases.md` | The plan. Source of truth for what to build. |
+| `public/mockups/*.png` | Approved designs. |
+| `docs/mockup-source/` | Mockup source with exact CSS values (reference only). |
+| `migration/export.json` | Backup of the old data (read-only). |
+| `migration/taxonomy.json` | Category tree, kinds, prompt groups (seed source). |
+| `migration/bookmark-map.json` | Where each old bookmark goes (import source). |
+| `brainstorming.md` | Background and decisions. |
+| `auth.md` | better-auth rules and common errors (read before touching auth). |
+| `CODEBASE.md` | The OLD prototype. Only for finding what to delete; don't copy its patterns. |
 
-### Theme & Design
-- **Dark Mode**: Default aesthetic (`bg-black text-white`).
-- **Typography**: Inter (Sans) and Roboto (primary). Serif fonts used for accents.
-- **Visuals**: "Ken Burns" effect headers, gradient meshes (`ExploreHeader`), and consistent card designs (`ResourceCard`).
-
-## Important Files
-- `src/actions/sidebar.ts`: Core data fetching logic for navigation and explore feed.
-- `src/db/schema/content.ts`: Defines the resource/category structure.
-- `src/components/ResourceCard.tsx`: Unified card component for displaying tools, articles, etc.
+## Stack
+Next.js 16 (App Router; `params` are Promises; middleware is `src/proxy.ts`), React 19, TypeScript, Tailwind CSS v4, shadcn/ui, cmdk, motion, Drizzle ORM + Neon Postgres + pgvector, better-auth (admin plugin), Cloudinary, Gemini API (embeddings + explanations).

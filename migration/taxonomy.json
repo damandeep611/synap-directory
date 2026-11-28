@@ -1,0 +1,246 @@
+{
+  "kinds": [
+    {
+      "slug": "tool",
+      "name": "Tool",
+      "icon": "wrench",
+      "hasContent": false,
+      "urlPattern": null
+    },
+    {
+      "slug": "website",
+      "name": "Website",
+      "icon": "globe",
+      "hasContent": false,
+      "urlPattern": null
+    },
+    {
+      "slug": "library",
+      "name": "Library",
+      "icon": "package",
+      "hasContent": false,
+      "urlPattern": "npmjs.com/package/*"
+    },
+    {
+      "slug": "repo",
+      "name": "Repo",
+      "icon": "git-branch",
+      "hasContent": false,
+      "urlPattern": "github.com/*/*"
+    },
+    {
+      "slug": "model",
+      "name": "Model",
+      "icon": "cpu",
+      "hasContent": false,
+      "urlPattern": "huggingface.co/*/*"
+    },
+    {
+      "slug": "space",
+      "name": "Space",
+      "icon": "rocket",
+      "hasContent": false,
+      "urlPattern": "huggingface.co/spaces/*"
+    },
+    {
+      "slug": "article",
+      "name": "Article",
+      "icon": "book-open",
+      "hasContent": false,
+      "urlPattern": null
+    },
+    {
+      "slug": "video",
+      "name": "Video",
+      "icon": "play",
+      "hasContent": false,
+      "urlPattern": "youtube.com/*"
+    },
+    {
+      "slug": "prompt",
+      "name": "Prompt",
+      "icon": "terminal",
+      "hasContent": true,
+      "urlPattern": null
+    }
+  ],
+  "categories": [
+    {
+      "slug": "design",
+      "name": "Design",
+      "scope": "library",
+      "icon": "pen-tool",
+      "color": "#e58fb0",
+      "description": "Inspiration, assets, components and UX knowledge for building interfaces.",
+      "children": [
+        {
+          "slug": "inspiration",
+          "name": "Inspiration",
+          "description": "Sites to study before designing.",
+          "children": [
+            {
+              "slug": "websites",
+              "name": "Websites & landing pages",
+              "description": "Well-designed sites and galleries of them."
+            },
+            {
+              "slug": "sections",
+              "name": "Sections & components",
+              "description": "Galleries of heroes, CTAs, navbars, footers and other sections."
+            },
+            {
+              "slug": "app-ui",
+              "name": "App UI & patterns",
+              "description": "Real app screens, flows and UI details."
+            },
+            {
+              "slug": "portfolios",
+              "name": "Portfolios",
+              "description": "Personal sites of designers, developers and agencies."
+            }
+          ]
+        },
+        {
+          "slug": "assets",
+          "name": "Assets",
+          "description": "Icons, illustrations, gradients, mockups and kits."
+        },
+        {
+          "slug": "components-motion",
+          "name": "Components & motion",
+          "description": "Component libraries and animation tools."
+        },
+        {
+          "slug": "ux",
+          "name": "UX & design engineering",
+          "description": "Principles, guidelines and design-engineering references."
+        }
+      ]
+    },
+    {
+      "slug": "development",
+      "name": "Development",
+      "scope": "library",
+      "icon": "code",
+      "color": "#6cc0e5",
+      "description": "Libraries, infrastructure and security for building software.",
+      "children": [
+        {
+          "slug": "libraries",
+          "name": "Libraries & stacks",
+          "description": "Libraries, frameworks and starter stacks."
+        },
+        {
+          "slug": "devops",
+          "name": "DevOps",
+          "description": "Infrastructure, deployment and operations."
+        },
+        {
+          "slug": "security",
+          "name": "Security",
+          "description": "Security resources and OSINT tools."
+        },
+        {
+          "slug": "apis",
+          "name": "APIs",
+          "description": "Public APIs and API tooling."
+        }
+      ]
+    },
+    {
+      "slug": "ai",
+      "name": "AI",
+      "scope": "library",
+      "icon": "cpu",
+      "color": "#e5b85a",
+      "description": "AI tools, models and agents.",
+      "children": [
+        {
+          "slug": "app-builders",
+          "name": "App builders",
+          "description": "Build apps and sites with AI."
+        },
+        {
+          "slug": "image-video",
+          "name": "Image & video",
+          "description": "Image and video generation, models and spaces."
+        },
+        {
+          "slug": "voice",
+          "name": "Voice",
+          "description": "Speech generation and voice tools."
+        },
+        {
+          "slug": "agents",
+          "name": "Agents",
+          "description": "Coding agents, skills and agent tooling."
+        }
+      ]
+    },
+    {
+      "slug": "learn",
+      "name": "Learn",
+      "scope": "library",
+      "icon": "graduation-cap",
+      "color": "#6fcf9a",
+      "description": "Courses, interview prep and the best reading.",
+      "children": [
+        {
+          "slug": "courses",
+          "name": "Courses & guides",
+          "description": "Structured courses, guides and deep dives."
+        },
+        {
+          "slug": "interview-prep",
+          "name": "Interview prep",
+          "description": "Interview questions, concepts and system design."
+        },
+        {
+          "slug": "engineering-blogs",
+          "name": "Engineering blogs",
+          "description": "Company and engineer blogs worth following."
+        },
+        {
+          "slug": "essays",
+          "name": "Essays & communities",
+          "description": "Essays, personal blogs and communities."
+        }
+      ]
+    },
+    {
+      "slug": "prompts-coding",
+      "name": "Coding",
+      "scope": "prompts",
+      "icon": "terminal",
+      "color": "#6cc0e5"
+    },
+    {
+      "slug": "prompts-writing",
+      "name": "Writing",
+      "scope": "prompts",
+      "icon": "pen-line",
+      "color": "#6fcf9a"
+    },
+    {
+      "slug": "prompts-design",
+      "name": "Design",
+      "scope": "prompts",
+      "icon": "pen-tool",
+      "color": "#e58fb0"
+    },
+    {
+      "slug": "prompts-agents",
+      "name": "Agents",
+      "scope": "prompts",
+      "icon": "cpu",
+      "color": "#e5b85a"
+    },
+    {
+      "slug": "prompts-general",
+      "name": "General",
+      "scope": "prompts",
+      "icon": "sparkles",
+      "color": "#a99cf3"
+    }
+  ]
+}

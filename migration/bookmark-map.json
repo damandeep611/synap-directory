@@ -1,0 +1,1992 @@
+[
+  {
+    "oldId": "002416fb-6ce5-4666-a9d5-30fee902b7ec",
+    "title": "Upstash Blog",
+    "url": "https://upstash.com/blog",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/engineering-blogs",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "679886f6-0e02-423e-bad3-039b7ff45d8e",
+    "title": "Design Engineering",
+    "url": "https://www.floguo.com/notes/design-engineering",
+    "oldCategory": "Workbook",
+    "newCategory": "design/ux",
+    "kind": "article",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "a7e78709-df12-431d-941c-35e85c2288f2",
+    "title": "Craftwork: UX/UI kits, illustrations, mockups, fonts and more",
+    "url": "https://craftwork.design/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/assets",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "7d71e484-89ad-4b26-8eba-7955b6301c47",
+    "title": "Effect – The best way to build robust apps in TypeScript",
+    "url": "https://effect.website/",
+    "oldCategory": "Development",
+    "newCategory": "development/libraries",
+    "kind": "library",
+    "tags": [
+      "typescript"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "ca34613e-088a-46eb-a13f-4ba4f347e511",
+    "title": "Rebrand — Stellar visual identity inspiration",
+    "url": "https://www.rebrand.gallery/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "880a09d6-d710-4772-ab5d-ee19cc4b302a",
+    "title": "Mobbin — UI & UX design inspiration for mobile & web apps",
+    "url": "https://mobbin.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/app-ui",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "17dfbc3c-b96c-4489-b693-8ee977efb908",
+    "title": "Design Systems",
+    "url": "https://component.gallery/design-systems/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/app-ui",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "a0060edc-35eb-4ef2-aa5a-36fd11701a78",
+    "title": "One Page Love - One Page Website Inspiration and Templates",
+    "url": "https://onepagelove.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "70c4219a-7291-4cc1-b06a-a09c5314b8a9",
+    "title": "Best Designs on X.com",
+    "url": "https://bestdesignsonx.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "4cf8a980-e10e-4583-85c1-6e05543ab4cc",
+    "title": "ImagineArt - AI Creative Suite | Images, Videos, Voice",
+    "url": "https://www.imagine.art/apps",
+    "oldCategory": "Gen AI",
+    "newCategory": "ai/image-video",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "ce38e57b-0c00-4138-a692-a8c1bd8ea989",
+    "title": "Simple web design inspiration | Simple Design",
+    "url": "https://simple.design/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "63d3bac2-9db0-4054-84b1-b58f08ac1a41",
+    "title": "1,500+ Website Section Designs - Hero, CTA, Pricing & More | Unsection",
+    "url": "https://www.unsection.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/sections",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "3434ac2b-2921-4b62-acab-513b8a28d959",
+    "title": "Craft — Docs and Notes Editor",
+    "url": "https://www.craft.do/",
+    "oldCategory": "Templates",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "d9432421-009c-4ad3-a952-af824d52e788",
+    "title": "Vizzzle - The best modern website design inspiration",
+    "url": "https://vizzzle.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "6c1666ee-c4f4-4230-8007-043119cdfb1d",
+    "title": "App Store Tracker | Gains, Losses and New Entries",
+    "url": "https://www.appstoretracker.com/",
+    "oldCategory": "Libraries",
+    "newCategory": null,
+    "kind": "tool",
+    "tags": [
+      "apple"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": true,
+    "skipReason": "Removed by owner during taxonomy review (2026-11-28)"
+  },
+  {
+    "oldId": "76aecc9b-2282-4fbe-9b26-8da1a274d571",
+    "title": "Amplemarket: AI Sales Copilot for sales teams",
+    "url": "https://www.amplemarket.com/",
+    "oldCategory": "Templates",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "2d91c7e8-f180-423b-967a-091d1b9d8268",
+    "title": "Ram - A Full Stack web developer.",
+    "url": "https://ramx.in/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "developer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "de48dc5f-a531-46f6-ac54-c2767a90ee7c",
+    "title": "Kitze - Developer, Entrepreneur & Educator",
+    "url": "https://www.kitze.io/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "indie-hacker"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "ea775e1e-dd0c-4c7e-8500-ba0513cedb7c",
+    "title": "The T-Shaped Dev | Petar Ivanov | Substack",
+    "url": "https://thetshaped.dev/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/engineering-blogs",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "86c75522-0c94-4ef7-af70-a784d5fd697e",
+    "title": "Daniel Lockyer",
+    "url": "https://daniellockyer.com/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "indie-hacker"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "bec75bcb-760f-4610-9a49-bbaa51fc8114",
+    "title": "Home",
+    "url": "https://keyavadgama.com/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "b4791f8e-be00-4ef5-be36-99ea2263f242",
+    "title": "CTA.gallery | The Best Call-to-Action Inspiration for Designers",
+    "url": "https://www.cta.gallery/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/sections",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "286d07b6-bfa1-4645-9dab-534d3112feb8",
+    "title": "Supahero - Website hero section library",
+    "url": "https://www.supahero.io/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/sections",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "34ff5669-c59e-4b21-be50-2b604061136a",
+    "title": "Footer — The only footer gallery on earth.",
+    "url": "https://www.footer.design/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/sections",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "0a3ba44a-3170-4446-a18a-8b299acb20ca",
+    "title": "BentoGrids",
+    "url": "https://bentogrids.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/sections",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "66f10da3-6386-4cfa-b284-fb3865f7e784",
+    "title": "The Monitor | Datadog Official Blog",
+    "url": "https://www.datadoghq.com/blog/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/engineering-blogs",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "52614c68-0ca7-4824-a000-2fb7884c6217",
+    "title": "Indie Hackers: Work Together to Build Profitable Online Businesses",
+    "url": "https://www.indiehackers.com/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/essays",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "069ea4a6-cac0-4204-8e22-dabb9619503f",
+    "title": "Awesome-Nano-Banana-images",
+    "url": "https://github.com/PicoTrex/Awesome-Nano-Banana-images/blob/main/README_en.md",
+    "oldCategory": "Github",
+    "newCategory": "ai/image-video",
+    "kind": "repo",
+    "tags": [
+      "ai"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "cafbca50-6cc5-4b79-90b8-ddb83e2203bf",
+    "title": "Kalim Khan - Designer & Developer",
+    "url": "https://kalim.framer.website/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "44b5221c-c892-4bae-863f-12d7906b6eed",
+    "title": "GitHub - s0md3v/Photon: Incredibly fast crawler designed for OSINT.",
+    "url": "https://github.com/s0md3v/Photon",
+    "oldCategory": "Github",
+    "newCategory": "development/security",
+    "kind": "repo",
+    "tags": [
+      "osint"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "1c551797-4f69-4171-8afd-963039b10e77",
+    "title": "Orient Blog",
+    "url": "https://www.orientsoftware.com/blog/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/engineering-blogs",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "7c74be89-6e52-4947-af2b-3745122db1e2",
+    "title": "Whisk - labs.google/fx",
+    "url": "https://labs.google/fx/tools/whisk",
+    "oldCategory": "Gen AI",
+    "newCategory": "ai/image-video",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "780d0fd8-d161-4e7a-87ce-808bee947898",
+    "title": "Lovable",
+    "url": "https://lovable.dev/",
+    "oldCategory": "Tools",
+    "newCategory": "ai/app-builders",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "84ccfa42-d3a3-4b8d-8351-65418647f09b",
+    "title": "Lens",
+    "url": "https://lens.xyz/",
+    "oldCategory": "Templates",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "97e3ea49-af1f-485e-92dd-08a34c408120",
+    "title": "TypeScript Articles by Matt Pocock",
+    "url": "https://www.totaltypescript.com/articles",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/engineering-blogs",
+    "kind": "website",
+    "tags": [
+      "typescript"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "3002cb63-6e45-415d-891d-09200f97dd9f",
+    "title": "1000+ Gradients and AI-Generated Backgrounds",
+    "url": "https://grainient.supply/",
+    "oldCategory": "Templates",
+    "newCategory": "design/assets",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "f47e4fed-f1b9-4962-879b-d8f14be28e9b",
+    "title": "Whimsical & Applet — Whiteboard apps for product builders",
+    "url": "https://whimsical.com/home",
+    "oldCategory": "Templates",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "51b2da34-ab42-42ba-9f05-4c3b78e760a0",
+    "title": "Go 10 Week Backend  Onboarding | Notion Doc",
+    "url": "https://stream-wiki.notion.site/Stream-Go-10-Week-Backend-Eng-Onboarding-625363c8c3684753b7f2b7d829bcd67a#49dade591c3e432d84708d6dbbed0d8b",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/courses",
+    "kind": "article",
+    "tags": [
+      "go"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "4c94d73e-74b2-41f2-a8a7-c51d5b2f1094",
+    "title": "Designment | Website & Application Design",
+    "url": "https://www.designment.co/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "designer",
+      "agency"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "8e0711a1-e46b-4eb2-803f-77429506cab5",
+    "title": "Campsite — Work communication for distributed teams",
+    "url": "https://www.campsite.com/",
+    "oldCategory": "Templates",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "bcdad923-0a15-4cf7-b69b-0afc0c7f8613",
+    "title": "Interview Guide",
+    "url": "https://www.shivambhadani.com/student-guide",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/interview-prep",
+    "kind": "article",
+    "tags": [
+      "computer-science"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "01009106-4e2f-44b9-9ad8-c061fb9fdc88",
+    "title": "Deck.Gallery® — Beautifully designed decks, curated",
+    "url": "https://www.deck.gallery/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "46db97b1-86aa-460f-87f0-5e7ba8366cc3",
+    "title": "Respaid | Respectful B2B Collection, Powered by AI.",
+    "url": "https://www.respaid.com/",
+    "oldCategory": "Templates",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "f139d6b5-6751-47e8-8d85-19327b48f156",
+    "title": "Palpable",
+    "url": "https://palpable.io/",
+    "oldCategory": "Templates",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "1ed5a411-7031-4407-bba1-7e5c449464ca",
+    "title": "Security Resources",
+    "url": "https://github.com/sbilly/awesome-security",
+    "oldCategory": "Github",
+    "newCategory": "development/security",
+    "kind": "repo",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "74f1b9d0-ec62-4b6e-b02b-5b00995cff5b",
+    "title": "DevOps platforms, tools, practices and resources",
+    "url": "https://github.com/wmariuss/awesome-devops",
+    "oldCategory": "Github",
+    "newCategory": "development/devops",
+    "kind": "repo",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "3d335984-a142-4788-9d60-8a7d53b84711",
+    "title": "90 Days of Devops",
+    "url": "https://github.com/MichaelCade/90DaysOfDevOps/blob/main/2022.md",
+    "oldCategory": "Github",
+    "newCategory": "development/devops",
+    "kind": "repo",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "2b8a84a9-162e-496a-8411-3c09a8ca16fa",
+    "title": "Muzli Blog | Articles about design & inspiration",
+    "url": "https://muz.li/blog/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/engineering-blogs",
+    "kind": "website",
+    "tags": [
+      "design"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "18fe3061-5c4e-4005-93aa-726d98ca4dda",
+    "title": "Background Removal - a Hugging Face Space",
+    "url": "https://huggingface.co/spaces/not-lain/background-removal",
+    "oldCategory": "Hugging Face",
+    "newCategory": "ai/image-video",
+    "kind": "space",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "ba61c277-1ba0-445b-ad2a-ccdfaadc6823",
+    "title": "Designer Agency Portfolio",
+    "url": "https://heykuba.com/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "a67abc5a-5736-49cc-b09b-56a621c3a19f",
+    "title": "Hugging Face - Learn",
+    "url": "https://huggingface.co/learn",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/courses",
+    "kind": "article",
+    "tags": [
+      "ai"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "dd526321-0cf6-4d79-aa7a-7d6bf1dccddd",
+    "title": "Mockup your designs simply and beautifully.",
+    "url": "https://cleanmock.com/",
+    "oldCategory": "Design Tools",
+    "newCategory": "design/assets",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "563fd266-a845-45a0-badf-e2bc176d1803",
+    "title": "Typeshare | The All-In-One Writing Platform",
+    "url": "https://typeshare.co/",
+    "oldCategory": "Writing",
+    "newCategory": null,
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": true,
+    "skipReason": "Removed by owner during taxonomy review (2026-11-28)"
+  },
+  {
+    "oldId": "d9848e17-b089-4d5e-9ec5-c56e1b99b3ae",
+    "title": "Create Amazing Mockups",
+    "url": "https://shots.so/",
+    "oldCategory": "Design Tools",
+    "newCategory": "design/assets",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "325e8bcd-ca9d-4f7d-bcd4-44f1c0b5b1f4",
+    "title": "Open Peeps, Hand-Drawn Illustration Library",
+    "url": "https://www.openpeeps.com/",
+    "oldCategory": "Templates",
+    "newCategory": "design/assets",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "82bf035f-72b7-42e0-bc75-700e116809eb",
+    "title": "Iconbuddy — Free and Open Source SVG icons",
+    "url": "https://iconbuddy.com/",
+    "oldCategory": "Templates",
+    "newCategory": "design/assets",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "6479d294-8a2c-4e46-a73d-cb4a84976efc",
+    "title": "The Blog of Maxime Heckel",
+    "url": "https://blog.maximeheckel.com/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/engineering-blogs",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "a188abf1-f6ab-449c-b964-71bd793c832c",
+    "title": "Lummi — Free AI Stock Images, Illustrations & 3D",
+    "url": "https://www.lummi.ai/",
+    "oldCategory": "Gen AI",
+    "newCategory": "ai/image-video",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "d79b532e-0d2b-49df-b120-08456224c824",
+    "title": "Create Art or Modify Images with AI | OpenArt",
+    "url": "https://openart.ai/home",
+    "oldCategory": "Gen AI",
+    "newCategory": "ai/image-video",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "7fb38a9a-29a9-4c77-99eb-608c3150d034",
+    "title": "Text to images -  Collection",
+    "url": "https://huggingface.co/collections/ijohn07/text-to-images",
+    "oldCategory": "Hugging Face",
+    "newCategory": "ai/image-video",
+    "kind": "model",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "157e6e46-81ae-443e-ab26-6791c40be2f8",
+    "title": "Lander Studio | Design house for legendary tech startups.",
+    "url": "https://lander.studio/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "designer",
+      "agency"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "55d683d4-11cd-4510-ac4d-9aa994d34581",
+    "title": "Lee Robinson",
+    "url": "https://leerob.com/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/engineering-blogs",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "b564fd19-11d9-4191-bbc7-41bad674e6d1",
+    "title": "JavaScript | React | Coding Round Questions",
+    "url": "https://ofcljaved.notion.site/Interview-Questions-2031e343f60880a08edac5d84ca9d597",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/interview-prep",
+    "kind": "article",
+    "tags": [
+      "interview"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "ae75603c-9ce7-4286-8778-af5e9256c426",
+    "title": "Interview Ready Full stack questions and Concepts",
+    "url": "https://even-vibraphone-a5a.notion.site/Interview-Ready-Questions-For-Cohort-16485a1d0bee80d1a1def4d05cfeed7d",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/interview-prep",
+    "kind": "article",
+    "tags": [
+      "interview"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "aeb53243-70fa-425b-a563-38b2ae341dcb",
+    "title": "ChatGPT - JavaScript Interview Questions Explained",
+    "url": "https://chatgpt.com/share/672da1e9-6ea8-800d-a441-9acf45d1b54f",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/interview-prep",
+    "kind": "article",
+    "tags": [
+      "interview"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "869868c1-2026-4c50-aa84-1f23c2d89092",
+    "title": "Low-level frontend engineering course",
+    "url": "https://github.com/renderhq/raw-bits-to-react",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/courses",
+    "kind": "repo",
+    "tags": [
+      "computer-science"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "0b460e32-5abb-4128-840c-c2f3b3a4f2c4",
+    "title": "Access All Framer Templates with One Purchase | Pentaclay",
+    "url": "https://pentaclay.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/assets",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "7d07cadd-6f24-4224-9678-3329e5d3983f",
+    "title": "Web Security Learn and practice Concepts",
+    "url": "https://overthewire.org/wargames/",
+    "oldCategory": "Learning Hub",
+    "newCategory": "development/security",
+    "kind": "tool",
+    "tags": [
+      "cybersecurity"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "82f2bccb-250d-473c-a4de-c03109f7fa3c",
+    "title": "LaserHelix Web Security",
+    "url": "https://www.youtube.com/@LaserHelix",
+    "oldCategory": "Youtube",
+    "newCategory": "development/security",
+    "kind": "video",
+    "tags": [
+      "cybersecurity",
+      "osint"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "f6ef97d1-1203-433a-9708-05496e6cd89f",
+    "title": "vibed AI Library",
+    "url": "https://www.vibed.inc/",
+    "oldCategory": "Libraries",
+    "newCategory": "ai/app-builders",
+    "kind": "tool",
+    "tags": [
+      "ai"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "d1c0d099-b9b3-4c06-8b1d-27e4932629f8",
+    "title": "Earthly Blog",
+    "url": "https://earthly.dev/blog/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/engineering-blogs",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "6e1c29d2-e9d4-4c3f-a0cc-f51c0fd53146",
+    "title": "Navbar Design – Curated Navbar Gallery & Inspiration",
+    "url": "https://navbar.design/",
+    "oldCategory": "Templates",
+    "newCategory": "design/inspiration/sections",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "8f274727-29d3-445f-aff6-509f15e579ac",
+    "title": "Design Tools & Resources for Creatives",
+    "url": "https://fountn.design/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/assets",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "6bd1beef-4e3e-41d2-ae8f-908d068a8e6f",
+    "title": "iximiuz Labs - Indie Learning Platform to Master Server Side Craft",
+    "url": "https://labs.iximiuz.com/",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/courses",
+    "kind": "article",
+    "tags": [
+      "backend"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "91aa4255-a612-48b5-93dc-8f9ee89c99b5",
+    "title": "Learn how to design systems at scale and prepare for system design interviews",
+    "url": "https://github.com/karanpratapsingh/system-design",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/interview-prep",
+    "kind": "repo",
+    "tags": [
+      "system-design"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "d7785ea9-8125-421b-9dc6-00368a0a583f",
+    "title": "Blog · Resend",
+    "url": "https://resend.com/blog",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/engineering-blogs",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "debd9960-bbb0-4a10-998d-fffffc08b8b3",
+    "title": "SEESAW  ✦  Design Inspiration",
+    "url": "https://www.seesaw.website/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "ebdbd400-aac8-42ba-8960-3639c6129f1b",
+    "title": "lele's website",
+    "url": "https://lelezhang.design/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "6d240c77-a992-440b-9ef0-17660c0d4113",
+    "title": "Navbar Gallery – Navigation Design Inspiration",
+    "url": "https://www.navbar.gallery/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/sections",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "7004e915-83a8-452e-ad26-649ac35630a4",
+    "title": "The Intent Layer",
+    "url": "https://www.intent-systems.com/learn/intent-layer#turning-on-the-lights",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/courses",
+    "kind": "article",
+    "tags": [
+      "agent"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "dae11bd0-e3cb-45a1-b881-1b1b238f6be8",
+    "title": "Better-T-Stack",
+    "url": "https://www.better-t-stack.dev/",
+    "oldCategory": "Development",
+    "newCategory": "development/libraries",
+    "kind": "library",
+    "tags": [
+      "cli"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "e8efb5e3-6ec4-49e9-95c4-26147a270ab3",
+    "title": "Design Spells · Design details that feel like magic",
+    "url": "https://www.designspells.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/app-ui",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "e4a75097-bba3-4d22-ac95-0ac4540f87e7",
+    "title": "Rauno Freiberg",
+    "url": "https://rauno.me",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "605f6cf6-b5e2-45aa-a7a5-43dc07a2704a",
+    "title": "Daniel Sun | Top-tier Web and Brand Design partner for SaaS and Web3",
+    "url": "https://danielsun.space/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "f36f40ce-6144-4870-a297-4b2d965eeaf6",
+    "title": "Emre Kayganaci",
+    "url": "https://www.emrekayganaci.com",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "307df0a3-0567-45b4-806f-eacd7693ae55",
+    "title": "Brian Lovin",
+    "url": "https://brianlovin.com",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "215243ee-aaf6-4eed-a607-43db67231dd6",
+    "title": "Onur Şuyalçınkaya",
+    "url": "https://onur.dev",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "developer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "b666e3d5-b5e0-4ab4-a023-3f69f03e1a6b",
+    "title": "Isocons",
+    "url": "https://www.isocons.app/",
+    "oldCategory": "Templates",
+    "newCategory": "design/assets",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "15a0ed5e-e56a-4575-8c51-14d4d4059078",
+    "title": "Andrei Rybin",
+    "url": "https://andreirybin.com/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "dc8047d5-97fa-44d7-80f6-9fd1c97eea8c",
+    "title": "Hacker News",
+    "url": "https://news.ycombinator.com/news",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/essays",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "609c1432-9d9e-4994-9413-3692f25d556e",
+    "title": "Build expert AI agents in minutes  | Sana",
+    "url": "https://sanalabs.com/products/sana/",
+    "oldCategory": "Templates",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "1e6020f0-9cbf-4aab-9249-5d568b8af622",
+    "title": "Uncover the UI secrets behind apps used by millions",
+    "url": "https://www.uxsnaps.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/app-ui",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "73d2edf5-c478-4702-8ce5-6a99df5b1303",
+    "title": "Godly — Astronomically good web design inspiration",
+    "url": "https://godly.website/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "61f4e510-04d7-4e00-aa2d-9e27e9f54eeb",
+    "title": "Full stack developer",
+    "url": null,
+    "oldCategory": null,
+    "newCategory": "prompts-coding",
+    "kind": "prompt",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "756f6a7c-eb48-44cb-9c53-d0119b2bfae9",
+    "title": "Capacity - Build Full Stack Web Apps with AI in Seconds",
+    "url": "https://capacity.so/",
+    "oldCategory": "Tools",
+    "newCategory": "ai/app-builders",
+    "kind": "tool",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "5c24f189-67c8-4501-ac8d-134dc0d84017",
+    "title": "Amie - AI Note Taker",
+    "url": "https://amie.so/",
+    "oldCategory": "Templates",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "f2600bb7-8041-4bd4-8727-c567bd9edeeb",
+    "title": "Daniel Triendl",
+    "url": "https://www.danieltriendl.com/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "1ecb712b-b3e3-415c-b27c-01e4fcc847ff",
+    "title": "Marco Cornacchia—Product Designer in SF",
+    "url": "https://www.marco.fyi/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "developer",
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "1ea60337-cffe-4524-af1f-93a9cd8b729c",
+    "title": "Chester's Garden",
+    "url": "https://chester.how/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "developer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "cee2098f-f199-4766-80a8-6c51f00aeb2f",
+    "title": "Deep dive into next.js runtime, app router, rsc, isr, edge & hydration.",
+    "url": "https://github.com/renderhq/raw-bits-to-next",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/courses",
+    "kind": "repo",
+    "tags": [
+      "nextjs"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "5d787bc6-a20b-4080-9a07-aaf29a5467c9",
+    "title": "Qwen Multiple Angles LoRA",
+    "url": "https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA",
+    "oldCategory": "Hugging Face",
+    "newCategory": "ai/image-video",
+    "kind": "model",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "0a6e142b-0718-4de3-a627-e7de50159f09",
+    "title": "AutoMaker-Org Coding Agent",
+    "url": "https://github.com/AutoMaker-Org/automaker",
+    "oldCategory": "Github",
+    "newCategory": "ai/agents",
+    "kind": "repo",
+    "tags": [
+      "agent"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "a13462aa-17c0-4ad7-8b3c-9d4c9899ec67",
+    "title": "UI Pocket",
+    "url": "https://www.ui-pocket.com/web/apps",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/app-ui",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "20ed25b7-a180-4707-8762-7f69f9093097",
+    "title": "UI Notes",
+    "url": "https://uinotes.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/app-ui",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "fdf93484-c105-4acd-b328-5c843d2eb9b5",
+    "title": "Home | Laws of UX",
+    "url": "https://lawsofux.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/ux",
+    "kind": "article",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "f1e3501b-ca4b-4d9f-b718-8c9fd91c127c",
+    "title": "UX & Usability Articles from Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/ux",
+    "kind": "article",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "e4f97add-301d-4543-b273-fe939ba9552e",
+    "title": "10 Usability Heuristics for User Interface Design",
+    "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/ux",
+    "kind": "article",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "36b9c945-bd40-4619-8a89-406dc9a83013",
+    "title": "UX Basics: Study Guide",
+    "url": "https://www.nngroup.com/articles/ux-basics-study-guide/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/ux",
+    "kind": "article",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "2f03cfbf-1f96-4c5c-806f-ac2b7c651bfc",
+    "title": "NN/g’s Free UX Templates and Guides",
+    "url": "https://www.nngroup.com/articles/free-ux-templates/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/ux",
+    "kind": "article",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "e819354c-cdd9-4e87-9e52-63e911f8b463",
+    "title": "Material Design",
+    "url": "https://m3.material.io/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/ux",
+    "kind": "article",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "6a1a034c-744b-4b84-9fb3-b425db138704",
+    "title": "Blog - CloudAMQP",
+    "url": "https://www.cloudamqp.com/blog/index.html",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/engineering-blogs",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "2d37ad6a-ec00-43ec-b628-08edde654580",
+    "title": "Discover community-made UI components | 21st.dev",
+    "url": "https://21st.dev/community/components",
+    "oldCategory": "Templates",
+    "newCategory": "design/components-motion",
+    "kind": "library",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "53018ad6-566c-4469-99d9-10925047f4bf",
+    "title": "d×e Design Engineer",
+    "url": "https://www.designengineer.xyz/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/ux",
+    "kind": "article",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "e2ada94e-ae73-40a6-85df-1a89e0d9bdd1",
+    "title": "Antirez personal blog",
+    "url": "https://antirez.com/latest/0",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/essays",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "83b075f3-c6ac-4b2c-806f-917f18294c7e",
+    "title": "Dead Simple Sites — Minimal Website Inspiration",
+    "url": "https://deadsimplesites.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "eb15a84c-452f-44b5-aaaa-f3fe4f07c6fd",
+    "title": "benkuhn.net",
+    "url": "https://www.benkuhn.net/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/essays",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "cf45922f-af78-4ac5-ab9a-0ac5b67c8d1f",
+    "title": "Calvin French-Owen",
+    "url": "https://calv.info/bookshelf",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/essays",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "b1234454-9f46-49f5-812d-ae72d2e9d63f",
+    "title": "Cold Takes",
+    "url": "https://www.cold-takes.com/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/essays",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "ddda57b8-8922-4ee2-b80e-9a22fc53f8f1",
+    "title": "Essays · Gwern.net",
+    "url": "https://gwern.net/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/essays",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "ae7e742a-8e78-42a3-91b3-ae5cd4727555",
+    "title": "Escaping Flatland | Henrik Karlsson | Substack",
+    "url": "https://www.henrikkarlsson.xyz/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/essays",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "fb83c77a-6bcf-4760-8523-863e1b98055f",
+    "title": "James Somers",
+    "url": "https://jsomers.net/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/essays",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "3a6f1c40-55cf-4192-8f38-b01f059dc1a4",
+    "title": "Prettyfolio",
+    "url": "https://prettyfolio.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "f2e878c0-148b-4837-a5ec-9ec2826b4f48",
+    "title": "YouTube Script Refinement Prompt",
+    "url": null,
+    "oldCategory": null,
+    "newCategory": "prompts-writing",
+    "kind": "prompt",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "18e021e1-c326-4a78-a88a-61ea29c0cef0",
+    "title": "Video Script Craft Analysis",
+    "url": null,
+    "oldCategory": null,
+    "newCategory": "prompts-writing",
+    "kind": "prompt",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "4efda9c4-5ab1-4bbe-b9e1-7afdb13c48e1",
+    "title": "useHooks – The React Hooks Library",
+    "url": "https://usehooks.com/",
+    "oldCategory": "Development",
+    "newCategory": "development/libraries",
+    "kind": "library",
+    "tags": [
+      "react"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "8488b93b-b957-475e-895b-ef4b4249c9ae",
+    "title": "Anime.js | JavaScript Animation Engine",
+    "url": "https://animejs.com/",
+    "oldCategory": "Design Tools",
+    "newCategory": "design/components-motion",
+    "kind": "library",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "1ad45feb-46a4-429e-9f79-e1bd990e0753",
+    "title": "Vercel-labs/agent-skills",
+    "url": "https://github.com/vercel-labs/agent-skills/tree/react-best-practices/skills/react-best-practices",
+    "oldCategory": "Github",
+    "newCategory": "ai/agents",
+    "kind": "repo",
+    "tags": [
+      "ai"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "5ec1ee0d-07cd-4746-9589-26384050da16",
+    "title": "Engineering Blog by Anthropic",
+    "url": "https://www.anthropic.com/engineering",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/engineering-blogs",
+    "kind": "website",
+    "tags": [
+      "ai",
+      "anthropic"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "a51b7d03-d4ff-4bb2-be62-b097fd946f76",
+    "title": "Geoffrey Huntley - Geoffrey Huntley",
+    "url": "https://ghuntley.com/author/ghuntley/",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/essays",
+    "kind": "website",
+    "tags": [
+      "ai"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "10233d07-5120-4fbc-97b7-3f2e4f1e869c",
+    "title": "From Zero to AI Hero",
+    "url": "https://www.aihero.dev/",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/courses",
+    "kind": "article",
+    "tags": [
+      "ai",
+      "agent"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "717819be-f080-4e44-a386-2eed1b419890",
+    "title": "Chris Gregori",
+    "url": "https://www.chrisgregori.dev/opinion",
+    "oldCategory": "Tech Blog",
+    "newCategory": "learn/engineering-blogs",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "a2120e0a-c860-44ae-8e10-1ff4ef08b02e",
+    "title": "diip3sh — Design & Frontend Engineer",
+    "url": "https://diip3sh.xyz/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "developer",
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "8658d370-5404-491d-b41f-4242c1c0ae46",
+    "title": "Qwen3-TTS supporting stable, expressive, and streaming speech generation, free-form voice design, and vivid voice cloning.",
+    "url": "https://github.com/QwenLM/Qwen3-TTS?spm=a2ty_o06.30285417.0.0.2994c921ieSVVm",
+    "oldCategory": "Gen AI",
+    "newCategory": "ai/voice",
+    "kind": "repo",
+    "tags": [
+      "voice"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "d0be8131-7dc4-4a33-a834-18bae8174429",
+    "title": "Variant AI community",
+    "url": "https://variant.ai/community",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "325fd5a3-6890-4058-b6ed-99addbe200e2",
+    "title": "Knowledge Base | Arpit Bhayani",
+    "url": "https://arpitbhayani.me/knowledge-base",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/courses",
+    "kind": "article",
+    "tags": [
+      "system-design",
+      "databases"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "c4b0140e-4ca1-4d47-99fe-cba290b9f3be",
+    "title": "Xmind - Mind Map & Brainstorm Tool",
+    "url": "https://xmind.com/",
+    "oldCategory": "Templates",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "b22a71d3-ed39-42fc-b902-37ea878dcf61",
+    "title": "Full Stack developer Onboarding Interview Questions",
+    "url": "https://even-vibraphone-a5a.notion.site/Interview-Ready-Questions-16485a1d0bee80d694dec8e03a98d682",
+    "oldCategory": "Learning Hub",
+    "newCategory": "learn/interview-prep",
+    "kind": "article",
+    "tags": [
+      "interview"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "f93af737-03cd-4a1d-9a4d-6b9cada5a0b2",
+    "title": "Tiago Golang",
+    "url": "https://www.youtube.com/@TiagoTaquelim/videos",
+    "oldCategory": "Youtube",
+    "newCategory": "learn/courses",
+    "kind": "video",
+    "tags": [
+      "go"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "0c992635-d2f2-4a11-87b9-df750e5e2e19",
+    "title": "Ephraim Duncan (@duncan) — bmrks",
+    "url": "https://minimal.so/u/duncan?group=design%20engineering",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "2e07e633-cccc-43cd-aba7-03a069ee17f8",
+    "title": "Rauno Freiberg",
+    "url": "https://rauno.me/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "developer",
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": "e4a75097-bba3-4d22-ac95-0ac4540f87e7",
+    "skip": false
+  },
+  {
+    "oldId": "be58aff6-b577-464f-83df-e509b9a81e14",
+    "title": "GitHub - public-apis/public-apis: A collective list of free APIs",
+    "url": "https://github.com/public-apis/public-apis",
+    "oldCategory": "Github",
+    "newCategory": "development/apis",
+    "kind": "repo",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "5591b4e2-d2d9-4f04-bfeb-b3e84bc3bfe2",
+    "title": "Efficient Prompt Trick and Tweak",
+    "url": null,
+    "oldCategory": null,
+    "newCategory": "prompts-general",
+    "kind": "prompt",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "d869a80c-e44e-4808-9d26-978651e5add8",
+    "title": "Design Engineer Tools",
+    "url": "https://designengineer.tools/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/ux",
+    "kind": "article",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "60b00d17-33bb-4579-b8f5-3fa662d6d0c7",
+    "title": "Kush Bothra - Product Designer",
+    "url": "https://www.kushbothra.com/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "developer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "121ce27b-b9e0-4952-b055-7ecfd8e3c76b",
+    "title": "Manish Kumar | Full Stack Developer | MERN & Java Full Stack",
+    "url": "https://manixh.vercel.app/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "developer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "faf2cb27-315f-477e-878d-ad67dad5ccee",
+    "title": "Mukund Kapoor | Content Strategist & Product Marketer",
+    "url": "https://mukundkapoor.com/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "developer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "94941865-7966-4e20-abeb-fd552854ac45",
+    "title": "Sahil Singh | Frontend Developer & Design Engineer",
+    "url": "https://sahilcodex.vercel.app/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "developer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "873489fb-452f-4a63-8ee9-510a677bb513",
+    "title": "Ashish Gogula",
+    "url": "https://www.ashishgogula.in/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "developer",
+      "designer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "5d8b8b16-7a6f-4916-a7b8-7de49e8ed0b6",
+    "title": "Priyanshu Kumar | Software Engineer",
+    "url": "https://www.priyanshu.me/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "developer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "62e9f6ed-849e-49ae-a335-0149ef9ef47c",
+    "title": "Nikhil Rajpurohit | Product Engineer",
+    "url": "https://nikhilwho.in/",
+    "oldCategory": "Portfolios",
+    "newCategory": "design/inspiration/portfolios",
+    "kind": "website",
+    "tags": [
+      "developer"
+    ],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "c6920eec-eaf6-4c8d-82fd-f8a125f01837",
+    "title": "useLayouts | Free animated React components",
+    "url": "https://uselayouts.com/",
+    "oldCategory": "Templates",
+    "newCategory": "design/components-motion",
+    "kind": "library",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "b3436bea-c1d1-4426-ac58-23ff070c3788",
+    "title": "Inspora",
+    "url": "https://www.inspora.design/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "864a2689-d9ee-4237-8848-6dbe7160b8ae",
+    "title": "Supahero - Website hero section library",
+    "url": "https://supahero.io/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/sections",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": "286d07b6-bfa1-4645-9dab-534d3112feb8",
+    "skip": false
+  },
+  {
+    "oldId": "5e582c05-8063-461a-ac80-284f2665f260",
+    "title": "Social media post design inspiration — posts.design",
+    "url": "https://posts.design/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  },
+  {
+    "oldId": "b5180ed0-9e5a-4962-93b4-699d2e27833b",
+    "title": "SaaS web design inspiration",
+    "url": "https://saaspo.com/",
+    "oldCategory": "Workbook",
+    "newCategory": "design/inspiration/websites",
+    "kind": "website",
+    "tags": [],
+    "visibility": "public",
+    "duplicateOf": null,
+    "skip": false
+  }
+]

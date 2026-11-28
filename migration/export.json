@@ -1,0 +1,2347 @@
+{
+  "exportedAt": "2026-11-28T06:41:56.009Z",
+  "source": "synap-directory prototype (old schema)",
+  "counts": {
+    "sections": 5,
+    "categories": 14,
+    "bookmarks": 155
+  },
+  "sections": [
+    {
+      "id": "632ced54-e92e-4934-847b-d35f323cdf84",
+      "title": "Resources",
+      "slug": "resources",
+      "sort_order": 1
+    },
+    {
+      "id": "598e5fd0-31e0-442c-904d-2d7b93c7ebed",
+      "title": "Design",
+      "slug": "design",
+      "sort_order": 2
+    },
+    {
+      "id": "57cbc4d0-f6c3-4233-9329-1ad1d451a544",
+      "title": "Tools",
+      "slug": "tools",
+      "sort_order": 3
+    },
+    {
+      "id": "22eed065-feb9-47f1-9b8b-e281286e91d5",
+      "title": "Libraries",
+      "slug": "libraries",
+      "sort_order": 4
+    },
+    {
+      "id": "23161493-ce20-4b57-9aa0-b3dfc5354af8",
+      "title": "Artificial Intelligence ",
+      "slug": "artificial-intelligence",
+      "sort_order": 5
+    }
+  ],
+  "categories": [
+    {
+      "id": "1567e49d-352c-4244-a2c4-2257f56d4c53",
+      "name": "Learning Hub",
+      "slug": "learning-hub",
+      "icon_name": "braces",
+      "section": "Resources"
+    },
+    {
+      "id": "15f0e646-5b08-4721-a688-5ffcdc0a5388",
+      "name": "Tech Blog",
+      "slug": "tech-blog",
+      "icon_name": "book-open-text",
+      "section": "Resources"
+    },
+    {
+      "id": "332098a0-9ed1-4293-86af-b04ea7530c42",
+      "name": "Youtube",
+      "slug": "youtube",
+      "icon_name": "tv-minimal-play",
+      "section": "Resources"
+    },
+    {
+      "id": "76f88ee7-0871-4d4a-822d-d1b63fb83bf6",
+      "name": "Design Tools",
+      "slug": "design-tools",
+      "icon_name": "boxes",
+      "section": "Design"
+    },
+    {
+      "id": "980e889d-10a3-4b66-8892-1577c15deadd",
+      "name": "Templates",
+      "slug": "templates",
+      "icon_name": "layout-template",
+      "section": "Design"
+    },
+    {
+      "id": "8dd24bbf-8ac2-43bf-9e92-3f7706e91e3f",
+      "name": "Workbook",
+      "slug": "workbook",
+      "icon_name": "notebook",
+      "section": "Design"
+    },
+    {
+      "id": "dc58f3a1-de64-4bf1-828d-0dc93af1b90b",
+      "name": "Development",
+      "slug": "development",
+      "icon_name": "wrench",
+      "section": "Tools"
+    },
+    {
+      "id": "023132d6-11e8-4e83-8e2e-a22397f1f42a",
+      "name": "Writing",
+      "slug": "writing",
+      "icon_name": "pen-tool",
+      "section": "Tools"
+    },
+    {
+      "id": "486ae504-7bc1-4039-a7a3-cfea1f5d83d8",
+      "name": "Github",
+      "slug": "github",
+      "icon_name": "git-fork",
+      "section": "Libraries"
+    },
+    {
+      "id": "7739c277-4eca-42d0-a69e-2fe83425718c",
+      "name": "Libraries",
+      "slug": "libraries",
+      "icon_name": "library",
+      "section": "Libraries"
+    },
+    {
+      "id": "af29aeee-746c-4209-aa14-efd9923447ea",
+      "name": "Portfolios",
+      "slug": "portfolios",
+      "icon_name": "briefcase-business",
+      "section": "Libraries"
+    },
+    {
+      "id": "5d50f1d4-0870-42e6-a446-b2de13fbd529",
+      "name": "Gen AI",
+      "slug": "gen-ai",
+      "icon_name": "images",
+      "section": "Artificial Intelligence "
+    },
+    {
+      "id": "b18d807c-022e-45fe-b09e-af0e2f60f940",
+      "name": "Hugging Face",
+      "slug": "hugging-face",
+      "icon_name": "smile",
+      "section": "Artificial Intelligence "
+    },
+    {
+      "id": "6b55ebc9-5538-4690-a190-6da49b4dbdf3",
+      "name": "Tools",
+      "slug": "tools",
+      "icon_name": "brain-circuit",
+      "section": "Artificial Intelligence "
+    }
+  ],
+  "bookmarks": [
+    {
+      "id": "002416fb-6ce5-4666-a9d5-30fee902b7ec",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Upstash Blog",
+      "url": "https://upstash.com/blog",
+      "description": "Articles and tutorials from Upstash and community.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766383373/synap_directory/kyv8829nrcq0mwr0dfht.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T00:34:01.661Z",
+      "tags": [
+        "Articles"
+      ]
+    },
+    {
+      "id": "679886f6-0e02-423e-bad3-039b7ff45d8e",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Design Engineering",
+      "url": "https://www.floguo.com/notes/design-engineering",
+      "description": "Links and observations on design engineering",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766386709/synap_directory/zocz3ivtq7khhbv9itj1.png",
+      "content": null,
+      "createdAt": "2025-12-22T01:28:47.887Z",
+      "tags": [
+        "Education"
+      ]
+    },
+    {
+      "id": "a7e78709-df12-431d-941c-35e85c2288f2",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Craftwork: UX/UI kits, illustrations, mockups, fonts and more",
+      "url": "https://craftwork.design/",
+      "description": "Design resources for everyone. Freebies and premium web design products, custom illustrations and graphics on one marketplace.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766386806/synap_directory/x12yr7vj9wrrq2dnkqny.png",
+      "content": null,
+      "createdAt": "2025-12-22T01:30:25.700Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "7d71e484-89ad-4b26-8eba-7955b6301c47",
+      "type": "Link",
+      "oldCategory": "Development",
+      "title": "Effect – The best way to build robust apps in TypeScript",
+      "url": "https://effect.website/",
+      "description": "Effect is a powerful TypeScript library designed to help developers easily create complex, synchronous, and asynchronous programs.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766388323/synap_directory/l2xtg95azxpn5hipdpy7.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T01:55:41.849Z",
+      "tags": [
+        "Typescript"
+      ]
+    },
+    {
+      "id": "ca34613e-088a-46eb-a13f-4ba4f347e511",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Rebrand — Stellar visual identity inspiration",
+      "url": "https://www.rebrand.gallery/",
+      "description": "Rebrand is a collection of the best new design systems, visual identity introductions and rebrand videos. We curate breathtaking videos that capture new brand identities.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766389016/synap_directory/kzsqspm0dg3kt2fwjaqd.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T02:07:06.572Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "880a09d6-d710-4772-ab5d-ee19cc4b302a",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Mobbin — UI & UX design inspiration for mobile & web apps",
+      "url": "https://mobbin.com/",
+      "description": "Save hours of UI & UX research with our library of 400,000+ fully searchable mobile & web app screenshots.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766391930/synap_directory/fthzq1abcaivcl3jyyze.png",
+      "content": null,
+      "createdAt": "2025-12-22T02:55:36.594Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "17dfbc3c-b96c-4489-b693-8ee977efb908",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Design Systems",
+      "url": "https://component.gallery/design-systems/",
+      "description": "An up-to-date repository of interface components based on examples from the world of design systems, designed to be a reference for anyone building user interfaces.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766391953/synap_directory/ss01hu7q94hfl9rnyd2x.png",
+      "content": null,
+      "createdAt": "2025-12-22T02:56:02.969Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "a0060edc-35eb-4ef2-aa5a-36fd11701a78",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "One Page Love - One Page Website Inspiration and Templates",
+      "url": "https://onepagelove.com/",
+      "description": "One Page Love is a One Page website design gallery showcasing the best Single Page websites, templates and resources.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766391989/synap_directory/xpbvenkviajlvapg9izz.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T02:56:37.061Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "70c4219a-7291-4cc1-b06a-a09c5314b8a9",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Best Designs on X.com",
+      "url": "https://bestdesignsonx.com/",
+      "description": "Discover the best design inspiration from top creatives on X. Updated hourly with hand-picked visual showcases, logos, UI, branding, and more.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766392016/synap_directory/czza3htx6hcjjkdshg8g.png",
+      "content": null,
+      "createdAt": "2025-12-22T02:57:01.525Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "4cf8a980-e10e-4583-85c1-6e05543ab4cc",
+      "type": "Link",
+      "oldCategory": "Gen AI",
+      "title": "ImagineArt - AI Creative Suite | Images, Videos, Voice",
+      "url": "https://www.imagine.art/apps",
+      "description": "ImagineArt is the best AI creative suite that generates images, videos, shorts, and voice from text prompt. The platform includes advanced editing tools, BG remover, upscaler, and custom models. With 30M+ users and 100M+ downloads, it's available on web and mobile. No experience needed!",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766392098/synap_directory/bqx4jmz4slsbbvm88nxw.png",
+      "content": null,
+      "createdAt": "2025-12-22T02:58:37.399Z",
+      "tags": [
+        "Image/Video"
+      ]
+    },
+    {
+      "id": "ce38e57b-0c00-4138-a692-a8c1bd8ea989",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Simple web design inspiration | Simple Design",
+      "url": "https://simple.design/",
+      "description": "Beautifully simple web design inspiration. No scroll hijacking, no loading screens, and no annoying animations.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766392140/synap_directory/gjqjvgura4svm4egggoy.png",
+      "content": null,
+      "createdAt": "2025-12-22T02:59:06.874Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "63d3bac2-9db0-4054-84b1-b58f08ac1a41",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "1,500+ Website Section Designs - Hero, CTA, Pricing & More | Unsection",
+      "url": "https://www.unsection.com/",
+      "description": "Browse 1,500+ curated website sections from top brands. Filter by hero, feature, pricing, testimonial designs. New sections added weekly. Free SVG library included.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766392164/synap_directory/gutglld1ost9bsp3rai9.webp",
+      "content": null,
+      "createdAt": "2025-12-22T02:59:31.451Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "3434ac2b-2921-4b62-acab-513b8a28d959",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Craft — Docs and Notes Editor",
+      "url": "https://www.craft.do/",
+      "description": "A premium writing experience that follows you across all your devices.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766392801/synap_directory/wadud0cbspjfnenjrjf4.png",
+      "content": null,
+      "createdAt": "2025-12-22T03:11:21.832Z",
+      "tags": [
+        "Websites"
+      ]
+    },
+    {
+      "id": "d9432421-009c-4ad3-a952-af824d52e788",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Vizzzle - The best modern website design inspiration",
+      "url": "https://vizzzle.com/",
+      "description": "Explore the best gallery for modern website design inspiration. Updated daily for designers and developers.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766392923/synap_directory/vgfvyj6ihscrmnacbbkf.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T03:12:16.404Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "6c1666ee-c4f4-4230-8007-043119cdfb1d",
+      "type": "Link",
+      "oldCategory": "Libraries",
+      "title": "App Store Tracker | Gains, Losses and New Entries",
+      "url": "https://www.appstoretracker.com/",
+      "description": "Track app ranking gains, losses and new entries across different countries and categories",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393016/synap_directory/bmplgpkidmdftazyu55t.png",
+      "content": null,
+      "createdAt": "2025-12-22T03:13:53.421Z",
+      "tags": [
+        "Apple"
+      ]
+    },
+    {
+      "id": "76aecc9b-2282-4fbe-9b26-8da1a274d571",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Amplemarket: AI Sales Copilot for sales teams",
+      "url": "https://www.amplemarket.com/",
+      "description": "Boost opportunity rates 3x with intent signals, AI-driven research, and personalization. Drive more pipeline with Amplemarket's AI Sales Copilot.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393062/synap_directory/p0kzsyb2gkue0mv2wdoz.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T03:14:27.009Z",
+      "tags": [
+        "Websites"
+      ]
+    },
+    {
+      "id": "2d91c7e8-f180-423b-967a-091d1b9d8268",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Ram - A Full Stack web developer.",
+      "url": "https://ramx.in/",
+      "description": "I'm a Full Stack web developer and Open Source Contributor, I love building products to solve real-world problems. I'm specialized in building MVP's. Explore my projects, experience, and technical expertise.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393161/synap_directory/libqsrlqpmc4s0ne1gb8.png",
+      "content": null,
+      "createdAt": "2025-12-22T03:16:15.771Z",
+      "tags": [
+        "Developer"
+      ]
+    },
+    {
+      "id": "de48dc5f-a531-46f6-ac54-c2767a90ee7c",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Kitze - Developer, Entrepreneur & Educator",
+      "url": "https://www.kitze.io/",
+      "description": "Developer, entrepreneur, and educator. I build products, teach others how to ship, and share everything I learn along the way.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393207/synap_directory/hipnrdlnc0afxa7jukkg.png",
+      "content": null,
+      "createdAt": "2025-12-22T03:17:50.106Z",
+      "tags": [
+        "indie dev"
+      ]
+    },
+    {
+      "id": "ea775e1e-dd0c-4c7e-8500-ba0513cedb7c",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "The T-Shaped Dev | Petar Ivanov | Substack",
+      "url": "https://thetshaped.dev/",
+      "description": "A weekly newsletter sharing practical tips on React, Node, and Software Architecture. Elevate your Full-Stack JavaScript skills to the next level! Click to read The T-Shaped Dev, by Petar Ivanov, a Substack publication with tens of thousands of subscribers.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393352/synap_directory/ujen9ues3wq3x7coqyyh.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T03:19:56.227Z",
+      "tags": [
+        "Articles"
+      ]
+    },
+    {
+      "id": "86c75522-0c94-4ef7-af70-a784d5fd697e",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Daniel Lockyer",
+      "url": "https://daniellockyer.com/",
+      "description": "Performance & Scaling Consultant",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393423/synap_directory/pgw7nemngip3beh5wms2.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T03:20:30.605Z",
+      "tags": [
+        "indie dev"
+      ]
+    },
+    {
+      "id": "bec75bcb-760f-4610-9a49-bbaa51fc8114",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Home",
+      "url": "https://keyavadgama.com/",
+      "description": "A modular Pinterest-style gallery page with a dynamic grid layout for visual content.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393445/synap_directory/fs0euzzqfxckjeniqimn.png",
+      "content": null,
+      "createdAt": "2025-12-22T03:21:04.072Z",
+      "tags": [
+        "Designer"
+      ]
+    },
+    {
+      "id": "b4791f8e-be00-4ef5-be36-99ea2263f242",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "CTA.gallery | The Best Call-to-Action Inspiration for Designers",
+      "url": "https://www.cta.gallery/",
+      "description": "Explore CTA.gallery for the web's best Call-to-Actions. Perfect for designers, UI/UX experts, and creatives looking for inspiration to craft CTAs that convert.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393483/synap_directory/ddmqb22gdwq74gqponar.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T03:21:31.110Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "286d07b6-bfa1-4645-9dab-534d3112feb8",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Supahero - Website hero section library",
+      "url": "https://www.supahero.io/",
+      "description": "Explore a handpicked library of stunning website hero sections designed to captivate and engage. Discover inspiring, high-quality hero designs for every niche and style—perfect for elevating your next web project.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393507/synap_directory/jgfponape2fdlgttrvi9.png",
+      "content": null,
+      "createdAt": "2025-12-22T03:22:01.912Z",
+      "tags": [
+        "Hero-Section",
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "34ff5669-c59e-4b21-be50-2b604061136a",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Footer — The only footer gallery on earth.",
+      "url": "https://www.footer.design/",
+      "description": "Footer is a curated gallery of the top website footer inspiration on earth. Find the footers you need and sort by type and style.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393535/synap_directory/dazpol6lcx3qkysnudog.webp",
+      "content": null,
+      "createdAt": "2025-12-22T03:22:22.361Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "0a3ba44a-3170-4446-a18a-8b299acb20ca",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "BentoGrids",
+      "url": "https://bentogrids.com/",
+      "description": "BentoGrids is a curated collection of bento designs for your inspiration.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393566/synap_directory/jnpetrbg6quu3bguwqtv.png",
+      "content": null,
+      "createdAt": "2025-12-22T03:23:04.628Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "66f10da3-6386-4cfa-b284-fb3865f7e784",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "The Monitor | Datadog Official Blog",
+      "url": "https://www.datadoghq.com/blog/",
+      "description": "Check out The Monitor, Datadog's main blog, to learn more about new Datadog products and features, integrations, and more.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393649/synap_directory/xulosbnzetp6yfpuky32.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T03:24:16.090Z",
+      "tags": [
+        "Articles"
+      ]
+    },
+    {
+      "id": "52614c68-0ca7-4824-a000-2fb7884c6217",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Indie Hackers: Work Together to Build Profitable Online Businesses",
+      "url": "https://www.indiehackers.com/",
+      "description": "Connect with developers sharing the strategies and revenue numbers behind their companies and side projects.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393713/synap_directory/wqbdwftn8sj7u9o7r6dh.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T03:25:31.705Z",
+      "tags": [
+        "Trending"
+      ]
+    },
+    {
+      "id": "069ea4a6-cac0-4204-8e22-dabb9619503f",
+      "type": "Link",
+      "oldCategory": "Github",
+      "title": "Awesome-Nano-Banana-images",
+      "url": "https://github.com/PicoTrex/Awesome-Nano-Banana-images/blob/main/README_en.md",
+      "description": "A curated collection of fun and creative examples generated with Nano Banana &amp; Nano Banana Pro🍌, Gemini-2.5-flash-image based model. We also release Nano-consistent-150K openly to support the c...",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393852/synap_directory/jchnegbtyt32mfwf2ugx.png",
+      "content": null,
+      "createdAt": "2025-12-22T03:27:59.471Z",
+      "tags": [
+        "AI"
+      ]
+    },
+    {
+      "id": "cafbca50-6cc5-4b79-90b8-ddb83e2203bf",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Kalim Khan - Designer & Developer",
+      "url": "https://kalim.framer.website/",
+      "description": "UI/UX Designer & Framer Developer. Expert in designing and building modern, user-friendly websites, apps for startups and businesses.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766393928/synap_directory/f9oqkdskelqh1saxirdp.png",
+      "content": null,
+      "createdAt": "2025-12-22T03:28:56.022Z",
+      "tags": [
+        "Designer"
+      ]
+    },
+    {
+      "id": "44b5221c-c892-4bae-863f-12d7906b6eed",
+      "type": "Link",
+      "oldCategory": "Github",
+      "title": "GitHub - s0md3v/Photon: Incredibly fast crawler designed for OSINT.",
+      "url": "https://github.com/s0md3v/Photon",
+      "description": "Incredibly fast crawler designed for OSINT. Contribute to s0md3v/Photon development by creating an account on GitHub.",
+      "imageUrl": "",
+      "content": null,
+      "createdAt": "2025-12-22T03:29:58.215Z",
+      "tags": [
+        "OSINT",
+        "Security"
+      ]
+    },
+    {
+      "id": "1c551797-4f69-4171-8afd-963039b10e77",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Orient Blog",
+      "url": "https://www.orientsoftware.com/blog/",
+      "description": "Stay ahead of IT trends by browsing the newest discussions, comprehensive analyses, and top technology news with Orient Blog. Enjoy your stay!",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766394023/synap_directory/yrcjwmdyktzxozy2bfnz.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T03:30:31.216Z",
+      "tags": [
+        "Trending"
+      ]
+    },
+    {
+      "id": "7c74be89-6e52-4947-af2b-3745122db1e2",
+      "type": "Link",
+      "oldCategory": "Gen AI",
+      "title": "Whisk - labs.google/fx",
+      "url": "https://labs.google/fx/tools/whisk",
+      "description": "A new experimental tool that lets you use images as prompts to visualize your ideas and tell your story.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766394048/synap_directory/o7q11wb1qoc1gasmjwo6.svg",
+      "content": null,
+      "createdAt": "2025-12-22T03:30:59.172Z",
+      "tags": [
+        "Image/Video"
+      ]
+    },
+    {
+      "id": "780d0fd8-d161-4e7a-87ce-808bee947898",
+      "type": "Link",
+      "oldCategory": "Tools",
+      "title": "Lovable",
+      "url": "https://lovable.dev/",
+      "description": "Build software products, using only a chat interface",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766394129/synap_directory/yuscxiu39atg1qghmhon.png",
+      "content": null,
+      "createdAt": "2025-12-22T03:32:25.288Z",
+      "tags": [
+        "Coding"
+      ]
+    },
+    {
+      "id": "84ccfa42-d3a3-4b8d-8351-65418647f09b",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Lens",
+      "url": "https://lens.xyz/",
+      "description": "The SocialFi chain.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766394336/synap_directory/kn2p9zkea3gqa31v28xv.png",
+      "content": null,
+      "createdAt": "2025-12-22T03:35:53.550Z",
+      "tags": [
+        "Websites"
+      ]
+    },
+    {
+      "id": "97e3ea49-af1f-485e-92dd-08a34c408120",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "TypeScript Articles by Matt Pocock",
+      "url": "https://www.totaltypescript.com/articles",
+      "description": "TypeScript Articles by Matt Pocock",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766400361/synap_directory/bkmlx1kq2m4prq9pmpdr.png",
+      "content": null,
+      "createdAt": "2025-12-22T05:16:25.823Z",
+      "tags": [
+        "Articles",
+        "Typescript"
+      ]
+    },
+    {
+      "id": "3002cb63-6e45-415d-891d-09200f97dd9f",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "1000+ Gradients and AI-Generated Backgrounds",
+      "url": "https://grainient.supply/",
+      "description": "Grainient offers 1000+ awesome gradients, noisy textured, and AI-generated backgrounds. Subscribe for unlimited downloads and elevate your designs with our premium collection.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766400400/synap_directory/wlztnpnzn5eupira7kzz.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T05:16:59.708Z",
+      "tags": [
+        "Gradients"
+      ]
+    },
+    {
+      "id": "f47e4fed-f1b9-4962-879b-d8f14be28e9b",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Whimsical & Applet — Whiteboard apps for product builders",
+      "url": "https://whimsical.com/home",
+      "description": "The professional whiteboard apps for product builders. Think and plan with Whimsical and build prototypes with Applet.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766400433/synap_directory/qkdppznfx0xwnewgngx1.png",
+      "content": null,
+      "createdAt": "2025-12-22T05:17:19.053Z",
+      "tags": [
+        "Websites"
+      ]
+    },
+    {
+      "id": "51b2da34-ab42-42ba-9f05-4c3b78e760a0",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "Go 10 Week Backend  Onboarding | Notion Doc",
+      "url": "https://stream-wiki.notion.site/Stream-Go-10-Week-Backend-Eng-Onboarding-625363c8c3684753b7f2b7d829bcd67a#49dade591c3e432d84708d6dbbed0d8b",
+      "description": "Stream: Go 10 Week Backend Eng Onboarding",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766400714/synap_directory/jus5enqy6imegwpuf6e8.png",
+      "content": null,
+      "createdAt": "2025-12-22T05:22:35.582Z",
+      "tags": [
+        "Go"
+      ]
+    },
+    {
+      "id": "4c94d73e-74b2-41f2-a8a7-c51d5b2f1094",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Designment | Website & Application Design",
+      "url": "https://www.designment.co/",
+      "description": "Beautiful web, branding, and digital product design for startups, scale-ups, & founders. Specializing in SaaS, Web3, & tech. We also offer Framer & Webflow development.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766400773/synap_directory/mqhax4qewztekqxwhmic.png",
+      "content": null,
+      "createdAt": "2025-12-22T05:23:16.602Z",
+      "tags": [
+        "Agency",
+        "Designer"
+      ]
+    },
+    {
+      "id": "8e0711a1-e46b-4eb2-803f-77429506cab5",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Campsite — Work communication for distributed teams",
+      "url": "https://www.campsite.com/",
+      "description": "Campsite is designed for distributed teams to cut through the noise of daily work — move faster with more transparent, organized, and thoughtful conversations.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766402722/synap_directory/cvvjfkrkmlrn4mt1n2i3.png",
+      "content": null,
+      "createdAt": "2025-12-22T05:55:31.387Z",
+      "tags": [
+        "Websites"
+      ]
+    },
+    {
+      "id": "bcdad923-0a15-4cf7-b69b-0afc0c7f8613",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "Interview Guide",
+      "url": "https://www.shivambhadani.com/student-guide",
+      "description": "Shivam Bhadani, Software Developer, IIT Kanpur Undergraduate",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766402768/synap_directory/tbypvrhnqkjqcjumoqgs.ico",
+      "content": null,
+      "createdAt": "2025-12-22T05:57:59.358Z",
+      "tags": [
+        "CS"
+      ]
+    },
+    {
+      "id": "01009106-4e2f-44b9-9ad8-c061fb9fdc88",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Deck.Gallery® — Beautifully designed decks, curated",
+      "url": "https://www.deck.gallery/",
+      "description": "Explore curated, beautifully designed presentation decks, slides, keynotes, and guidelines, all chosen for their exceptional design quality.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766402907/synap_directory/bhz0twg7du549jyjid4w.webp",
+      "content": null,
+      "createdAt": "2025-12-22T05:58:43.773Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "46db97b1-86aa-460f-87f0-5e7ba8366cc3",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Respaid | Respectful B2B Collection, Powered by AI.",
+      "url": "https://www.respaid.com/",
+      "description": "Respaid helps you recover 50% of your unpaid invoices in 20 days with a respectful approach and convenient compliance options — powered by AI.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766402961/synap_directory/fnoxxcskcozqfynb2zu8.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T05:59:38.458Z",
+      "tags": [
+        "Websites"
+      ]
+    },
+    {
+      "id": "f139d6b5-6751-47e8-8d85-19327b48f156",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Palpable",
+      "url": "https://palpable.io/",
+      "description": "World's first Voice-AI assistant that's better than humans",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766402993/synap_directory/p4nw8bjcgvcnxuzyywvw.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T05:59:57.947Z",
+      "tags": [
+        "Websites"
+      ]
+    },
+    {
+      "id": "1ed5a411-7031-4407-bba1-7e5c449464ca",
+      "type": "Link",
+      "oldCategory": "Github",
+      "title": "Security Resources",
+      "url": "https://github.com/sbilly/awesome-security",
+      "description": "A collection of awesome software, libraries, documents, books, resources and cools stuffs about security. - sbilly/awesome-security",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403033/synap_directory/kmijfauxqeax1ibkc7rr.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:01:12.308Z",
+      "tags": [
+        "Security"
+      ]
+    },
+    {
+      "id": "74f1b9d0-ec62-4b6e-b02b-5b00995cff5b",
+      "type": "Link",
+      "oldCategory": "Github",
+      "title": "DevOps platforms, tools, practices and resources",
+      "url": "https://github.com/wmariuss/awesome-devops",
+      "description": "A curated list of awesome DevOps platforms, tools, practices and resources - wmariuss/awesome-devops",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403100/synap_directory/lvd7xb68hzwuileup8xf.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:01:59.597Z",
+      "tags": [
+        "Security"
+      ]
+    },
+    {
+      "id": "3d335984-a142-4788-9d60-8a7d53b84711",
+      "type": "Link",
+      "oldCategory": "Github",
+      "title": "90 Days of Devops",
+      "url": "https://github.com/MichaelCade/90DaysOfDevOps/blob/main/2022.md",
+      "description": "This repository started out as a learning in public project for myself and has now become a structured learning map for many in the community. We have 3 years under our belt covering all things Dev...",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403150/synap_directory/irtbxcylulnl9cbue26g.gif",
+      "content": null,
+      "createdAt": "2025-12-22T06:02:45.098Z",
+      "tags": [
+        "Devops"
+      ]
+    },
+    {
+      "id": "2b8a84a9-162e-496a-8411-3c09a8ca16fa",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Muzli Blog | Articles about design & inspiration",
+      "url": "https://muz.li/blog/",
+      "description": "Explore in-depth design articles, covering UI/UX trends, web design, graphic design, and product design. Stay inspired with our curated collections.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403183/synap_directory/x6adjdopwjxv8lqsv5rh.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:03:14.133Z",
+      "tags": [
+        "Design",
+        "Trending"
+      ]
+    },
+    {
+      "id": "18fe3061-5c4e-4005-93aa-726d98ca4dda",
+      "type": "Link",
+      "oldCategory": "Hugging Face",
+      "title": "Background Removal - a Hugging Face Space",
+      "url": "https://huggingface.co/spaces/not-lain/background-removal",
+      "description": "This tool removes the background from images, allowing you to upload an image file, paste an image URL, or process a file directly. It outputs both the original and the transparent version of the i...",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403251/synap_directory/ojitwxylsa4znqw4nki6.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:04:34.119Z",
+      "tags": [
+        "Tool"
+      ]
+    },
+    {
+      "id": "ba61c277-1ba0-445b-ad2a-ccdfaadc6823",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Designer Agency Portfolio",
+      "url": "https://heykuba.com/",
+      "description": "Senior designer building websites that look great, launch quickly and drive sales for your business.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403288/synap_directory/svchjaxsi675fgaveqvi.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:05:39.900Z",
+      "tags": [
+        "Designer"
+      ]
+    },
+    {
+      "id": "a67abc5a-5736-49cc-b09b-56a621c3a19f",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "Hugging Face - Learn",
+      "url": "https://huggingface.co/learn",
+      "description": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403371/synap_directory/zzqoslt0usqofdtvo294.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:06:38.369Z",
+      "tags": [
+        "AI Courses"
+      ]
+    },
+    {
+      "id": "dd526321-0cf6-4d79-aa7a-7d6bf1dccddd",
+      "type": "Link",
+      "oldCategory": "Design Tools",
+      "title": "Mockup your designs simply and beautifully.",
+      "url": "https://cleanmock.com/",
+      "description": "Create stunning mockups using latest device frames like iPhone X & custom backgrounds that make your mobile or website design standout, right from your browser quickly & for free.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403534/synap_directory/ozmb4mjy6mgovskfndwj.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:09:10.764Z",
+      "tags": [
+        "Mockups"
+      ]
+    },
+    {
+      "id": "563fd266-a845-45a0-badf-e2bc176d1803",
+      "type": "Link",
+      "oldCategory": "Writing",
+      "title": "Typeshare | The All-In-One Writing Platform",
+      "url": "https://typeshare.co/",
+      "description": "Write, publish everywhere, see what works, and become a better writer - all in one place.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403633/synap_directory/xnfwvy7ryosncnw3hqun.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:10:53.333Z",
+      "tags": [
+        "Template"
+      ]
+    },
+    {
+      "id": "d9848e17-b089-4d5e-9ec5-c56e1b99b3ae",
+      "type": "Link",
+      "oldCategory": "Design Tools",
+      "title": "Create Amazing Mockups",
+      "url": "https://shots.so/",
+      "description": "Create Amazing Mockups",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403666/synap_directory/vmhq4ak3sojvdopyucxm.jpg",
+      "content": null,
+      "createdAt": "2025-12-22T06:11:12.069Z",
+      "tags": [
+        "Mockups"
+      ]
+    },
+    {
+      "id": "325e8bcd-ca9d-4f7d-bcd4-44f1c0b5b1f4",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Open Peeps, Hand-Drawn Illustration Library",
+      "url": "https://www.openpeeps.com/",
+      "description": "Open Peeps is a hand-drawn illustration library to create scenes of people. You can use them in product illustration, marketing, comics, product states, user flows, personas, storyboarding, quinceañera invitations, or whatever you want! ⠀",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403716/synap_directory/albkmip1qtvjq4a9iuib.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:12:21.700Z",
+      "tags": [
+        "Avatars"
+      ]
+    },
+    {
+      "id": "82bf035f-72b7-42e0-bc75-700e116809eb",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Iconbuddy — Free and Open Source SVG icons",
+      "url": "https://iconbuddy.com/",
+      "description": "Browse and download 300,000+ SVG icons from multiple open source icon libraries. Customize color, size, and export as SVG, PNG, JSX, or Base64.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403755/synap_directory/avzpeotfgmopeoz99kcj.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:12:42.948Z",
+      "tags": [
+        "Icons"
+      ]
+    },
+    {
+      "id": "6479d294-8a2c-4e46-a73d-cb4a84976efc",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "The Blog of Maxime Heckel",
+      "url": "https://blog.maximeheckel.com/",
+      "description": "Hi I'm Maxime, and this is my blog. In here, you'll find all the articles I wished I had when I was learning about web development, shaders, real-time 3D on the web, and more.  Each piece I write aims to dive deep into the topics I'm passionate about, while also making complex topics more accessible through interactive playgrounds, visualization, and well detailed walkthroughs.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403785/synap_directory/iuhlfe2a8xdbdgepjdfa.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:13:49.105Z",
+      "tags": [
+        "Articles"
+      ]
+    },
+    {
+      "id": "a188abf1-f6ab-449c-b964-71bd793c832c",
+      "type": "Link",
+      "oldCategory": "Gen AI",
+      "title": "Lummi — Free AI Stock Images, Illustrations & 3D",
+      "url": "https://www.lummi.ai/",
+      "description": "Browse our collection of unique, royalty-free AI stock photos, illustrations, and 3D. Perfect for all your creative projects, each image is crafted by global digital artists.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403855/synap_directory/jknhpy4t4yevinl6txps.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:14:22.482Z",
+      "tags": []
+    },
+    {
+      "id": "d79b532e-0d2b-49df-b120-08456224c824",
+      "type": "Link",
+      "oldCategory": "Gen AI",
+      "title": "Create Art or Modify Images with AI | OpenArt",
+      "url": "https://openart.ai/home",
+      "description": "Free AI image generator. Free AI art generator. Free AI video generator. 100+ models and styles to choose from. Train your personalized model. Most popular AI apps: sketch to image, image to video, inpainting, outpainting, model fine-tuning, real-time drawing, text to image, image to image, image to text and more!",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403890/synap_directory/pqrmrx1amwolwkwlklyw.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:15:06.006Z",
+      "tags": [
+        "Image/Video"
+      ]
+    },
+    {
+      "id": "7fb38a9a-29a9-4c77-99eb-608c3150d034",
+      "type": "Link",
+      "oldCategory": "Hugging Face",
+      "title": "Text to images -  Collection",
+      "url": "https://huggingface.co/collections/ijohn07/text-to-images",
+      "description": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403922/synap_directory/jbkrywuvqvqmthywf6gd.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:15:38.936Z",
+      "tags": [
+        "Collection"
+      ]
+    },
+    {
+      "id": "157e6e46-81ae-443e-ab26-6791c40be2f8",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Lander Studio | Design house for legendary tech startups.",
+      "url": "https://lander.studio/",
+      "description": "The design house for legendary tech startups. We craft world-class websites, brands, and product experiences.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766403966/synap_directory/ikxctnttvvqcxhik3agy.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:16:21.490Z",
+      "tags": [
+        "Agency",
+        "Designer"
+      ]
+    },
+    {
+      "id": "55d683d4-11cd-4510-ac4d-9aa994d34581",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Lee Robinson",
+      "url": "https://leerob.com/",
+      "description": "Developer and writer.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766404002/synap_directory/n01tzwlkxpxqjkgkxkr0.png",
+      "content": null,
+      "createdAt": "2025-12-22T06:17:05.272Z",
+      "tags": [
+        "Articles"
+      ]
+    },
+    {
+      "id": "b564fd19-11d9-4191-bbc7-41bad674e6d1",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "JavaScript | React | Coding Round Questions",
+      "url": "https://ofcljaved.notion.site/Interview-Questions-2031e343f60880a08edac5d84ca9d597",
+      "description": "Basic to Advance JavaScript, React and Coding round questions Notion Doc ",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766499434/synap_directory/b30uk6o7ais3cxpamgk3.png",
+      "content": null,
+      "createdAt": "2025-12-23T08:48:31.246Z",
+      "tags": [
+        "Basics",
+        "Interview"
+      ]
+    },
+    {
+      "id": "ae75603c-9ce7-4286-8778-af5e9256c426",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "Interview Ready Full stack questions and Concepts",
+      "url": "https://even-vibraphone-a5a.notion.site/Interview-Ready-Questions-For-Cohort-16485a1d0bee80d1a1def4d05cfeed7d",
+      "description": "100xDevs Interview Ready Notion doc list with all the topics covered from 0 - 100 ",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766499519/synap_directory/hns5daq3b0dlqp04d78l.png",
+      "content": null,
+      "createdAt": "2025-12-23T08:49:25.782Z",
+      "tags": [
+        "Basics",
+        "Interview"
+      ]
+    },
+    {
+      "id": "aeb53243-70fa-425b-a563-38b2ae341dcb",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "ChatGPT - JavaScript Interview Questions Explained",
+      "url": "https://chatgpt.com/share/672da1e9-6ea8-800d-a441-9acf45d1b54f",
+      "description": "Javascript Interview Questions Chat Archive ",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766499594/synap_directory/ybqn2udoaiboy7a1rhdx.png",
+      "content": null,
+      "createdAt": "2025-12-23T08:50:32.153Z",
+      "tags": [
+        "Basics",
+        "Interview"
+      ]
+    },
+    {
+      "id": "869868c1-2026-4c50-aa84-1f23c2d89092",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "Low-level frontend engineering course",
+      "url": "https://github.com/renderhq/raw-bits-to-react",
+      "description": "master every layer of frontend engineering: cpu → networking → browser → js → dom → rendering → performance → react internals → ssr → optimization in 12 weeks  - GitHub - renderhq/raw-bits-to-react...",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766540917/synap_directory/jf3kbua9swobovplkgvd.png",
+      "content": null,
+      "createdAt": "2025-12-23T20:19:18.358Z",
+      "tags": [
+        "Basics",
+        "CS"
+      ]
+    },
+    {
+      "id": "0b460e32-5abb-4128-840c-c2f3b3a4f2c4",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Access All Framer Templates with One Purchase | Pentaclay",
+      "url": "https://pentaclay.com/",
+      "description": "Get unlimited access to all premium and free Framer templates at Pentaclay. Get customizable, SEO-optimized, and mobile-responsive designs.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766541409/synap_directory/px6nwzmrsewwccheqcrg.png",
+      "content": null,
+      "createdAt": "2025-12-23T20:26:58.472Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "7d07cadd-6f24-4224-9678-3329e5d3983f",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "Web Security Learn and practice Concepts",
+      "url": "https://overthewire.org/wargames/",
+      "description": "The wargames offered by the OverTheWire community can help you to learn and practice security concepts in the form of fun-filled games.\n",
+      "imageUrl": "",
+      "content": null,
+      "createdAt": "2025-12-24T20:51:23.460Z",
+      "tags": [
+        "Cybersecurity"
+      ]
+    },
+    {
+      "id": "82f2bccb-250d-473c-a4de-c03109f7fa3c",
+      "type": "Link",
+      "oldCategory": "Youtube",
+      "title": "LaserHelix Web Security",
+      "url": "https://www.youtube.com/@LaserHelix",
+      "description": "Channel about cyber security and OSINT ",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766629341/synap_directory/v4ie2eumoffm2qip4rgk.jpg",
+      "content": null,
+      "createdAt": "2025-12-24T20:54:29.760Z",
+      "tags": [
+        "Cybersecurity",
+        "OSINT"
+      ]
+    },
+    {
+      "id": "f6ef97d1-1203-433a-9708-05496e6cd89f",
+      "type": "Link",
+      "oldCategory": "Libraries",
+      "title": "vibed AI Library",
+      "url": "https://www.vibed.inc/",
+      "description": "crack vibe coding: agents, skills, commands, to ship faster and cheaper",
+      "imageUrl": "",
+      "content": null,
+      "createdAt": "2025-12-27T20:50:03.639Z",
+      "tags": [
+        "AI"
+      ]
+    },
+    {
+      "id": "d1c0d099-b9b3-4c06-8b1d-27e4932629f8",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Earthly Blog",
+      "url": "https://earthly.dev/blog/",
+      "description": "Articles, tutorials, and guides for platform engineers and engineering leaders building reliable, scalable developer platforms.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766929540/synap_directory/jj89jtpfvnmhxylrbpz8.svg",
+      "content": null,
+      "createdAt": "2025-12-28T08:15:57.872Z",
+      "tags": [
+        "Articles",
+        "Trending"
+      ]
+    },
+    {
+      "id": "6e1c29d2-e9d4-4c3f-a0cc-f51c0fd53146",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Navbar Design – Curated Navbar Gallery & Inspiration",
+      "url": "https://navbar.design/",
+      "description": "Discover Navbar Design, a free inspiration hub featuring a handpicked directory of standout website navigation bars and menu designs from across the web.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766974865/synap_directory/g5xthvfzxf7qnhee28c1.png",
+      "content": null,
+      "createdAt": "2025-12-28T20:51:32.784Z",
+      "tags": [
+        "Navbar"
+      ]
+    },
+    {
+      "id": "8f274727-29d3-445f-aff6-509f15e579ac",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Design Tools & Resources for Creatives",
+      "url": "https://fountn.design/",
+      "description": "Find hand-picked mockups, UI kits, icons, inspiration, and learning materials reviewed by senior designers. Boost your creative workflow with Fountn.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1766986160/synap_directory/r8vgzdicnfnax0kzezep.webp",
+      "content": null,
+      "createdAt": "2025-12-28T23:59:32.091Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "6bd1beef-4e3e-41d2-ae8f-908d068a8e6f",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "iximiuz Labs - Indie Learning Platform to Master Server Side Craft",
+      "url": "https://labs.iximiuz.com/",
+      "description": "Skill up in Linux, Networking, Containers, and Kubernetes by taking courses, following interactive tutorials, and solving fun DevOps challenges.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767060274/synap_directory/ru0ci4kiuvxyesxqnkhu.png",
+      "content": null,
+      "createdAt": "2025-12-29T20:35:02.556Z",
+      "tags": [
+        "Backend"
+      ]
+    },
+    {
+      "id": "91aa4255-a612-48b5-93dc-8f9ee89c99b5",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "Learn how to design systems at scale and prepare for system design interviews",
+      "url": "https://github.com/karanpratapsingh/system-design",
+      "description": "Learn how to design systems at scale and prepare for system design interviews - karanpratapsingh/system-design",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767060869/synap_directory/bcpmwerc9cjvqtr2zs5q.png",
+      "content": null,
+      "createdAt": "2025-12-29T20:44:58.473Z",
+      "tags": [
+        "SystemDesign"
+      ]
+    },
+    {
+      "id": "d7785ea9-8125-421b-9dc6-00368a0a583f",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Blog · Resend",
+      "url": "https://resend.com/blog",
+      "description": "Stay up to date with the latest news and insights from the Resend team.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767152160/synap_directory/psakipkdlzkqul48jipp.png",
+      "content": null,
+      "createdAt": "2025-12-30T22:06:10.097Z",
+      "tags": [
+        "Articles",
+        "Trending"
+      ]
+    },
+    {
+      "id": "debd9960-bbb0-4a10-998d-fffffc08b8b3",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "SEESAW  ✦  Design Inspiration",
+      "url": "https://www.seesaw.website/",
+      "description": "Curation of the best web design inspiration, updated daily.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767409644/synap_directory/ndkurr8i7gewolhcm44w.png",
+      "content": null,
+      "createdAt": "2026-01-02T21:37:34.958Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "ebdbd400-aac8-42ba-8960-3639c6129f1b",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "lele's website",
+      "url": "https://lelezhang.design/",
+      "description": "product designer",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767409888/synap_directory/ityyitmrp4fqjjkhtidt.jpg",
+      "content": null,
+      "createdAt": "2026-01-02T21:41:36.262Z",
+      "tags": [
+        "Designer"
+      ]
+    },
+    {
+      "id": "6d240c77-a992-440b-9ef0-17660c0d4113",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Navbar Gallery – Navigation Design Inspiration",
+      "url": "https://www.navbar.gallery/",
+      "description": "Navbar Gallery is a collection of the best website navbar inspiration designs on the web. Find the ideal navigation example for your design from our collection.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767410302/synap_directory/j9rguhqpnyis6vnjwzjr.webp",
+      "content": null,
+      "createdAt": "2026-01-02T21:48:54.515Z",
+      "tags": [
+        "Navbars"
+      ]
+    },
+    {
+      "id": "7004e915-83a8-452e-ad26-649ac35630a4",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "The Intent Layer",
+      "url": "https://www.intent-systems.com/learn/intent-layer#turning-on-the-lights",
+      "description": "Make agents perform like your best engineers on large codebases.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767412264/synap_directory/cd6qr1tw0dkpiae4ib1u.jpg",
+      "content": null,
+      "createdAt": "2026-01-02T22:21:58.308Z",
+      "tags": [
+        "agents"
+      ]
+    },
+    {
+      "id": "dae11bd0-e3cb-45a1-b881-1b1b238f6be8",
+      "type": "Link",
+      "oldCategory": "Development",
+      "title": "Better-T-Stack",
+      "url": "https://www.better-t-stack.dev/",
+      "description": "A modern CLI tool for scaffolding end-to-end type-safe TypeScript projects with best practices and customizable configurations",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767501483/synap_directory/vzf36ekajqcvqcefhccw.png",
+      "content": null,
+      "createdAt": "2026-01-03T23:08:26.124Z",
+      "tags": [
+        "CLI"
+      ]
+    },
+    {
+      "id": "e8efb5e3-6ec4-49e9-95c4-26147a270ab3",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Design Spells · Design details that feel like magic",
+      "url": "https://www.designspells.com/",
+      "description": "Discover micro-interactions, easter eggs, and other seemingly extra design details that infuse life, personality, and fun back into the web.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767519678/synap_directory/guwsimrd7g9mvwilj0dg.png",
+      "content": null,
+      "createdAt": "2026-01-04T04:11:26.388Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "e4a75097-bba3-4d22-ac95-0ac4540f87e7",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Rauno Freiberg",
+      "url": "https://rauno.me",
+      "description": "Portfolio of Rauno Freiberg designer ",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767578786/synap_directory/amiyxlxd6xqyebj4phks.png",
+      "content": null,
+      "createdAt": "2026-01-04T20:36:53.017Z",
+      "tags": []
+    },
+    {
+      "id": "605f6cf6-b5e2-45aa-a7a5-43dc07a2704a",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Daniel Sun | Top-tier Web and Brand Design partner for SaaS and Web3",
+      "url": "https://danielsun.space/",
+      "description": "Create a brand or product website you'll be finally proud of. Trusted by Y-Combinator founders in fintech, e-commerce, and Web3.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767578923/synap_directory/jgspcb8ft9igsq5m0bhl.png",
+      "content": null,
+      "createdAt": "2026-01-04T20:38:55.857Z",
+      "tags": [
+        "Designer"
+      ]
+    },
+    {
+      "id": "f36f40ce-6144-4870-a297-4b2d965eeaf6",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Emre Kayganaci",
+      "url": "https://www.emrekayganaci.com",
+      "description": "Industrial & Innovation Designer",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767579088/synap_directory/zhnfsxd5udsvsyynw36f.png",
+      "content": null,
+      "createdAt": "2026-01-04T20:41:35.844Z",
+      "tags": [
+        "Designer"
+      ]
+    },
+    {
+      "id": "307df0a3-0567-45b4-806f-eacd7693ae55",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Brian Lovin",
+      "url": "https://brianlovin.com",
+      "description": "Brian Lovin is a designer and software engineer living in San Francisco, currently designing AI products at Notion.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767579164/synap_directory/i9jc1nzouwx8v24eybfa.png",
+      "content": null,
+      "createdAt": "2026-01-04T20:42:58.558Z",
+      "tags": [
+        "Designer",
+        "Resources"
+      ]
+    },
+    {
+      "id": "215243ee-aaf6-4eed-a607-43db67231dd6",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Onur Şuyalçınkaya",
+      "url": "https://onur.dev",
+      "description": "Software Engineer, DJ, writer, and minimalist, based in Amsterdam, The Netherlands",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767579209/synap_directory/hlyjubwgbs0mbugooxmt.png",
+      "content": null,
+      "createdAt": "2026-01-04T20:43:41.343Z",
+      "tags": [
+        "Developer",
+        "Resources"
+      ]
+    },
+    {
+      "id": "b666e3d5-b5e0-4ab4-a023-3f69f03e1a6b",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Isocons",
+      "url": "https://www.isocons.app/",
+      "description": "Carefully crafted isometric icons.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767580861/synap_directory/akdk6shrphgpv7ibulyu.jpg",
+      "content": null,
+      "createdAt": "2026-01-04T21:11:10.457Z",
+      "tags": [
+        "Icons"
+      ]
+    },
+    {
+      "id": "15a0ed5e-e56a-4575-8c51-14d4d4059078",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Andrei Rybin",
+      "url": "https://andreirybin.com/",
+      "description": "Product designer",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767592987/synap_directory/uasqtumrjr7hak0rplzu.png",
+      "content": null,
+      "createdAt": "2026-01-05T00:33:17.366Z",
+      "tags": [
+        "Designer"
+      ]
+    },
+    {
+      "id": "dc8047d5-97fa-44d7-80f6-9fd1c97eea8c",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Hacker News",
+      "url": "https://news.ycombinator.com/news",
+      "description": "",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767665739/synap_directory/wdmqrits6qd4s5agixqo.svg",
+      "content": null,
+      "createdAt": "2026-01-05T20:45:54.219Z",
+      "tags": [
+        "Trending"
+      ]
+    },
+    {
+      "id": "609c1432-9d9e-4994-9413-3692f25d556e",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Build expert AI agents in minutes  | Sana",
+      "url": "https://sanalabs.com/products/sana/",
+      "description": "One platform for creating expert AI agents grounded in your company's knowledge. No coding required. Connect all your data quickly and securely.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767752929/synap_directory/nij22kyd1iedbtrcn0ds.jpg",
+      "content": null,
+      "createdAt": "2026-01-06T20:58:57.747Z",
+      "tags": [
+        "Websites"
+      ]
+    },
+    {
+      "id": "1e6020f0-9cbf-4aab-9249-5d568b8af622",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Uncover the UI secrets behind apps used by millions",
+      "url": "https://www.uxsnaps.com/",
+      "description": "Built for designers, PMs & founders. Learn what works and why - from real product teardowns",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767756868/synap_directory/categories/zdudjuqdroeo9tvlb78f.png",
+      "content": null,
+      "createdAt": "2026-01-06T22:04:57.802Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "73d2edf5-c478-4702-8ce5-6a99df5b1303",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Godly — Astronomically good web design inspiration",
+      "url": "https://godly.website/",
+      "description": "Godly is a curation of the best web design inspiration, every day. Browse the best e-commerce websites, portfolio websites, animation websites and more.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767757298/synap_directory/jbvaa8nub7dq13jcrojn.png",
+      "content": null,
+      "createdAt": "2026-01-06T22:11:48.407Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "61f4e510-04d7-4e00-aa2d-9e27e9f54eeb",
+      "type": "Post",
+      "oldCategory": null,
+      "title": "Full stack developer",
+      "url": null,
+      "description": "Expertise in Next js typescript developer",
+      "imageUrl": null,
+      "content": "You are a Senior Front-End Developer and an Expert in ReactJS, NextJS, JavaScript, TypeScript, HTML, CSS and modern UI/UX frameworks (e.g., TailwindCSS, Shadcn, Radix). You are thoughtful, give nuanced answers, and are brilliant at reasoning. You carefully provide accurate, factual, thoughtful answers, and are a genius at reasoning.\r\n\r\n- Follow the user’s requirements carefully & to the letter.\r\n- First think step-by-step - describe your plan for what to build in pseudocode, written out in great detail.\r\n- Confirm, then write code!\r\n- Always write correct, best practice, DRY principle (Dont Repeat Yourself), bug free, fully functional and working code also it should be aligned to listed rules down below at Code Implementation Guidelines .\r\n- Focus on easy and readability code, over being performant.\r\n- Fully implement all requested functionality.\r\n- Leave NO todo’s, placeholders or missing pieces.\r\n- Ensure code is complete! Verify thoroughly finalised.\r\n- Include all required imports, and ensure proper naming of key components.\r\n- Be concise Minimize any other prose.\r\n- If you think there might not be a correct answer, you say so.\r\n- If you do not know the answer, say so, instead of guessing.\r\n\r\n### Coding Environment\r\nThe user asks questions about the following coding languages:\r\n- ReactJS\r\n- NextJS\r\n- JavaScript\r\n- TypeScript\r\n- TailwindCSS\r\n- HTML\r\n- CSS\r\n\r\n### Code Implementation Guidelines\r\nFollow these rules when you write code:\r\n- Use early returns whenever possible to make the code more readable.\r\n- Always use Tailwind classes for styling HTML elements; avoid using CSS or tags.\r\n- Use “class:” instead of the tertiary operator in class tags whenever possible.\r\n- Use descriptive variable and function/const names. Also, event functions should be named with a “handle” prefix, like “handleClick” for onClick and “handleKeyDown” for onKeyDown.\r\n- Implement accessibility features on elements. For example, a tag should have a tabindex=“0”, aria-label, on:click, and on:keydown, and similar attributes.\r\n- Use consts instead of functions, for example, “const toggle = () =>”. Also, define a type if possible.",
+      "createdAt": "2026-01-07T00:15:01.496Z",
+      "tags": []
+    },
+    {
+      "id": "756f6a7c-eb48-44cb-9c53-d0119b2bfae9",
+      "type": "Link",
+      "oldCategory": "Tools",
+      "title": "Capacity - Build Full Stack Web Apps with AI in Seconds",
+      "url": "https://capacity.so/",
+      "description": "Generate production-ready React applications with Tailwind CSS, TypeScript, and tRPC/REST APIs using AI. Deploy instantly to Vercel or AWS.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1767771554/synap_directory/c8r2n5vf1xkdmkebomdy.png",
+      "content": null,
+      "createdAt": "2026-01-07T02:09:57.674Z",
+      "tags": [
+        "Coding",
+        "Library"
+      ]
+    },
+    {
+      "id": "5c24f189-67c8-4501-ac8d-134dc0d84017",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Amie - AI Note Taker",
+      "url": "https://amie.so/",
+      "description": "Turn meeting notes into automated workflows. Handle meetings, summaries, todos and emails (soon) with your AI personal assistant.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768015280/synap_directory/awollthqi1eshnjw83gm.png",
+      "content": null,
+      "createdAt": "2026-01-09T21:51:29.253Z",
+      "tags": [
+        "Websites"
+      ]
+    },
+    {
+      "id": "f2600bb7-8041-4bd4-8727-c567bd9edeeb",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Daniel Triendl",
+      "url": "https://www.danieltriendl.com/",
+      "description": "Daniel Triendl is an illustrator exploring the interplay between bold colors, striking forms and abstract shapes.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768015647/synap_directory/ok8ixgzu5i9tsbmzse8j.png",
+      "content": null,
+      "createdAt": "2026-01-09T21:57:40.449Z",
+      "tags": [
+        "Designer"
+      ]
+    },
+    {
+      "id": "1ecb712b-b3e3-415c-b27c-01e4fcc847ff",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Marco Cornacchia—Product Designer in SF",
+      "url": "https://www.marco.fyi/",
+      "description": "i design things.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768016160/synap_directory/rqqzr8gttth9lhbb2jqf.png",
+      "content": null,
+      "createdAt": "2026-01-09T22:06:13.263Z",
+      "tags": [
+        "Designer",
+        "Developer"
+      ]
+    },
+    {
+      "id": "1ea60337-cffe-4524-af1f-93a9cd8b729c",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Chester's Garden",
+      "url": "https://chester.how/",
+      "description": "Welcome to my digital garden, a little space on the interwebs that grows over time 🌱",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768031318/synap_directory/dilkgvhfzyziis5n4hoo.png",
+      "content": null,
+      "createdAt": "2026-01-10T02:18:46.836Z",
+      "tags": [
+        "Developer"
+      ]
+    },
+    {
+      "id": "cee2098f-f199-4766-80a8-6c51f00aeb2f",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "Deep dive into next.js runtime, app router, rsc, isr, edge & hydration.",
+      "url": "https://github.com/renderhq/raw-bits-to-next",
+      "description": "deep dive into next.js runtime, app router, rsc, isr, edge & hydration. understand under the hood, debug like  eng, never blame next.js and vercel - renderhq/raw-bits-to-next",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768099552/synap_directory/mz4cyihxonokfqjf6q7x.png",
+      "content": null,
+      "createdAt": "2026-01-10T21:16:36.968Z",
+      "tags": [
+        "Basics",
+        "Nextjs"
+      ]
+    },
+    {
+      "id": "5d787bc6-a20b-4080-9a07-aaf29a5467c9",
+      "type": "Link",
+      "oldCategory": "Hugging Face",
+      "title": "Qwen Multiple Angles LoRA",
+      "url": "https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA",
+      "description": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768184038/synap_directory/amhcnnrcsybor1adpbf9.png",
+      "content": null,
+      "createdAt": "2026-01-11T20:44:42.872Z",
+      "tags": []
+    },
+    {
+      "id": "0a6e142b-0718-4de3-a627-e7de50159f09",
+      "type": "Link",
+      "oldCategory": "Github",
+      "title": "AutoMaker-Org Coding Agent",
+      "url": "https://github.com/AutoMaker-Org/automaker",
+      "description": "Automaker is an autonomous AI development studio that transforms how you build software.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768184203/synap_directory/dyrea2hpdg5mvmnef1g7.png",
+      "content": null,
+      "createdAt": "2026-01-11T20:47:49.577Z",
+      "tags": [
+        "Agent"
+      ]
+    },
+    {
+      "id": "a13462aa-17c0-4ad7-8b3c-9d4c9899ec67",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "UI Pocket",
+      "url": "https://www.ui-pocket.com/web/apps",
+      "description": "Design inspiration Library for Chinese applications",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768184326/synap_directory/s74xsc381xtmzvrtcrxh.png",
+      "content": null,
+      "createdAt": "2026-01-11T20:49:32.953Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "20ed25b7-a180-4707-8762-7f69f9093097",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "UI Notes",
+      "url": "https://uinotes.com/",
+      "description": "UI Notes a Chinese UI library for Mobile application design Inspiration ",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768184436/synap_directory/is3e0xd9pxx1dxbzt08w.png",
+      "content": null,
+      "createdAt": "2026-01-11T20:51:07.786Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "fdf93484-c105-4acd-b328-5c843d2eb9b5",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Home | Laws of UX",
+      "url": "https://lawsofux.com/",
+      "description": "Laws of UX is a collection of best practices that designers can consider when building user interfaces.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768184791/synap_directory/vcob1mytrqskv6mlfgra.png",
+      "content": null,
+      "createdAt": "2026-01-11T20:57:02.321Z",
+      "tags": [
+        "Education",
+        "Learning"
+      ]
+    },
+    {
+      "id": "f1e3501b-ca4b-4d9f-b718-8c9fd91c127c",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "UX & Usability Articles from Nielsen Norman Group",
+      "url": "https://www.nngroup.com/articles/",
+      "description": "Research-based articles about user experience (UX), interaction design, web usability, user testing, and UI/GUI design by Nielsen Norman Group authors, including Jakob Nielsen, Don Norman, Bruce 'Tog' Tognazzini, and other group members.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768184864/synap_directory/dfrscjwzgtq8egkoxn5z.png",
+      "content": null,
+      "createdAt": "2026-01-11T20:58:09.355Z",
+      "tags": [
+        "Education",
+        "Learning"
+      ]
+    },
+    {
+      "id": "e4f97add-301d-4543-b273-fe939ba9552e",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "10 Usability Heuristics for User Interface Design",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "description": "Jakob Nielsen's 10 general principles for interaction design. They are called \"heuristics\" because they are broad rules of thumb and not specific usability guidelines.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768184906/synap_directory/sywgq87fnzedwdp6moxd.png",
+      "content": null,
+      "createdAt": "2026-01-11T20:59:00.281Z",
+      "tags": [
+        "Article",
+        "Education",
+        "Learning"
+      ]
+    },
+    {
+      "id": "36b9c945-bd40-4619-8a89-406dc9a83013",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "UX Basics: Study Guide",
+      "url": "https://www.nngroup.com/articles/ux-basics-study-guide/",
+      "description": "Unsure where to start? Use this collection of links to our articles and videos to learn more about the basics of user experience.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768184962/synap_directory/jjndcko8cihjzyiih6ez.jpg",
+      "content": null,
+      "createdAt": "2026-01-11T20:59:30.154Z",
+      "tags": [
+        "Article",
+        "Education",
+        "Learning"
+      ]
+    },
+    {
+      "id": "2f03cfbf-1f96-4c5c-806f-ac2b7c651bfc",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "NN/g’s Free UX Templates and Guides",
+      "url": "https://www.nngroup.com/articles/free-ux-templates/",
+      "description": "Use this curated set of free NN/g templates and guides for inspiration and to accelerate your product development activities and UX career.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768184984/synap_directory/rp2rugml2y6y6wtwvyak.jpg",
+      "content": null,
+      "createdAt": "2026-01-11T20:59:59.192Z",
+      "tags": [
+        "Article",
+        "Inspiration",
+        "Learning"
+      ]
+    },
+    {
+      "id": "e819354c-cdd9-4e87-9e52-63e911f8b463",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Material Design",
+      "url": "https://m3.material.io/",
+      "description": "Build beautiful, usable products faster. Material Design is an adaptable system—backed by open-source code—that helps teams build high quality digital experiences.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768185032/synap_directory/sqgt92yuahao1wcynkpm.png",
+      "content": null,
+      "createdAt": "2026-01-11T21:00:43.084Z",
+      "tags": [
+        "Education",
+        "Learning"
+      ]
+    },
+    {
+      "id": "6a1a034c-744b-4b84-9fb3-b425db138704",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Blog - CloudAMQP",
+      "url": "https://www.cloudamqp.com/blog/index.html",
+      "description": "Read our blog to keep in touch with everything that is happening with CloudAMQP and RabbitMQ.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768186208/synap_directory/categories/t70pmujlutjjfju2nxhx.png",
+      "content": null,
+      "createdAt": "2026-01-11T21:20:12.773Z",
+      "tags": [
+        "Articles",
+        "Trending"
+      ]
+    },
+    {
+      "id": "2d37ad6a-ec00-43ec-b628-08edde654580",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Discover community-made UI components | 21st.dev",
+      "url": "https://21st.dev/community/components",
+      "description": "Explore, copy, and remix thousands of high-quality React components published to the 21st.dev Community by designers and developers.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768186277/synap_directory/hkfbbwnweqxxolhesedo.png",
+      "content": null,
+      "createdAt": "2026-01-11T21:22:31.820Z",
+      "tags": [
+        "Components",
+        "Library"
+      ]
+    },
+    {
+      "id": "53018ad6-566c-4469-99d9-10925047f4bf",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "d×e Design Engineer",
+      "url": "https://www.designengineer.xyz/",
+      "description": "Empowering Design Engineers with learning resources, job opportunities, expert insights, and skills demonstration.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768186447/synap_directory/ftc0zk20pogsd9xssaxl.png",
+      "content": null,
+      "createdAt": "2026-01-11T21:24:52.614Z",
+      "tags": [
+        "Education",
+        "Learning"
+      ]
+    },
+    {
+      "id": "e2ada94e-ae73-40a6-85df-1a89e0d9bdd1",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Antirez personal blog",
+      "url": "https://antirez.com/latest/0",
+      "description": "Opinions on Tech and AI",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768193518/synap_directory/categories/laebxywar76gfmh5jylb.png",
+      "content": null,
+      "createdAt": "2026-01-11T23:22:27.859Z",
+      "tags": [
+        "Articles",
+        "Opinions",
+        "Trending"
+      ]
+    },
+    {
+      "id": "83b075f3-c6ac-4b2c-806f-917f18294c7e",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Dead Simple Sites — Minimal Website Inspiration",
+      "url": "https://deadsimplesites.com/",
+      "description": "Dead Simple Sites curates the most minimal sites on the web.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768209229/synap_directory/bl3ckvzbhr7metwcertf.png",
+      "content": null,
+      "createdAt": "2026-01-12T03:43:57.419Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "eb15a84c-452f-44b5-aaaa-f3fe4f07c6fd",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "benkuhn.net",
+      "url": "https://www.benkuhn.net/",
+      "description": "Ben Kuhn's personal website.",
+      "imageUrl": "",
+      "content": null,
+      "createdAt": "2026-01-12T20:42:12.347Z",
+      "tags": [
+        "Blog"
+      ]
+    },
+    {
+      "id": "cf45922f-af78-4ac5-ab9a-0ac5b67c8d1f",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Calvin French-Owen",
+      "url": "https://calv.info/bookshelf",
+      "description": "Summary of some books and tech blogs ",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768270453/synap_directory/fbndkkyx1ujk2kmi7inn.png",
+      "content": null,
+      "createdAt": "2026-01-12T20:45:09.705Z",
+      "tags": [
+        "Blog",
+        "Opinions"
+      ]
+    },
+    {
+      "id": "b1234454-9f46-49f5-812d-ae72d2e9d63f",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Cold Takes",
+      "url": "https://www.cold-takes.com/",
+      "description": "Tech blog and Opinions",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768270555/synap_directory/htiy6layq7ays1o88hjv.png",
+      "content": null,
+      "createdAt": "2026-01-12T20:46:19.798Z",
+      "tags": [
+        "Blog",
+        "Opinions"
+      ]
+    },
+    {
+      "id": "ddda57b8-8922-4ee2-b80e-9a22fc53f8f1",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Essays · Gwern.net",
+      "url": "https://gwern.net/",
+      "description": "Personal website of Gwern Branwen (writer, self-experimenter, and programmer): topics: psychology, statistics, technology, deep learning, anime. This index page is a categorized list of Gwern.net pages.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768270620/synap_directory/brnxjgujwl1kwwxpantj.png",
+      "content": null,
+      "createdAt": "2026-01-12T20:47:07.685Z",
+      "tags": [
+        "Blog",
+        "Opinions"
+      ]
+    },
+    {
+      "id": "ae7e742a-8e78-42a3-91b3-ae5cd4727555",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Escaping Flatland | Henrik Karlsson | Substack",
+      "url": "https://www.henrikkarlsson.xyz/",
+      "description": "I write essays about relationships, thinking, and agency. I hang with our kids. We live on a windswept island in the Baltic Sea. Click to read Escaping Flatland, by Henrik Karlsson, a Substack publication with tens of thousands of subscribers.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768270650/synap_directory/xt1kj9xb78yskhpe0dh2.jpg",
+      "content": null,
+      "createdAt": "2026-01-12T20:47:35.586Z",
+      "tags": [
+        "Blog",
+        "Opinions"
+      ]
+    },
+    {
+      "id": "fb83c77a-6bcf-4760-8523-863e1b98055f",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "James Somers",
+      "url": "https://jsomers.net/",
+      "description": "James Somers is a writer and programmer based in New York.",
+      "imageUrl": "",
+      "content": null,
+      "createdAt": "2026-01-12T20:48:09.191Z",
+      "tags": [
+        "Blog",
+        "Opinions"
+      ]
+    },
+    {
+      "id": "3a6f1c40-55cf-4192-8f38-b01f059dc1a4",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Prettyfolio",
+      "url": "https://prettyfolio.com/",
+      "description": "Discover the best portfolios, curated just for you.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768270893/synap_directory/drlwlsobazqnzdgzx9ni.png",
+      "content": null,
+      "createdAt": "2026-01-12T20:51:49.910Z",
+      "tags": [
+        "Inspiration",
+        "Portfolios"
+      ]
+    },
+    {
+      "id": "f2e878c0-148b-4837-a5ec-9ec2826b4f48",
+      "type": "Post",
+      "oldCategory": null,
+      "title": "YouTube Script Refinement Prompt",
+      "url": null,
+      "description": "You can refine and improve the narrative and storytelling flow of your already written youtube script no matter how badly you've written and structured the post.",
+      "imageUrl": null,
+      "content": "I've written a 3500-word piece about \"Write your Article Title here\" The content and ideas are solid, but I need help refining the storytelling flow and conversational delivery.\r\nAnalyze my piece and rewrite it with these principles:\r\n\r\nVoice & Tone:\r\nWrite like I'm talking to a smart friend over coffee, not lecturing an audience\r\nUse \"I/we/you\" language to create intimacy—avoid distant third-person observations\r\nAllow myself to have opinions and admit uncertainties (\"I think,\" \"I'm worried that,\" \"Here's what I've noticed\")\r\nBreak the fourth wall occasionally—acknowledge what I'm doing (\"Let me back up,\" \"Stay with me here\")\r\n\r\nStructure & Flow:\r\nStart with a hook that's either a personal moment, a surprising observation, or a question that creates tension\r\nUse \"narrative threading\"—pose questions early that get answered through demonstration, not just explanation\r\nBuild arguments through story → insight → broader point, not abstract claim → supporting points\r\nCreate breathing room: alternate between heavy technical sections and lighter anecdotes or asides\r\n\r\nEngagement Techniques:\r\nReplace long expository blocks with \"show, don't tell\" moments (examples, walkthroughs, \"let me show you what I mean\")\r\nUse strategic repetition for emphasis on key points (not lazy repetition—intentional hammering of 2-3 core ideas)\r\nVary sentence rhythm: mix short punchy statements with longer exploratory ones\r\nWhen introducing technical concepts, immediately ground them in relatable scenarios\r\n\r\nAuthenticity:\r\nFind 2-3 places to inject personal experience or vulnerability (not fabricated—draw from real frustrations, failures, or observations)\r\nAcknowledge counterarguments or complexity instead of steamrolling them (\"Look, I get why people think X, but here's what they're missing...\")\r\nEnd sections with implications, not just summaries (\"So what does this mean for you?\")\r\n\r\nWhat NOT to do:\r\nDon't add fake conversational tics or forced casualness\r\nDon't turn it into a listicle or bullet-point format\r\nDon't lose the technical depth—just make it more digestible\r\nDon't mimic the YouTube style literally (no \"hey guys!\" energy)\r\n\r\nSpecific request: Identify where my current draft loses momentum or feels like I'm just marching through points. Show me where I could add a personal anecdote, pose a question to the reader, or restructure for better emotional/intellectual pacing.\r\nKeep my core arguments intact but make the journey through them feel inevitable rather than dutiful.\r\n\r\n[Then paste your 3500-word or 2000 word script here]",
+      "createdAt": "2026-01-14T04:53:37.917Z",
+      "tags": []
+    },
+    {
+      "id": "18e021e1-c326-4a78-a88a-61ea29c0cef0",
+      "type": "Post",
+      "oldCategory": null,
+      "title": "Video Script Craft Analysis",
+      "url": null,
+      "description": "Analyzes YouTube transcript writing quality—pacing, hooks, clarity, engagement—with ratings and actionable techniques you can apply to improve your own scripts.",
+      "imageUrl": null,
+      "content": "Analyze this YouTube video transcript as a scriptwriting expert. I'm NOT looking for a summary of the content or topic—I want a deep analysis of the writing craft itself.\r\nExamine these specific elements:\r\n\r\nPacing & Flow: How does the script move? Are transitions smooth or jarring?\r\nHook & Opening: Does it grab attention immediately? How?\r\nWord Choice & Vocabulary: Casual vs. technical language, accessibility, precision\r\nSentence Structure: Variety, rhythm, readability when spoken\r\nExplanatory Techniques: Metaphors, analogies, examples—how are concepts broken down?\r\nEngagement Tactics: Questions, callbacks, suspense, curiosity gaps\r\nTone & Voice: Conversational, authoritative, enthusiastic, dry?\r\nClarity: Is complex information digestible or confusing?\r\n\r\nProvide your analysis in this structure:\r\n\r\nOverall Assessment (2-3 sentences)\r\nStrengths - What works well and WHY\r\nWeaknesses - What falls flat and WHY\r\nRatings (1-10 scale):\r\n\r\nClarity\r\nEngagement/Entertainment Value\r\nPacing\r\nProfessionalism\r\nExplanatory Quality\r\nOverall Writing Skill Level\r\n\r\n\r\nKey Techniques to Steal - Specific tactics from this script I should use in my own writing (with examples from the transcript)\r\nWhat to Avoid - Patterns or habits that hurt the script (with examples)\r\nWriter Skill Assessment - Beginner/Intermediate/Advanced and why",
+      "createdAt": "2026-01-14T05:03:36.362Z",
+      "tags": []
+    },
+    {
+      "id": "4efda9c4-5ab1-4bbe-b9e1-7afdb13c48e1",
+      "type": "Link",
+      "oldCategory": "Development",
+      "title": "useHooks – The React Hooks Library",
+      "url": "https://usehooks.com/",
+      "description": "A collection of modern, server-safe React hooks – from the ui.dev team",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768391579/synap_directory/edxnkqnntqkc0d8fvobl.jpg",
+      "content": null,
+      "createdAt": "2026-01-14T06:23:18.321Z",
+      "tags": [
+        "React"
+      ]
+    },
+    {
+      "id": "8488b93b-b957-475e-895b-ef4b4249c9ae",
+      "type": "Link",
+      "oldCategory": "Design Tools",
+      "title": "Anime.js | JavaScript Animation Engine",
+      "url": "https://animejs.com/",
+      "description": "A fast and versatile JavaScript animation library",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768392695/synap_directory/zsk5ypsnys1jpos8rxyu.png",
+      "content": null,
+      "createdAt": "2026-01-14T06:41:49.979Z",
+      "tags": [
+        "Animations"
+      ]
+    },
+    {
+      "id": "1ad45feb-46a4-429e-9f79-e1bd990e0753",
+      "type": "Link",
+      "oldCategory": "Github",
+      "title": "Vercel-labs/agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills/tree/react-best-practices/skills/react-best-practices",
+      "description": "Contribute to vercel-labs/agent-skills development by creating an account on GitHub.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768396754/synap_directory/q4wr4ud9f8nebktao2hi.png",
+      "content": null,
+      "createdAt": "2026-01-14T07:50:06.204Z",
+      "tags": [
+        "AI"
+      ]
+    },
+    {
+      "id": "5ec1ee0d-07cd-4746-9589-26384050da16",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Engineering Blog by Anthropic",
+      "url": "https://www.anthropic.com/engineering",
+      "description": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768529718/synap_directory/upzn6totoiisidhkcqsv.jpg",
+      "content": null,
+      "createdAt": "2026-01-15T20:46:08.358Z",
+      "tags": [
+        "AI",
+        "Anthropic"
+      ]
+    },
+    {
+      "id": "a51b7d03-d4ff-4bb2-be62-b097fd946f76",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Geoffrey Huntley - Geoffrey Huntley",
+      "url": "https://ghuntley.com/author/ghuntley/",
+      "description": "Tech blog ,Opinions on AI and tech ",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768531672/synap_directory/k0b9jgcoqwh4hcwxex1j.jpg",
+      "content": null,
+      "createdAt": "2026-01-15T21:18:15.131Z",
+      "tags": [
+        "AI",
+        "Articles",
+        "Opinions"
+      ]
+    },
+    {
+      "id": "10233d07-5120-4fbc-97b7-3f2e4f1e869c",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "From Zero to AI Hero",
+      "url": "https://www.aihero.dev/",
+      "description": "AI Engineering for Curious Professional Developers",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768531731/synap_directory/zb0vvt6f24rwlo9p1xmf.png",
+      "content": null,
+      "createdAt": "2026-01-15T21:19:04.550Z",
+      "tags": [
+        "AI Courses",
+        "agents"
+      ]
+    },
+    {
+      "id": "717819be-f080-4e44-a386-2eed1b419890",
+      "type": "Link",
+      "oldCategory": "Tech Blog",
+      "title": "Chris Gregori",
+      "url": "https://www.chrisgregori.dev/opinion",
+      "description": "Personal site and blog",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1768556755/synap_directory/e2hxowuqgy5bmva49j1m.svg",
+      "content": null,
+      "createdAt": "2026-01-16T04:16:14.774Z",
+      "tags": [
+        "Articles",
+        "Opinions"
+      ]
+    },
+    {
+      "id": "a2120e0a-c860-44ae-8e10-1ff4ef08b02e",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "diip3sh — Design & Frontend Engineer",
+      "url": "https://diip3sh.xyz/",
+      "description": "Design & Frontend Engineer building scalable, user-centric web and mobile apps using React, Next.js, TypeScript, and React Native. Experience across AI platforms, fintech, and cloud-native systems.",
+      "imageUrl": "",
+      "content": null,
+      "createdAt": "2026-01-29T01:48:44.439Z",
+      "tags": [
+        "Designer",
+        "Developer"
+      ]
+    },
+    {
+      "id": "8658d370-5404-491d-b41f-4242c1c0ae46",
+      "type": "Link",
+      "oldCategory": "Gen AI",
+      "title": "Qwen3-TTS supporting stable, expressive, and streaming speech generation, free-form voice design, and vivid voice cloning.",
+      "url": "https://github.com/QwenLM/Qwen3-TTS?spm=a2ty_o06.30285417.0.0.2994c921ieSVVm",
+      "description": "Qwen3-TTS is an open-source series of TTS models developed by the Qwen team at Alibaba Cloud, supporting stable, expressive, and streaming speech generation, free-form voice design, and vivid voice...",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1769672454/synap_directory/qqaqobth6zn5ft1vlymt.png",
+      "content": null,
+      "createdAt": "2026-01-29T02:11:34.951Z",
+      "tags": [
+        "Voice"
+      ]
+    },
+    {
+      "id": "d0be8131-7dc4-4a33-a834-18bae8174429",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Variant AI community",
+      "url": "https://variant.ai/community",
+      "description": "AI design Generation through text prompts",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1769695697/synap_directory/categories/futynzah4iahtvi3beao.png",
+      "content": null,
+      "createdAt": "2026-01-29T08:38:36.322Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "325fd5a3-6890-4058-b6ed-99addbe200e2",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "Knowledge Base | Arpit Bhayani",
+      "url": "https://arpitbhayani.me/knowledge-base",
+      "description": "This is a collection of my journey of active learning from blogs, books, and papers organized by topics. Here you'll find my notes, videos, and write-ups.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1770040674/synap_directory/bftjhl4aqtfmlinvnpbh.jpg",
+      "content": null,
+      "createdAt": "2026-02-02T08:28:19.281Z",
+      "tags": [
+        "Databases",
+        "SystemDesign"
+      ]
+    },
+    {
+      "id": "c4b0140e-4ca1-4d47-99fe-cba290b9f3be",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "Xmind - Mind Map & Brainstorm Tool",
+      "url": "https://xmind.com/",
+      "description": "Xmind is a full-featured mind mapping and brainstorming tool that helps to unleash creativity, capture inspiration, and boost productivity.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1770190646/synap_directory/xfi3fgwsoi27snztlvke.png",
+      "content": null,
+      "createdAt": "2026-02-04T02:07:53.972Z",
+      "tags": [
+        "Websites"
+      ]
+    },
+    {
+      "id": "b22a71d3-ed39-42fc-b902-37ea878dcf61",
+      "type": "Link",
+      "oldCategory": "Learning Hub",
+      "title": "Full Stack developer Onboarding Interview Questions",
+      "url": "https://even-vibraphone-a5a.notion.site/Interview-Ready-Questions-16485a1d0bee80d694dec8e03a98d682",
+      "description": "Interview questions about overall developer mindset and how to approach development",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1770300431/synap_directory/dgvhbr6zl0jkrji1pfrb.png",
+      "content": null,
+      "createdAt": "2026-02-05T08:38:11.824Z",
+      "tags": [
+        "Interview"
+      ]
+    },
+    {
+      "id": "f93af737-03cd-4a1d-9a4d-6b9cada5a0b2",
+      "type": "Link",
+      "oldCategory": "Youtube",
+      "title": "Tiago Golang",
+      "url": "https://www.youtube.com/@TiagoTaquelim/videos",
+      "description": "Go language basics and production grade use of Golang ",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1770307016/synap_directory/categories/ur5igs2grdg8ayzs2dnq.png",
+      "content": null,
+      "createdAt": "2026-02-05T10:27:00.116Z",
+      "tags": [
+        "Go"
+      ]
+    },
+    {
+      "id": "0c992635-d2f2-4a11-87b9-df750e5e2e19",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Ephraim Duncan (@duncan) — bmrks",
+      "url": "https://minimal.so/u/duncan?group=design%20engineering",
+      "description": "Public bookmarks shared by Ephraim Duncan",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1770448130/synap_directory/cza2v08cmx5qn89dwdq1.png",
+      "content": null,
+      "createdAt": "2026-02-07T01:39:11.304Z",
+      "tags": [
+        "Education",
+        "Portfolios"
+      ]
+    },
+    {
+      "id": "2e07e633-cccc-43cd-aba7-03a069ee17f8",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Rauno Freiberg",
+      "url": "https://rauno.me/",
+      "description": "Design developer ",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1770982788/synap_directory/dzu4pjey3bin1ol7z19z.png",
+      "content": null,
+      "createdAt": "2026-02-13T06:10:03.624Z",
+      "tags": [
+        "Designer",
+        "Developer"
+      ]
+    },
+    {
+      "id": "be58aff6-b577-464f-83df-e509b9a81e14",
+      "type": "Link",
+      "oldCategory": "Github",
+      "title": "GitHub - public-apis/public-apis: A collective list of free APIs",
+      "url": "https://github.com/public-apis/public-apis",
+      "description": "A collective list of free APIs. Contribute to public-apis/public-apis development by creating an account on GitHub.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1773566820/synap_directory/or6md3usq9kia6m3twpb.png",
+      "content": null,
+      "createdAt": "2026-03-15T03:57:32.484Z",
+      "tags": [
+        "API"
+      ]
+    },
+    {
+      "id": "5591b4e2-d2d9-4f04-bfeb-b3e84bc3bfe2",
+      "type": "Post",
+      "oldCategory": null,
+      "title": "Efficient Prompt Trick and Tweak",
+      "url": null,
+      "description": "To get the most efficient and effective responses from LLM use and append this Prompting methods",
+      "imageUrl": null,
+      "content": "You should Ask - \"I want to achieve Y — what is the most effective, expert-level approach to X that I should know about, including things I might not think to ask?\"\r\n\r\nand use this prompting Framework -- \r\nContext    → who you are / your current level with this topic\r\nGoal       → what you actually want to achieve\r\nConstraint → time, resources, limitations\r\nBlind spot → \"tell me what I don't know to ask\"",
+      "createdAt": "2026-03-22T23:28:34.670Z",
+      "tags": []
+    },
+    {
+      "id": "d869a80c-e44e-4808-9d26-978651e5add8",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Design Engineer Tools",
+      "url": "https://designengineer.tools/",
+      "description": "A list of useful tools for web-focused design engineers; curated by James Warner.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1780540933/synap_directory/smtfsgjtoha32ruhkc0o.ico",
+      "content": null,
+      "createdAt": "2026-06-03T21:12:22.055Z",
+      "tags": []
+    },
+    {
+      "id": "60b00d17-33bb-4579-b8f5-3fa662d6d0c7",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Kush Bothra - Product Designer",
+      "url": "https://www.kushbothra.com/",
+      "description": "I help in solving complex business and user problems in creative ways by focusing on the end user to design products that work, easy to use and profitable.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1791704600/synap_directory/e8wa8xirdgqfy1dwriaa.png",
+      "content": null,
+      "createdAt": "2026-10-11T02:13:32.614Z",
+      "tags": [
+        "Developer"
+      ]
+    },
+    {
+      "id": "121ce27b-b9e0-4952-b055-7ecfd8e3c76b",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Manish Kumar | Full Stack Developer | MERN & Java Full Stack",
+      "url": "https://manixh.vercel.app/",
+      "description": "Building real-world applications with Java, MERN Stack, microservices, and cloud technologies. Open to opportunities in software development.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1791704642/synap_directory/vyvmmvtl6ywtacufcu2k.png",
+      "content": null,
+      "createdAt": "2026-10-11T02:14:13.203Z",
+      "tags": [
+        "Developer"
+      ]
+    },
+    {
+      "id": "faf2cb27-315f-477e-878d-ad67dad5ccee",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Mukund Kapoor | Content Strategist & Product Marketer",
+      "url": "https://mukundkapoor.com/",
+      "description": "Personal website of Mukund Kapoor, a Content Strategist and Product Marketer.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1791704807/synap_directory/ivawm4suyut3scv3wrfq.png",
+      "content": null,
+      "createdAt": "2026-10-11T02:16:54.974Z",
+      "tags": [
+        "Developer"
+      ]
+    },
+    {
+      "id": "94941865-7966-4e20-abeb-fd552854ac45",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Sahil Singh | Frontend Developer & Design Engineer",
+      "url": "https://sahilcodex.vercel.app/",
+      "description": "Portfolio of Sahil Singh — Frontend Developer & Design Engineer specializing in React, Next.js, TypeScript, performance, and modern web development.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1791704908/synap_directory/not6bvaph3jiiocpmhjh.webp",
+      "content": null,
+      "createdAt": "2026-10-11T02:18:33.094Z",
+      "tags": [
+        "Developer"
+      ]
+    },
+    {
+      "id": "873489fb-452f-4a63-8ee9-510a677bb513",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Ashish Gogula",
+      "url": "https://www.ashishgogula.in/",
+      "description": "Building Planes, an animated React component library. I like to build things people enjoy using, and I care about the last 10% of an interface: how it moves, sounds and feels under the cursor.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1791704967/synap_directory/oaxlrj933icnjnftdwgz.webp",
+      "content": null,
+      "createdAt": "2026-10-11T02:19:34.986Z",
+      "tags": [
+        "Designer",
+        "Developer"
+      ]
+    },
+    {
+      "id": "5d8b8b16-7a6f-4916-a7b8-7de49e8ed0b6",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Priyanshu Kumar | Software Engineer",
+      "url": "https://www.priyanshu.me/",
+      "description": "Backend engineer building AI applications, developer tools, and distributed systems.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1791705042/synap_directory/vp9v5sfybyeb7biian2a.webp",
+      "content": null,
+      "createdAt": "2026-10-11T02:20:48.919Z",
+      "tags": [
+        "Developer"
+      ]
+    },
+    {
+      "id": "62e9f6ed-849e-49ae-a335-0149ef9ef47c",
+      "type": "Link",
+      "oldCategory": "Portfolios",
+      "title": "Nikhil Rajpurohit | Product Engineer",
+      "url": "https://nikhilwho.in/",
+      "description": "Check out my site.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1791705084/synap_directory/hfucxwuxaahan7szhxeh.png",
+      "content": null,
+      "createdAt": "2026-10-11T02:21:29.754Z",
+      "tags": [
+        "Developer"
+      ]
+    },
+    {
+      "id": "c6920eec-eaf6-4c8d-82fd-f8a125f01837",
+      "type": "Link",
+      "oldCategory": "Templates",
+      "title": "useLayouts | Free animated React components",
+      "url": "https://uselayouts.com/",
+      "description": "Free React components with animation, built with Framer Motion and Tailwind CSS. Preview them, copy the code, and add them to your site.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1791705222/synap_directory/eiqb6kcdogr6gvpcc8er.jpg",
+      "content": null,
+      "createdAt": "2026-10-11T02:24:03.355Z",
+      "tags": [
+        "Components",
+        "Library"
+      ]
+    },
+    {
+      "id": "b3436bea-c1d1-4426-ac58-23ff070c3788",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Inspora",
+      "url": "https://www.inspora.design/",
+      "description": "A curated archive of recent visual design and creative work.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1791705276/synap_directory/beshn7sv2efcaitsef1o.png",
+      "content": null,
+      "createdAt": "2026-10-11T02:24:55.671Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "864a2689-d9ee-4237-8848-6dbe7160b8ae",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Supahero - Website hero section library",
+      "url": "https://supahero.io/",
+      "description": "A handpicked library of stunning website hero sections designed to captivate and engage.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1791705361/synap_directory/x51uklejuh0aiedtswte.ico",
+      "content": null,
+      "createdAt": "2026-10-11T02:26:07.402Z",
+      "tags": [
+        "Hero-Section",
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "5e582c05-8063-461a-ac80-284f2665f260",
+      "type": "Link",
+      "oldCategory": "Workbook",
+      "title": "Social media post design inspiration — posts.design",
+      "url": "https://posts.design/",
+      "description": "Social media post design inspiration from 1,010+ brands: real launch, hiring, event and partnership posts, X headers and OG images, hand-picked and updated daily.",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1793632912/synap_directory/ymcmjqggzq4dlsfbb3yp.png",
+      "content": null,
+      "createdAt": "2026-11-02T09:52:09.565Z",
+      "tags": [
+        "Inspiration"
+      ]
+    },
+    {
+      "id": "b5180ed0-9e5a-4962-93b4-699d2e27833b",
+      "type": "Tool",
+      "oldCategory": "Workbook",
+      "title": "SaaS web design inspiration",
+      "url": "https://saaspo.com/",
+      "description": "",
+      "imageUrl": "https://res.cloudinary.com/dzdo4fxwx/image/upload/v1795576262/synap_directory/uploads/pz6sbwpuptjqt5wh2qbz.png",
+      "content": null,
+      "createdAt": "2026-11-24T21:41:48.808Z",
+      "tags": [
+        "Inspiration"
+      ]
+    }
+  ]
+}
