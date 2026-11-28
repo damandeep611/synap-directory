@@ -411,10 +411,25 @@ export function LibraryView({
 
       {/* Content */}
       {items.length === 0 ? (
-        <div className="px-8 py-16 text-center">
-          <p className="text-[14px] text-[var(--text-3)]">
-            No bookmarks match this view.
+        <div className="px-8 py-16 text-center flex flex-col items-center gap-3">
+          <p className="m-0 text-[14px] text-[var(--text-3)]">
+            {category && activeTags.length === 0 && !activeQuery
+              ? `Nothing saved in ${category.name} yet.`
+              : "No bookmarks match this view."}
           </p>
+          {isAdmin &&
+            quickAdd &&
+            category &&
+            activeTags.length === 0 &&
+            !activeQuery && (
+              <button
+                type="button"
+                onClick={() => quickAdd.openAdd()}
+                className="h-8 px-3 rounded-[8px] bg-[var(--text-1)] text-[var(--bg-app)] text-[13px] font-medium hover:opacity-90 transition-opacity cursor-pointer"
+              >
+                Add bookmark
+              </button>
+            )}
         </div>
       ) : activeView === "list" ? (
         <BookmarkList

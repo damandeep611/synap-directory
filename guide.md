@@ -33,11 +33,25 @@ Step by step:
 
 ---
 
-## 2. Learning Tracker
+## 2. Thumbnails & `bun run db:thumbnails`
+
+### Why `bun run db:thumbnails` exists
+`next/image` in `next.config.ts` is configured with a single `remotePatterns` host (`res.cloudinary.com`). If a bookmark has no `imageUrl` yet, or has an `imageUrl` pointing to an external website (which could break, 404, or get blocked by `next/image`), cards would either show a fallback monogram or fail to load the image.
+
+### What `bun run db:thumbnails` does
+Defined in `package.json` (`"db:thumbnails": "bun scripts/backfill-thumbnails.ts"`), it runs `scripts/backfill-thumbnails.ts` in two passes:
+1. **Safety guard:** Calls `assertNotLiveDb()` (`scripts/lib/guard.ts`) so it only writes to your `rebuild` branch database (`DATABASE_URL`).
+2. **Pass 1 (Missing thumbnails):** Finds bookmarks that have a `url` but no `imageUrl` (`NULL` or empty string `""`). It fetches the page's `og:image` / `twitter:image` / favicon via `fetchUrlMetadata()` (`src/lib/metadata.ts`), uploads it to Cloudinary (`devbin/thumbnails`) via `uploadImageFromUrl()` (`src/lib/cloudinary.ts`), and saves the new `res.cloudinary.com` URL to `bookmarks.imageUrl`.
+3. **Pass 2 (External thumbnails):** Finds bookmarks whose `imageUrl` is already set, but is **not** hosted on `https://res.cloudinary.com/...`. It re-uploads that image to Cloudinary (`devbin/thumbnails`) and updates `bookmarks.imageUrl` so every image in the app is served reliably from one domain.
+
+---
+
+## 3. Learning Tracker
 
 ### Concepts & Systems
 - [ ] **Database & safety guard:** `DATABASE_URL` vs `LIVE_DATABASE_URL`, `assertNotLiveDb()` in `scripts/lib/guard.ts`
 - [ ] **Embeddings (`bun run db:embed`):** `buildEmbeddingText`, `embed()` in `src/lib/ai/gemini.ts`, `pgvector` 768-dim vectors
+- [ ] **Thumbnails (`bun run db:thumbnails`):** `fetchUrlMetadata()`, `uploadImageFromUrl()`, single `res.cloudinary.com` `remotePatterns`
 - [ ] **Hybrid search:** Keyword (`search_tsv`) + Vector (`<=>`) + Reciprocal Rank Fusion (`src/lib/search.ts`)
 - [ ] **Visibility rule:** Why all bookmark reads go through `src/lib/queries/*` (`public` vs `pro`)
 - [ ] **Auth & admin guard:** `getViewer()` / `requireAdmin()` (`src/lib/viewer.ts`) and `src/proxy.ts`

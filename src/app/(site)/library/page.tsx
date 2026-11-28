@@ -11,6 +11,7 @@ import { LibraryView } from "@/components/library/LibraryView";
 
 export const metadata: Metadata = {
   title: "Library",
+  description: "Browse every saved tool, library, repo, model, and article.",
 };
 
 type LibraryPageProps = {

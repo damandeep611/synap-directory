@@ -494,10 +494,7 @@ export function HomeSearch({
           {initialResult.items.length === 0 ? (
             <div className="rounded-[12px] bg-[var(--bg-card)] border border-[var(--border)] p-8 text-center">
               <p className="m-0 text-[14px] text-[var(--text-2)]">
-                No matches found for &ldquo;{initialQuery}&rdquo;.
-              </p>
-              <p className="mt-1.5 mb-0 text-[13px] text-[var(--text-3)]">
-                Try fewer words or clear the category filter.
+                No matches. Try fewer words, or ask AI.
               </p>
             </div>
           ) : (

@@ -4,7 +4,8 @@ import { listPromptGroups, listPrompts } from "@/lib/queries/prompts";
 import { getViewer } from "@/lib/viewer";
 
 export const metadata: Metadata = {
-  title: "Prompts — devbin",
+  title: "Prompts",
+  description: "Reusable developer prompts with fill-in-the-blanks variables.",
 };
 
 type PromptsPageProps = {

@@ -13,6 +13,7 @@
     "db:seed": "bun scripts/seed-taxonomy.ts && bun scripts/seed-admin.ts",
     "db:import": "bun scripts/import-bookmarks.ts",
     "db:embed": "bun scripts/embed-all.ts",
+    "db:thumbnails": "bun scripts/backfill-thumbnails.ts",
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {

@@ -37,9 +37,17 @@ export async function generateMetadata({
   if (!category) {
     return { title: "Not found" };
   }
+  const description =
+    category.description ??
+    `Curated ${category.name} tools, libraries, repos and resources on devbin.`;
   return {
     title: category.name,
-    description: category.description ?? undefined,
+    description,
+    openGraph: {
+      title: `${category.name} · devbin`,
+      description,
+      type: "website",
+    },
   };
 }
 

@@ -354,7 +354,9 @@ export function PromptsView({
       >
         {filteredPrompts.length === 0 ? (
           <div className="col-span-full py-16 text-center text-[13.5px] text-[var(--text-3)]">
-            No prompts match your filter.
+            {!query.trim() && selectedGroupId !== "all"
+              ? "No prompts in this group yet."
+              : "No prompts match your filter."}
           </div>
         ) : (
           filteredPrompts.map((prompt) => (

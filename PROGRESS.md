@@ -14,7 +14,7 @@ Read this at the start of every session. Update it at the end of every phase, be
 
 ## Current state
 - **Branch:** `rebuild`.
-- **Next phase:** Phase 13 (Thumbnails, polish, docs and switch-over).
+- **Next phase:** Complete (awaiting owner switch-over to production).
 - **Branch database** (`DATABASE_URL`): migrated (2 migrations), pgvector enabled. Contents: 151 bookmarks, 29 categories, 9 kinds, 21 tags, 66 bookmark–tag links, 1 admin, 151 embeddings. Verified 2026-11-28.
 - **Live database** (`LIVE_DATABASE_URL`): untouched; old schema, 155 bookmarks. Becomes obsolete at the Phase 13 switch-over.
 - **Who runs database commands:** the owner only (see rule 9 in `phases/00-rules.md`).
@@ -35,10 +35,18 @@ Read this at the start of every session. Update it at the end of every phase, be
 | 9 ⌘K palette | C | done | `8de1714` | `CommandPalette`, `GET /api/search?mode=quick`, `quickSearch` query, `?p=` prompt deep-link. |
 | 10 Suggest a link | C | done | `5895645` | `/suggest` form with honeypot + IP rate limit, `/manage?view=suggestions` review queue, palette action. |
 | 11 AI search & home | C | done | `31121be` | Gemini embeddings, `hybridSearch` (RRF + LRU cache), `/` home + AI search UI, vector Related & Quick-add suggestions; all 151 bookmarks embedded. |
-| 12 AI explanation | C | done | `pending` | `POST /api/explain` SSE-to-text stream (`admin`/`pro`, 30/day pro rate limit), Appendix D JSONL prompt, progressive `devbin's take` card & `why` lines in `HomeSearch`, `localStorage` switch persistence. |
-| 13 Polish & switch-over | C | todo | — | Owner runs `bun run db:thumbnails` and does the switch-over. |
+| 12 AI explanation | C | done | `8a09246` | `POST /api/explain` SSE-to-text stream (`admin`/`pro`, 30/day pro rate limit), Appendix D JSONL prompt, progressive `devbin's take` card & `why` lines in `HomeSearch`, `localStorage` switch persistence. |
+| 13 Polish & switch-over | C | done | `pending` | `scripts/backfill-thumbnails.ts` (5 uploaded, 0 external), empty/loading/error/not-found states, OG metadata, `README.md` & `CODEBASE.md` rewritten. |
 
 ## Session notes
+### 2026-11-28: Phase 13 — Thumbnails, polish, docs and switch-over
+- Created `scripts/backfill-thumbnails.ts` (`db:thumbnails` in `package.json`, guarded with `assertNotLiveDb()`) to backfill missing `og:image` thumbnails (including empty-string `imageUrl` rows) and migrate external URLs to Cloudinary (`devbin/thumbnails`); owner ran `bun run db:thumbnails` (Pass 1 uploaded 5, 1 had no `og:image`, 0 failed; Pass 2: 0 non-Cloudinary URLs).
+- Refined empty states in `HomeSearch.tsx`, `LibraryView.tsx`, and `PromptsView.tsx`, and added `loading.tsx` skeletons for `/library`, `/c/[...path]`, `/prompts`, and `/manage` plus `not-found.tsx` and `error.tsx` inside `(site)`.
+- Completed accessibility & metadata pass: fixed `Prompts` title duplication, added `openGraph` metadata to `/c/[...path]`, and verified `aria-label` coverage across icon-only controls.
+- Replaced `README.md` and `CODEBASE.md` with documentation for the rebuilt **devbin** app, and added the `db:thumbnails` guide to `guide.md`.
+- Updated Phase 12 commit hash in `PROGRESS.md` to `8a09246`.
+- Verified `bun run lint`, `bunx tsc --noEmit`, and `bun run build` all pass cleanly.
+
 ### 2026-11-28: Phase 12 — AI explanation (admin and Pro only)
 - Added `streamExplanation` in `src/lib/ai/gemini.ts` (`POST ...:streamGenerateContent?alt=sse`, `temperature: 0.4`, `maxOutputTokens: 600`, abort-aware SSE-to-plain-text `ReadableStream`).
 - Added visibility-aware `getBookmarksByIdsForExplain` in `src/lib/queries/bookmarks.ts` (includes both library and prompt bookmarks).
@@ -131,3 +139,5 @@ Read this at the start of every session. Update it at the end of every phase, be
 | Date | Commands | Result |
 |---|---|---|
 | 2026-11-28 (approx.) | `db:reset`, `db:migrate`, `db:seed`, `db:import` (Phase 1) | Done; counts verified on 2026-11-28 (151 / 29 / 9 / 21). |
+| 2026-11-28 | `bun run db:embed` (Phase 11) | Done; all 151 bookmarks embedded. |
+| 2026-11-28 | `bun run db:thumbnails` (Phase 13) | Done; Pass 1 uploaded 5 (1 no `og:image`, 0 failed); Pass 2: 0 external URLs. |

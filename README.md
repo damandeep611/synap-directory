@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# devbin
 
-## Getting Started
+A curated personal library of developer tools, libraries, repos, models, articles, and prompts — with hybrid keyword + semantic AI search and streamed explanations.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Framework:** Next.js 16 (App Router, React 19, TypeScript, Tailwind CSS v4)
+- **UI:** shadcn/ui (Radix / Base UI), `cmdk`, `motion`, `sonner`, `lucide-react`, `geist`
+- **Database:** Neon Postgres + `pgvector` + Drizzle ORM (`drizzle-orm/neon-http`)
+- **Auth:** `better-auth` (email + password, `admin` plugin with `user`, `pro`, `admin` roles)
+- **Media & AI:** Cloudinary (thumbnail hosting), Gemini REST API (`gemini-embedding-2` 768-dim vectors, `gemini-3.5-flash-lite` streamed explanations)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies:
+   ```bash
+   bun install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. Copy `example.env` to `.env` and fill in the environment variables (`DATABASE_URL`, `LIVE_DATABASE_URL`, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `CLOUDINARY_*`, `GEMINI_*`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`).
 
-## Learn More
+3. Run database migrations and seed taxonomy + admin user:
+   ```bash
+   bun run db:migrate
+   bun run db:seed
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+4. Start the development server:
+   ```bash
+   bun run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Script | Purpose |
+|---|---|
+| `bun run dev` | Start Next.js dev server |
+| `bun run build` | Production build |
+| `bun run start` | Start production server |
+| `bun run lint` | Run ESLint |
+| `bun run db:generate` | Generate Drizzle migrations |
+| `bun run db:migrate` | Apply Drizzle migrations |
+| `bun run db:reset` | Reset branch database (guarded by `assertNotLiveDb()`) |
+| `bun run db:seed` | Seed taxonomy, kinds, and admin account |
+| `bun run db:import` | Import bookmarks from `migration/` |
+| `bun run db:embed` | Generate Gemini embeddings for bookmarks (`--all` to re-embed all) |
+| `bun run db:thumbnails` | Backfill missing `og:image` thumbnails & migrate external images to Cloudinary |
+| `bun run db:studio` | Open Drizzle Studio |
 
-## Deploy on Vercel
+## Project docs
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [phases/](phases/) — Rebuild build plan and rules
+- [PROGRESS.md](PROGRESS.md) — Phase status, session notes, and owner DB steps
+- [brainstorming.md](brainstorming.md) — Product background and design decisions
+- [CODEBASE.md](CODEBASE.md) — Architecture, data model, and security rules
