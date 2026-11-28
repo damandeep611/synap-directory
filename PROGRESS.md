@@ -14,7 +14,7 @@ Read this at the start of every session. Update it at the end of every phase, be
 
 ## Current state
 - **Branch:** `rebuild`.
-- **Next phase:** Phase 10 (Suggest a link).
+- **Next phase:** Phase 11 (Embeddings, hybrid search and the home page).
 - **Branch database** (`DATABASE_URL`): migrated (2 migrations), pgvector enabled. Contents: 151 bookmarks, 29 categories, 9 kinds, 21 tags, 66 bookmark–tag links, 1 admin, 0 embeddings (embeddings come in Phase 11). Verified 2026-11-28.
 - **Live database** (`LIVE_DATABASE_URL`): untouched; old schema, 155 bookmarks. Becomes obsolete at the Phase 13 switch-over.
 - **Who runs database commands:** the owner only (see rule 9 in `phases/00-rules.md`).
@@ -32,13 +32,21 @@ Read this at the start of every session. Update it at the end of every phase, be
 | 7 Manage | B | done | `127b490` | `/manage` table, views, filters, inline category picker, bulk bar (`M`/`T` shortcuts). |
 | 8 Taxonomy | B | done | `5e97dbd` | `/taxonomy` Categories tree (`@dnd-kit/sortable`) + inspector, Kinds table, Tags cleanup & merge. |
 | — Owner review of Part B | — | done | — | Proceeded to Part C at owner's request. |
-| 9 ⌘K palette | C | done | `pending` | `CommandPalette`, `GET /api/search?mode=quick`, `quickSearch` query, `?p=` prompt deep-link. |
-| 10 Suggest a link | C | todo | — | |
+| 9 ⌘K palette | C | done | `8de1714` | `CommandPalette`, `GET /api/search?mode=quick`, `quickSearch` query, `?p=` prompt deep-link. |
+| 10 Suggest a link | C | done | `pending` | `/suggest` form with honeypot + IP rate limit, `/manage?view=suggestions` review queue, palette action. |
 | 11 AI search & home | C | todo | — | Owner runs `bun run db:embed`. |
 | 12 AI explanation | C | todo | — | |
 | 13 Polish & switch-over | C | todo | — | Owner runs `bun run db:thumbnails` and does the switch-over. |
 
 ## Session notes
+### 2026-11-28: Phase 10 — Suggest a link
+- Built `src/lib/actions/suggestions.ts` (`createSuggestion` with `website` honeypot, `zod` validation, 5/hr per-IP rate limit via `getClientIpHash()` + `rateLimit()`, duplicate bookmark URL check, and admin-only `approveSuggestion` / `rejectSuggestion`).
+- Built `/suggest` (`src/app/(site)/suggest/page.tsx` and `src/components/suggest/SuggestForm.tsx`) inside the app shell with URL, Note (500 char max), Email, and hidden `website` honeypot.
+- Updated `src/lib/queries/manage.ts`, `src/app/(site)/manage/page.tsx`, `src/components/admin/ManageView.tsx`, and built `src/components/admin/ManageSuggestions.tsx` for the **Suggestions** tab with pending count, Pending/All filter, Approve (prefills Quick-add URL & Notes and marks `approved` on save), and Reject.
+- Extended `QuickAddProvider.tsx` and `QuickAddDialog.tsx` with `defaultUrl`, `defaultNotes`, and `onSaved` support, and added `"Suggest a link"` to `CommandPalette.tsx` actions.
+- Updated Phase 9 commit hash in `PROGRESS.md` to `8de1714`.
+- Verified `bun run lint`, `bunx tsc --noEmit`, and `bun run build` all pass cleanly.
+
 ### 2026-11-28: Phase 9 — ⌘K command palette
 - Built `src/lib/queries/search.ts` (`quickSearch` using `websearch_to_tsquery` on `search_tsv` + `ILIKE` title fallback, visibility filter, separating non-prompt bookmarks, library categories with visible subtree counts, and prompts).
 - Built `src/app/api/search/route.ts` (`GET /api/search?q=&mode=quick`, 60 req/min IP rate limit).

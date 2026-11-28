@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { ManageBulkBar } from "@/components/admin/ManageBulkBar";
+import { ManageSuggestions } from "@/components/admin/ManageSuggestions";
 import { ManageTable } from "@/components/admin/ManageTable";
 import { useQuickAdd } from "@/components/admin/QuickAddProvider";
 import {
@@ -31,7 +32,7 @@ import {
 import type { ManageData } from "@/lib/queries/manage";
 import { cn } from "@/lib/utils";
 
-export type ManageTabView = "all" | "attention" | "recent";
+export type ManageTabView = "all" | "attention" | "recent" | "suggestions";
 
 const PAGE_SIZE = 50;
 
@@ -48,7 +49,10 @@ export function ManageView({ data, initialView }: ManageViewProps) {
 
   const viewParam = searchParams.get("view");
   const activeView: ManageTabView =
-    viewParam === "attention" || viewParam === "recent" || viewParam === "all"
+    viewParam === "attention" ||
+    viewParam === "recent" ||
+    viewParam === "suggestions" ||
+    viewParam === "all"
       ? viewParam
       : initialView;
 
@@ -313,6 +317,11 @@ export function ManageView({ data, initialView }: ManageViewProps) {
       warn: true,
     },
     { id: "recent", label: "Added this week", count: data.counts.recent },
+    {
+      id: "suggestions",
+      label: "Suggestions",
+      count: data.counts.suggestions,
+    },
   ];
 
   return (
@@ -402,7 +411,11 @@ export function ManageView({ data, initialView }: ManageViewProps) {
         })}
       </div>
 
-      <div className="flex items-center gap-1.5 flex-wrap px-6 md:px-8 pt-3.5">
+      {activeView === "suggestions" ? (
+        <ManageSuggestions suggestions={data.suggestions} />
+      ) : (
+        <>
+          <div className="flex items-center gap-1.5 flex-wrap px-6 md:px-8 pt-3.5">
         <label className="flex items-center gap-2 h-[30px] w-[240px] max-w-full px-2.5 rounded-[8px] bg-[var(--bg-raised)] border border-[var(--border)] text-[var(--text-4)] focus-within:border-white/20">
           <Search className="size-[13px] shrink-0" />
           <input
@@ -697,6 +710,8 @@ export function ManageView({ data, initialView }: ManageViewProps) {
           )
         }
       />
+        </>
+      )}
     </div>
   );
 }

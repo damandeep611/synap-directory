@@ -18,6 +18,7 @@ import {
   Network,
   Plus,
   Search,
+  Send,
   Sparkles,
   Terminal,
 } from "lucide-react";
@@ -136,7 +137,15 @@ type ActionDef = {
   label: string;
   kbd?: string;
   adminOnly?: boolean;
-  icon: "plus" | "folder" | "list" | "tree" | "prompt" | "login" | "logout";
+  icon:
+    | "plus"
+    | "folder"
+    | "list"
+    | "tree"
+    | "prompt"
+    | "suggest"
+    | "login"
+    | "logout";
   run: () => void;
 };
 
@@ -299,6 +308,15 @@ export function CommandPalette({
         run: () => {
           handleOpenChange(false);
           router.push("/prompts");
+        },
+      },
+      {
+        id: "suggest-link",
+        label: "Suggest a link",
+        icon: "suggest",
+        run: () => {
+          handleOpenChange(false);
+          router.push("/suggest");
         },
       },
     ];
@@ -505,6 +523,8 @@ export function CommandPalette({
         return <Network size={15} strokeWidth={1.8} />;
       case "prompt":
         return <Terminal size={15} strokeWidth={1.8} />;
+      case "suggest":
+        return <Send size={15} strokeWidth={1.8} />;
       case "login":
         return <LogIn size={15} strokeWidth={1.8} />;
       case "logout":

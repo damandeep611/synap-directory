@@ -35,6 +35,9 @@ type QuickAddDialogProps = {
   initialEdit?: EditableBookmark | null;
   defaultKindId?: string;
   defaultCategoryId?: string | null;
+  defaultUrl?: string;
+  defaultNotes?: string;
+  onSaved?: () => void | Promise<void>;
   onClose: () => void;
 };
 
@@ -44,6 +47,9 @@ export function QuickAddDialog({
   initialEdit,
   defaultKindId,
   defaultCategoryId,
+  defaultUrl,
+  defaultNotes,
+  onSaved,
   onClose,
 }: QuickAddDialogProps) {
   const router = useRouter();
@@ -52,7 +58,7 @@ export function QuickAddDialog({
   const fallbackKindId =
     defaultKindId ?? data.kinds[0]?.id ?? "";
 
-  const [url, setUrl] = useState(initialEdit?.url ?? "");
+  const [url, setUrl] = useState(initialEdit?.url ?? defaultUrl ?? "");
   const [title, setTitle] = useState(initialEdit?.title ?? "");
   const [description, setDescription] = useState(
     initialEdit?.description ?? ""
@@ -77,7 +83,7 @@ export function QuickAddDialog({
   const [visibility, setVisibility] = useState<"public" | "pro">(
     initialEdit?.visibility ?? "public"
   );
-  const [notes, setNotes] = useState(initialEdit?.notes ?? "");
+  const [notes, setNotes] = useState(initialEdit?.notes ?? defaultNotes ?? "");
   const [content, setContent] = useState(initialEdit?.content ?? "");
   const [addAnother, setAddAnother] = useState(false);
 
@@ -176,6 +182,12 @@ export function QuickAddDialog({
     [data.kinds, initialEdit?.id]
   );
 
+  useEffect(() => {
+    if (open && !initialEdit && defaultUrl) {
+      void runFetch(defaultUrl);
+    }
+  }, [open, initialEdit, defaultUrl, runFetch]);
+
   const handleSave = useCallback(async () => {
     if (saving) return;
     if (!title.trim()) {
@@ -202,6 +214,8 @@ export function QuickAddDialog({
         visibility,
         tags: selectedTags,
       });
+
+      await onSaved?.();
 
       toast.success("Saved");
       router.refresh();
@@ -230,6 +244,7 @@ export function QuickAddDialog({
     categoryId,
     visibility,
     selectedTags,
+    onSaved,
     router,
     isEdit,
     addAnother,

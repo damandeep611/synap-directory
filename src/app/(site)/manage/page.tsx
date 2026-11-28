@@ -21,7 +21,9 @@ export default async function ManagePage({ searchParams }: ManagePageProps) {
 
   const [{ view }, data] = await Promise.all([searchParams, getManageData()]);
   const initialView: ManageTabView =
-    view === "attention" || view === "recent" ? view : "all";
+    view === "attention" || view === "recent" || view === "suggestions"
+      ? view
+      : "all";
 
   return <ManageView data={data} initialView={initialView} />;
 }

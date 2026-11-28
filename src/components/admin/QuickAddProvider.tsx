@@ -19,6 +19,9 @@ type OpenAddOptions = {
   defaultKindId?: string;
   defaultHasContent?: boolean;
   defaultCategoryId?: string | null;
+  defaultUrl?: string;
+  defaultNotes?: string;
+  onSaved?: () => void | Promise<void>;
 };
 
 type QuickAddContextValue = {
@@ -53,6 +56,13 @@ export function QuickAddProvider({
   const [defaultCategoryId, setDefaultCategoryId] = useState<
     string | null | undefined
   >(undefined);
+  const [defaultUrl, setDefaultUrl] = useState<string | undefined>(undefined);
+  const [defaultNotes, setDefaultNotes] = useState<string | undefined>(
+    undefined
+  );
+  const [onSavedCallback, setOnSavedCallback] = useState<
+    (() => void | Promise<void>) | undefined
+  >(undefined);
 
   const openAdd = useCallback(
     (options?: OpenAddOptions) => {
@@ -64,6 +74,9 @@ export function QuickAddProvider({
       setEditItem(null);
       setDefaultKindId(kindId);
       setDefaultCategoryId(options?.defaultCategoryId ?? null);
+      setDefaultUrl(options?.defaultUrl);
+      setDefaultNotes(options?.defaultNotes);
+      setOnSavedCallback(() => options?.onSaved);
       setDialogKey((k) => k + 1);
       setOpen(true);
     },
@@ -76,6 +89,9 @@ export function QuickAddProvider({
       setEditItem(bookmark);
       setDefaultKindId(undefined);
       setDefaultCategoryId(undefined);
+      setDefaultUrl(undefined);
+      setDefaultNotes(undefined);
+      setOnSavedCallback(undefined);
       setDialogKey((k) => k + 1);
       setOpen(true);
     },
@@ -133,6 +149,9 @@ export function QuickAddProvider({
           initialEdit={editItem}
           defaultKindId={defaultKindId}
           defaultCategoryId={defaultCategoryId}
+          defaultUrl={defaultUrl}
+          defaultNotes={defaultNotes}
+          onSaved={onSavedCallback}
           onClose={() => setOpen(false)}
         />
       )}

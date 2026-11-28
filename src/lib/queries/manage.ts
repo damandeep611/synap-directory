@@ -5,6 +5,7 @@ import {
   bookmarkTags,
   categories,
   kinds,
+  suggestions,
   tags,
 } from "@/db/schema/content";
 import type { QuickAddTag } from "@/lib/queries/quick-add";
@@ -51,8 +52,19 @@ export type ManageCategoryOption = {
   topColor: string | null;
 };
 
+export type ManageSuggestionRow = {
+  id: string;
+  url: string;
+  note: string | null;
+  email: string | null;
+  status: "pending" | "approved" | "rejected";
+  createdAt: string;
+  reviewedAt: string | null;
+};
+
 export type ManageData = {
   bookmarks: ManageBookmarkRow[];
+  suggestions: ManageSuggestionRow[];
   kinds: ManageKindOption[];
   categories: ManageCategoryOption[];
   tags: QuickAddTag[];
@@ -61,12 +73,20 @@ export type ManageData = {
     all: number;
     attention: number;
     recent: number;
+    suggestions: number;
   };
 };
 
 export async function getManageData(): Promise<ManageData> {
-  const [bookmarkRows, bookmarkTagRows, kindRows, categoryRows, tagRows, recentRows] =
-    await Promise.all([
+  const [
+    bookmarkRows,
+    bookmarkTagRows,
+    kindRows,
+    categoryRows,
+    tagRows,
+    recentRows,
+    suggestionRows,
+  ] = await Promise.all([
       db
         .select({
           id: bookmarks.id,
@@ -141,6 +161,19 @@ export async function getManageData(): Promise<ManageData> {
         .innerJoin(bookmarks, eq(bookmarkTags.bookmarkId, bookmarks.id))
         .orderBy(desc(bookmarks.createdAt))
         .limit(30),
+
+      db
+        .select({
+          id: suggestions.id,
+          url: suggestions.url,
+          note: suggestions.note,
+          email: suggestions.email,
+          status: suggestions.status,
+          createdAt: suggestions.createdAt,
+          reviewedAt: suggestions.reviewedAt,
+        })
+        .from(suggestions)
+        .orderBy(desc(suggestions.createdAt)),
     ]);
 
   const catById = new Map(categoryRows.map((c) => [c.id, c]));
@@ -230,8 +263,23 @@ export async function getManageData(): Promise<ManageData> {
     }
   }
 
+  const formattedSuggestions: ManageSuggestionRow[] = suggestionRows.map((s) => ({
+    id: s.id,
+    url: s.url,
+    note: s.note,
+    email: s.email,
+    status: s.status,
+    createdAt: s.createdAt.toISOString(),
+    reviewedAt: s.reviewedAt ? s.reviewedAt.toISOString() : null,
+  }));
+
+  const pendingSuggestionsCount = formattedSuggestions.filter(
+    (s) => s.status === "pending"
+  ).length;
+
   return {
     bookmarks: formattedBookmarks,
+    suggestions: formattedSuggestions,
     kinds: kindRows,
     categories: categoryOptions,
     tags: tagRows,
@@ -240,6 +288,7 @@ export async function getManageData(): Promise<ManageData> {
       all: formattedBookmarks.length,
       attention: attentionCount,
       recent: recentCount,
+      suggestions: pendingSuggestionsCount,
     },
   };
 }
