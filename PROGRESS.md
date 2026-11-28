@@ -1,0 +1,70 @@
+# PROGRESS
+
+Read this at the start of every session. Update it at the end of every phase, before committing, and include it in the phase commit.
+
+## How to update
+- Set the phase's row in the **Phase log**: status (`done` / `in progress` / `blocked`), commit hash, one-line note.
+- Add a dated entry under **Session notes** (newest first) with 3–8 bullets covering:
+  - what was built (main files)
+  - any deviation from the plan and why
+  - anything left unfinished
+  - the owner commands that were run and their result
+- Add new problems to **Known issues / to check**. Remove them once they're fixed.
+- Keep it short. Don't paste code or long logs.
+
+## Current state
+- **Branch:** `rebuild`.
+- **Next phase:** Phase 5 (Prompts page).
+- **Branch database** (`DATABASE_URL`): migrated (2 migrations), pgvector enabled. Contents: 151 bookmarks, 29 categories, 9 kinds, 21 tags, 66 bookmark–tag links, 1 admin, 0 embeddings (embeddings come in Phase 11). Verified 2026-11-28.
+- **Live database** (`LIVE_DATABASE_URL`): untouched; old schema, 155 bookmarks. Becomes obsolete at the Phase 13 switch-over.
+- **Who runs database commands:** the owner only (see rule 9 in `phases/00-rules.md`).
+
+## Phase log
+| Phase | Part | Status | Commit | Note |
+|---|---|---|---|---|
+| 0 Setup & backup | A | done | `68c6c5d` | Plan, mockups and export committed; Neon `rebuild` branch in use. |
+| 1 Schema & import | A | done | `8b2037b` | Counts match the plan (151 bookmarks). |
+| 2 Shell & sidebar | A | done | `b14f644` | |
+| 3 Sign-in | A | done | `fb92345` | `/login`, `src/proxy.ts`, sign-up disabled, auth rate limit. |
+| 4 Library | B | done | `pending` | `/library`, `/c/[...path]`, cards/list, detail modal, click counter, admin actions. |
+| 5 Prompts | B | todo | — | |
+| 6 Quick-add | B | todo | — | |
+| 7 Manage | B | todo | — | |
+| 8 Taxonomy | B | todo | — | |
+| — Owner review of Part B | — | todo | — | |
+| 9 ⌘K palette | C | todo | — | |
+| 10 Suggest a link | C | todo | — | |
+| 11 AI search & home | C | todo | — | Owner runs `bun run db:embed`. |
+| 12 AI explanation | C | todo | — | |
+| 13 Polish & switch-over | C | todo | — | Owner runs `bun run db:thumbnails` and does the switch-over. |
+
+## Session notes
+### 2026-11-28: Phase 4 — Library and category pages
+- Built `src/lib/queries/bookmarks.ts`, `src/lib/actions/bookmarks.ts` (`requireAdmin()` + zod + `revalidatePath`), `src/lib/rate-limit.ts`, `src/lib/format.ts`, and `POST /api/bookmarks/[id]/click`.
+- Built `/library`, `/c/[...path]`, `LibraryView`, `BookmarkCard`, `BookmarkList`, `Thumbnail`, and `DetailModal` (with `?b=<id>` deep-link and `Esc`/`←`/`→`/`Enter` shortcuts).
+- Verified `bun run lint`, `bunx tsc --noEmit`, and `bun run build` all pass cleanly.
+- Checked `package.json` dependencies: `cn` is imported by `src/components/ui/*` and `src/lib/utils.ts`; `next-themes` is imported by `src/components/ui/sonner.tsx`; `@base-ui/react` is used by shadcn Base UI components; `shadcn` is unused at runtime.
+- Manual check remaining for owner: set one bookmark to `pro` in Drizzle Studio and verify it is hidden when signed out and shows the Pro chip when signed in as admin.
+
+### 2026-11-28: status check (by the planning assistant, not the build agent)
+- Phases 0–3 are committed. The branch database matches the plan, and the live database is untouched.
+- Phase 4 was started without a commit. These are untracked:
+  - `src/app/(site)/library/`
+  - `src/app/(site)/c/`
+  - `src/app/api/bookmarks/`
+  - `src/components/library/`
+  - `src/lib/actions/`
+  - `src/lib/format.ts`
+  - `src/lib/queries/bookmarks.ts`
+  - `src/lib/rate-limit.ts`
+
+  **Next session:** read these files first, compare them with Phase 4 in `phases/part-b.md`, finish what's missing, then run the checks and commit. Don't start over.
+- The plan was split into `phases/00-rules.md`, `part-a.md`, `part-b.md`, `part-c.md` and `appendix.md`; the old `phases.md` was removed. From now on the owner runs every database command.
+
+## Known issues / to check
+- `package.json` includes `shadcn` in `dependencies` (CLI only, unused at runtime). `cn`, `next-themes`, and `@base-ui/react` are actively imported by `src/components/ui/*` and `src/lib/utils.ts`.
+
+## Owner-run database commands
+| Date | Commands | Result |
+|---|---|---|
+| 2026-11-28 (approx.) | `db:reset`, `db:migrate`, `db:seed`, `db:import` (Phase 1) | Done; counts verified on 2026-11-28 (151 / 29 / 9 / 21). |
