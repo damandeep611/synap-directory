@@ -1,34 +1,145 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #050505;
-  --foreground: #ededed;
-  --sidebar-width: 256px; /* 64 * 4 */
-  --sidebar-collapsed-width: 80px; /* 20 * 4 */
+  /* surfaces */
+  --bg-app: #141416;
+  --bg-panel: #1a1a1d;
+  --bg-card: #202023;
+  --bg-raised: #222225;
+  --bg-hover: #26262a;
+  --bg-chip: #2a2a2e;
+  --bg-inset: #18181b;
+  --bg-dialog: #1f1f22;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+
+  /* text */
+  --text-1: #f2f2f3;
+  --text-2: #b0b0b8;
+  --text-3: #9a9aa3;
+  --text-4: #85858e;
+
+  /* accents */
+  --accent: #8b8cf8;
+  --accent-text: #c4c4f9;
+  --accent-soft: rgba(139, 140, 248, 0.12);
+  --warn: #e9b35f;
+  --danger: #f19a9a;
+  --success: #6fcf9a;
+
+  /* category colours */
+  --cat-rose: #e58fb0;
+  --cat-sky: #6cc0e5;
+  --cat-green: #6fcf9a;
+  --cat-amber: #e5b85a;
+  --cat-violet: #a99cf3;
+  --cat-orange: #e9a15f;
+  --cat-blue: #7fa6f5;
+  --cat-gray: #9a9aa3;
+
+  /* radius */
+  --r-control: 8px;
+  --r-card: 12px;
+  --r-panel: 14px;
+  --r-dialog: 16px;
+
+  /* shadcn variable mappings */
+  --background: var(--bg-app);
+  --foreground: var(--text-1);
+  --card: var(--bg-card);
+  --card-foreground: var(--text-1);
+  --popover: var(--bg-raised);
+  --popover-foreground: var(--text-1);
+  --primary: var(--text-1);
+  --primary-foreground: var(--bg-app);
+  --secondary: var(--bg-chip);
+  --secondary-foreground: var(--text-1);
+  --muted: var(--bg-raised);
+  --muted-foreground: var(--text-3);
+  --accent-foreground: var(--text-1);
+  --destructive: var(--danger);
+  --input: var(--border-strong);
+  --ring: rgba(139, 140, 248, 0.55);
+  --radius: 0.5rem;
+  --sidebar: var(--bg-app);
+  --sidebar-foreground: var(--text-1);
+  --sidebar-primary: var(--text-1);
+  --sidebar-primary-foreground: var(--bg-app);
+  --sidebar-accent: var(--bg-hover);
+  --sidebar-accent-foreground: var(--text-1);
+  --sidebar-border: var(--border);
+  --sidebar-ring: rgba(139, 140, 248, 0.55);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-geist-sans), system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--bg-hover);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-1);
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: none;
+    border-color: rgba(139, 140, 248, 0.55);
+    box-shadow: 0 0 0 3px rgba(139, 140, 248, 0.12);
   }
 }
 
-*/
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: 'Inter', sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-/* Custom scrollbar hide */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -38,7 +149,6 @@ body {
   scrollbar-width: none;
 }
 
-/* Custom scrollbar for cards */
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
 }
