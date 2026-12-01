@@ -20,11 +20,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import type {
   BookmarkItem,
   BookmarkSort,
@@ -37,6 +32,13 @@ import { BookmarkCard } from "./BookmarkCard";
 import { BookmarkList } from "./BookmarkList";
 import { DetailModal } from "./DetailModal";
 
+const CHIP_BASE =
+  "shrink-0 inline-flex items-center gap-1.5 h-7 px-3 rounded-full border text-[12.5px] whitespace-nowrap cursor-pointer transition-colors";
+const CHIP_ON =
+  "bg-[var(--text-1)] border-[var(--text-1)] text-[var(--bg-app)] font-medium";
+const CHIP_OFF =
+  "bg-white/[0.035] border-white/[0.07] text-[var(--text-2)] hover:bg-white/[0.07] hover:text-[var(--text-1)]";
+
 const SORT_LABELS: Record<BookmarkSort, string> = {
   newest: "Newest",
   oldest: "Oldest",
@@ -47,6 +49,10 @@ const SORT_LABELS: Record<BookmarkSort, string> = {
 type LibraryViewProps = {
   title: string;
   subtitle: string;
+  /** Short line shown in the top bar instead of the "Library" breadcrumb. */
+  tagline?: string;
+  /** Hide the big title + subtitle block (the sidebar already names the page). */
+  hideHeader?: boolean;
   category?: CategoryInfo | null;
   tabs?: CategoryTab[];
   items: BookmarkItem[];
@@ -63,6 +69,8 @@ type LibraryViewProps = {
 export function LibraryView({
   title,
   subtitle,
+  tagline,
+  hideHeader = false,
   category,
   tabs = [],
   items,
@@ -83,7 +91,6 @@ export function LibraryView({
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [searchValue, setSearchValue] = useState(activeQuery);
-  const [filterOpen, setFilterOpen] = useState(false);
 
   useEffect(() => {
     setSearchValue(activeQuery);
@@ -130,6 +137,19 @@ export function LibraryView({
     updateParams({ q: searchValue.trim() || null });
   };
 
+  // Active tags first (in the order picked), then the rest by count.
+  // Active slugs missing from availableTags (e.g. from a detail-modal link)
+  // still get a chip so they can be removed.
+  const tagChips: { slug: string; name: string; count: number | null }[] = [
+    ...activeTags.map((slug) => {
+      const t = availableTags.find((x) => x.slug === slug);
+      return { slug, name: t?.name ?? slug, count: t?.count ?? null };
+    }),
+    ...availableTags
+      .filter((t) => !activeTags.includes(t.slug))
+      .map((t) => ({ slug: t.slug, name: t.name, count: t.count })),
+  ];
+
   const toggleSelect = (id: string) => {
     setSelectedIds((prev) => {
       const next = new Set(prev);
@@ -147,12 +167,16 @@ export function LibraryView({
           aria-label="Breadcrumb"
           className="flex-1 flex items-center gap-2 text-[13.5px] text-[var(--text-4)] min-w-0"
         >
-          <Link
-            href="/library"
-            className="text-[var(--text-3)] hover:text-[var(--text-1)] no-underline transition-colors"
-          >
-            Library
-          </Link>
+          {!category && tagline ? (
+            <span className="text-[var(--text-2)] truncate">{tagline}</span>
+          ) : (
+            <Link
+              href="/library"
+              className="text-[var(--text-3)] hover:text-[var(--text-1)] no-underline transition-colors"
+            >
+              Library
+            </Link>
+          )}
           {category && (
             <>
               {category.ancestors.map((anc) => (
@@ -213,25 +237,27 @@ export function LibraryView({
       </div>
 
       {/* Header */}
-      <div className="px-6 sm:px-8 pt-7 sm:pt-8 flex flex-col gap-1.5">
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <h1 className="m-0 text-[24px] font-semibold tracking-[-0.022em] text-[var(--text-1)]">
-            {title}
-          </h1>
-          {isAdmin && category && (
-            <Link
-              href={`/taxonomy?category=${category.id}`}
-              className="flex items-center gap-1.5 h-7 px-2.5 border border-white/[0.09] rounded-[7px] text-[var(--text-2)] hover:bg-white/[0.04] hover:text-[var(--text-1)] text-[12.5px] no-underline transition-colors"
-            >
-              <Pencil size={12} strokeWidth={2} />
-              Edit category
-            </Link>
+      {!hideHeader && (
+        <div className="px-6 sm:px-8 pt-7 sm:pt-8 flex flex-col gap-1.5">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h1 className="m-0 text-[24px] font-semibold tracking-[-0.022em] text-[var(--text-1)]">
+              {title}
+            </h1>
+            {isAdmin && category && (
+              <Link
+                href={`/taxonomy?category=${category.id}`}
+                className="flex items-center gap-1.5 h-7 px-2.5 border border-white/[0.09] rounded-[7px] text-[var(--text-2)] hover:bg-white/[0.04] hover:text-[var(--text-1)] text-[12.5px] no-underline transition-colors"
+              >
+                <Pencil size={12} strokeWidth={2} />
+                Edit category
+              </Link>
+            )}
+          </div>
+          {subtitle && (
+            <p className="m-0 text-[13.5px] text-[var(--text-3)]">{subtitle}</p>
           )}
         </div>
-        {subtitle && (
-          <p className="m-0 text-[13.5px] text-[var(--text-3)]">{subtitle}</p>
-        )}
-      </div>
+      )}
 
       {/* Subcategory tabs */}
       {tabs.length > 0 && (
@@ -275,79 +301,51 @@ export function LibraryView({
       )}
 
       {/* Toolbar */}
-      <div className="flex items-center gap-1.5 flex-wrap px-6 sm:px-8 pt-3.5">
-        <Popover open={filterOpen} onOpenChange={setFilterOpen}>
-          <PopoverTrigger
+      <div
+        className={`flex items-center gap-1.5 px-6 sm:px-8 ${
+          hideHeader && tabs.length === 0 ? "pt-5" : "pt-3.5"
+        }`}
+      >
+        <div
+          role="group"
+          aria-label="Filter by tag"
+          className="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 [mask-image:linear-gradient(to_right,black_calc(100%-40px),transparent)] pr-8"
+        >
+          <button
             type="button"
-            className="flex items-center gap-1.5 h-7 px-2.5 bg-transparent border border-dashed border-white/[0.12] rounded-[7px] text-[var(--text-2)] hover:bg-white/[0.04] text-[12.5px] cursor-pointer transition-colors"
+            aria-pressed={activeTags.length === 0}
+            onClick={() => updateParams({ tags: null })}
+            className={`${CHIP_BASE} ${activeTags.length === 0 ? CHIP_ON : CHIP_OFF}`}
           >
-            <Plus size={12} strokeWidth={2.2} />
-            Filter
-          </PopoverTrigger>
-          <PopoverContent
-            align="start"
-            className="w-[220px] p-1.5 bg-[var(--bg-popover)] border-white/[0.09] rounded-[11px] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.7)] max-h-72 overflow-y-auto"
-          >
-            <div className="px-2 py-1.5 text-[11.5px] text-[var(--text-4)]">
-              Tag
-            </div>
-            {availableTags.length === 0 ? (
-              <div className="px-2 py-2 text-[12.5px] text-[var(--text-4)]">
-                No tags in this view
-              </div>
-            ) : (
-              availableTags.map((tag) => {
-                const on = activeTags.includes(tag.slug);
-                return (
-                  <button
-                    key={tag.id}
-                    type="button"
-                    onClick={() => toggleTag(tag.slug)}
-                    className="w-full flex items-center gap-2.5 h-[30px] px-2 rounded-[7px] text-[var(--text-soft)] hover:bg-white/[0.04] text-[13px] text-left cursor-pointer transition-colors"
+            All
+          </button>
+          {tagChips.map((tag) => {
+            const on = activeTags.includes(tag.slug);
+            return (
+              <button
+                key={tag.slug}
+                type="button"
+                aria-pressed={on}
+                onClick={() => toggleTag(tag.slug)}
+                className={`${CHIP_BASE} ${on ? CHIP_ON : CHIP_OFF}`}
+              >
+                {tag.name}
+                {tag.count !== null && (
+                  <span
+                    className={`text-[11.5px] tabular-nums ${
+                      on ? "opacity-60" : "text-[var(--text-4)]"
+                    }`}
                   >
-                    <span
-                      className={`w-3.5 h-3.5 rounded-[4px] flex items-center justify-center border ${
-                        on
-                          ? "bg-[var(--text-1)] border-[var(--text-1)] text-[var(--bg-app)]"
-                          : "border-white/20"
-                      }`}
-                    >
-                      {on && <Check size={10} strokeWidth={3.2} />}
-                    </span>
-                    <span className="flex-1 truncate">{tag.name}</span>
-                    <span className="text-[12px] text-[var(--text-4)]">
-                      {tag.count}
-                    </span>
-                  </button>
-                );
-              })
-            )}
-          </PopoverContent>
-        </Popover>
+                    {tag.count}
+                  </span>
+                )}
+                {on && <X size={11} strokeWidth={2.4} className="opacity-70" />}
+              </button>
+            );
+          })}
+        </div>
 
-        {activeTags.map((slug) => (
-          <span
-            key={slug}
-            className="inline-flex items-center h-7 rounded-[7px] bg-[var(--bg-hover)] border border-[var(--border)] text-[12.5px] overflow-hidden"
-          >
-            <span className="px-2 text-[var(--text-3)] border-r border-white/[0.06]">
-              tag
-            </span>
-            <span className="px-2 text-[var(--text-1)]">{slug}</span>
-            <button
-              type="button"
-              onClick={() => toggleTag(slug)}
-              aria-label={`Remove ${slug} filter`}
-              className="h-7 w-[26px] flex items-center justify-center border-l border-white/[0.06] text-[var(--text-3)] hover:text-[var(--text-1)] cursor-pointer transition-colors"
-            >
-              <X size={11} strokeWidth={2.4} />
-            </button>
-          </span>
-        ))}
-
-        <span className="flex-1" />
-
-        <span className="text-[12.5px] text-[var(--text-4)] mr-1.5">
+        <span className="shrink-0 text-[12.5px] text-[var(--text-4)] mx-1.5">
           {items.length} {items.length === 1 ? "item" : "items"}
         </span>
 

@@ -47,9 +47,6 @@ A curated personal library of developer tools, libraries, repos, models, article
 | `bun run db:thumbnails` | Backfill missing `og:image` thumbnails & migrate external images to Cloudinary |
 | `bun run db:studio` | Open Drizzle Studio |
 
-## Project docs
+## Architecture
 
-- [phase.md](phase.md) — Current task for the coding agent (theme, navigation speed, home search)
-- [guide.md](guide.md) — Owner's guide to how the scripts and systems work
-- [brainstorming.md](brainstorming.md) — Product background and design decisions
-- [CODEBASE.md](CODEBASE.md) — Architecture, data model, and security rules
+Architecture, data model, conventions and the current development task are documented in [CLAUDE.md](CLAUDE.md).

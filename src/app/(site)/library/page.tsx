@@ -57,15 +57,17 @@ export default async function LibraryPage({ searchParams }: LibraryPageProps) {
   ]);
 
   const title = addedWithinDays ? "Recently added" : "Library";
-  const subtitle = addedWithinDays
-    ? "Bookmarks added in the last 7 days."
-    : "Everything saved in devbin.";
+  const tagline = addedWithinDays
+    ? "Saved in the last 7 days"
+    : "Every tool, repo, model and article worth keeping";
 
   return (
     <Suspense fallback={null}>
       <LibraryView
         title={title}
-        subtitle={subtitle}
+        subtitle=""
+        tagline={tagline}
+        hideHeader
         items={items}
         availableTags={availableTags}
         allCategories={allCategories}

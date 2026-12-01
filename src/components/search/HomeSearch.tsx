@@ -128,6 +128,11 @@ export function HomeSearch({
 
   const abortRef = useRef<AbortController | null>(null);
   const expectedUrlKeyRef = useRef<string | null>(null);
+  // The search currently shown, as `${q}\0${scope}`. A ref (not state) so the
+  // URL sync effect reacts only to URL changes, never to our own state updates.
+  const activeKeyRef = useRef(
+    initialResult ? `${initialQuery.trim()}\0${initialScope}` : "\0"
+  );
   const lastSearchRef = useRef<{ q: string; scope: string }>({
     q: initialQuery.trim(),
     scope: initialScope,
@@ -159,6 +164,7 @@ export function HomeSearch({
       setResult(null);
       setErrorMessage(null);
       setActiveQuery("");
+      activeKeyRef.current = "\0";
       setStage("idle");
       setQuery("");
       setScope("");
@@ -190,6 +196,7 @@ export function HomeSearch({
       setErrorMessage(null);
       setStage("searching");
       setActiveQuery(trimmed);
+      activeKeyRef.current = `${trimmed}\0${nextScope}`;
 
       if (push) {
         const urlParams = new URLSearchParams();
@@ -245,20 +252,25 @@ export function HomeSearch({
     [clearSearch]
   );
 
-  // Sync browser Back / Forward navigation with search state
+  // Sync browser Back / Forward navigation with search state.
+  // Next.js applies history.pushState to useSearchParams() inside a transition,
+  // so searchParams can lag behind our own state for a render. This effect
+  // must therefore only react to URL changes, reading the current search
+  // from a ref instead of depending on activeQuery.
   useEffect(() => {
     const urlQ = searchParams.get("q") ?? "";
     const urlScope = searchParams.get("scope") ?? "";
-    const urlTrimmed = urlQ.trim();
-    const urlKey = `${urlTrimmed}\0${urlScope}`;
+    const urlKey = `${urlQ.trim()}\0${urlScope}`;
 
+    // A URL change we pushed ourselves: nothing to do.
     if (expectedUrlKeyRef.current === urlKey) {
       expectedUrlKeyRef.current = null;
       return;
     }
 
-    if (urlTrimmed !== activeQuery) {
-      if (!urlTrimmed) {
+    // Back / Forward (or any outside URL change) to a different search.
+    if (urlKey !== activeKeyRef.current) {
+      if (!urlQ.trim()) {
         clearSearch({ push: false });
       } else {
         setQuery(urlQ);
@@ -266,7 +278,7 @@ export function HomeSearch({
         void runSearch(urlQ, urlScope, { push: false });
       }
     }
-  }, [searchParams, activeQuery, clearSearch, runSearch]);
+  }, [searchParams, clearSearch, runSearch]);
 
   const topExplainIds =
     stage === "results" && result
